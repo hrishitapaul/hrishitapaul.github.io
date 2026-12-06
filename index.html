@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="daylight">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- White-Cube Navigation (Chiharu Shiota inspired) -->
+  <!-- White-Cube / Nocturne Gallery Navigation -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="#top" class="site-title">
@@ -31,11 +31,17 @@
       </nav>
 
       <div class="header-utils">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle gallery lighting">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span data-i18n="theme.nocturne" id="themeLabel">Nocturne</span>
+        </button>
+
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" data-lang="en">EN</button>
           <span class="lang-div">/</span>
           <button type="button" class="lang-btn" data-lang="jp">JP</button>
         </div>
+
         <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false">
           <span></span><span></span>
         </button>
@@ -44,7 +50,7 @@
   </header>
 
   <main id="top">
-    <!-- Artwork-First Hero Showcase (Jill Calder & Chiharu Shiota inspired) -->
+    <!-- Artwork-First Hero Slideshow -->
     <section class="hero-stage" aria-label="Featured works slideshow">
       <div class="wrap">
         <div class="stage-frame" id="stageFrame">
@@ -66,22 +72,64 @@
       </div>
     </section>
 
-    <!-- Works Archive -->
+    <!-- Works Archive with 4 Curated Views -->
     <section id="works" class="section">
       <div class="wrap">
         <div class="section-bar">
           <h2 class="section-heading" data-i18n="works.heading">Works</h2>
 
-          <div class="medium-nav" role="tablist" aria-label="Filter works by medium">
-            <button type="button" class="med-btn active" data-filter="all" data-i18n="filter.all">All</button>
-            <button type="button" class="med-btn" data-filter="collagraph" data-i18n="filter.collagraph">Collagraph</button>
-            <button type="button" class="med-btn" data-filter="woodcut" data-i18n="filter.woodcut">Woodcut</button>
-            <button type="button" class="med-btn" data-filter="mokuhanga" data-i18n="filter.mokuhanga">Mokuhanga</button>
-            <button type="button" class="med-btn" data-filter="etching" data-i18n="filter.etching">Etching Viscosity</button>
+          <div class="works-toolbar-right">
+            <div class="medium-nav" role="tablist" aria-label="Filter works by medium">
+              <button type="button" class="med-btn active" data-filter="all" data-i18n="filter.all">All</button>
+              <button type="button" class="med-btn" data-filter="collagraph" data-i18n="filter.collagraph">Collagraph</button>
+              <button type="button" class="med-btn" data-filter="woodcut" data-i18n="filter.woodcut">Woodcut</button>
+              <button type="button" class="med-btn" data-filter="mokuhanga" data-i18n="filter.mokuhanga">Mokuhanga</button>
+              <button type="button" class="med-btn" data-filter="etching" data-i18n="filter.etching">Etching Viscosity</button>
+            </div>
+
+            <div class="view-nav" role="tablist" aria-label="Exhibition view mode">
+              <button type="button" class="view-btn active" data-view="grid" data-i18n="view.grid">Grid</button>
+              <button type="button" class="view-btn" data-view="walk" data-i18n="view.walk">Walk</button>
+              <button type="button" class="view-btn" data-view="index" data-i18n="view.index">Index</button>
+              <button type="button" class="view-btn" data-view="atelier" data-i18n="view.atelier">Atelier</button>
+            </div>
           </div>
         </div>
 
+        <!-- 1. Grid View (White-Cube Wall) -->
         <div class="works-grid" id="worksGrid"></div>
+
+        <!-- 2. Horizontal Emakimono Walk View -->
+        <div class="walk-view" id="walkView" hidden>
+          <div class="walk-controls">
+            <span class="walk-hint" data-i18n="walk.hint">Scroll or drag sideways along the exhibition wall</span>
+            <div class="walk-arrows">
+              <button type="button" id="walkPrev" aria-label="Scroll left">←</button>
+              <button type="button" id="walkNext" aria-label="Scroll right">→</button>
+            </div>
+          </div>
+          <div class="walk-track" id="walkTrack"></div>
+        </div>
+
+        <!-- 3. Curatorial Index List + Hover Preview -->
+        <div class="index-view" id="indexView" hidden>
+          <div class="index-list" id="indexList"></div>
+          <div class="index-preview" id="indexPreview">
+            <div class="index-preview-box">
+              <img id="indexPreviewImg" src="assets/works/work-01.jpg" alt="" />
+            </div>
+            <p class="index-preview-cap" id="indexPreviewCap"></p>
+          </div>
+        </div>
+
+        <!-- 4. Interactive Draggable Atelier Studio Floor -->
+        <div class="atelier-view" id="atelierView" hidden>
+          <div class="atelier-bar">
+            <span class="atelier-hint" data-i18n="atelier.hint">Drag prints across the worktable · click a print to inspect</span>
+            <button type="button" class="atelier-reset" id="atelierReset" data-i18n="atelier.reset">Rearrange Table</button>
+          </div>
+          <div class="atelier-board" id="atelierBoard"></div>
+        </div>
       </div>
     </section>
 
@@ -100,7 +148,7 @@
 
             <div class="bio-facts">
               <p class="bio-lead" data-i18n="bio.intro">
-                <strong>Hrishita Paul</strong> (b. 2000, Kolkata, India) is a printmaker working across collagraph, woodcut, Japanese water-based Mokuhanga, lithography, serigraphy, digital illustration, ceramics, and 2D animation.
+                Hrishita Paul (b. 2000, Kolkata, India) is a printmaker working across collagraph, woodcut, Japanese water-based Mokuhanga, lithography, serigraphy, digital illustration, ceramics, and 2D animation.
               </p>
 
               <div class="bio-subsection">
@@ -227,15 +275,39 @@
     </footer>
   </main>
 
-  <!-- White-Cube Lightbox -->
+  <!-- White-Cube / Nocturne Lightbox with Loupe Zoom & True-Scale View in Room -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
     <div class="lb-backdrop" id="lbBackdrop"></div>
     <div class="lb-shell">
       <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
 
-      <div class="lb-media" id="lbMedia">
-        <img id="lbImg" src="" alt="" />
-        <span class="lb-zoom-tip" id="lbZoomTip" data-i18n="lb.zoomHint">Click image to zoom</span>
+      <div class="lb-stage-col">
+        <div class="lb-mode-bar">
+          <button type="button" class="lb-mode-btn active" data-lbmode="sheet" data-i18n="lb.modeSheet">Isolated Sheet</button>
+          <button type="button" class="lb-mode-btn" data-lbmode="room" data-i18n="lb.modeRoom">View in Room</button>
+        </div>
+
+        <!-- Sheet + Loupe Zoom -->
+        <div class="lb-media" id="lbMedia">
+          <img id="lbImg" src="" alt="" />
+          <span class="lb-zoom-tip" id="lbZoomTip" data-i18n="lb.zoomHint">Click image to zoom</span>
+        </div>
+
+        <!-- True-Scale Gallery Room View -->
+        <div class="lb-room" id="lbRoom" hidden>
+          <div class="room-wall">
+            <div class="room-spotlight" aria-hidden="true"></div>
+            <div class="room-frame" id="roomFrame">
+              <img id="roomImg" src="" alt="" />
+            </div>
+            <div class="room-bench" aria-hidden="true">
+              <div class="bench-top"></div>
+              <div class="bench-legs"><span></span><span></span></div>
+            </div>
+            <div class="room-floor" aria-hidden="true"></div>
+          </div>
+          <p class="room-scale-note" id="roomScaleNote"></p>
+        </div>
       </div>
 
       <div class="lb-aside">

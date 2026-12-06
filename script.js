@@ -6,12 +6,21 @@
       "nav.exhibitions": "Exhibitions",
       "nav.catalogue": "Catalogue",
       "nav.contact": "Contact",
+      "theme.nocturne": "Nocturne",
+      "theme.daylight": "Daylight",
       "works.heading": "Works",
       "filter.all": "All",
       "filter.collagraph": "Collagraph",
       "filter.woodcut": "Woodcut",
       "filter.mokuhanga": "Mokuhanga",
       "filter.etching": "Etching Viscosity",
+      "view.grid": "Grid",
+      "view.walk": "Walk",
+      "view.index": "Index",
+      "view.atelier": "Atelier",
+      "walk.hint": "Scroll or drag sideways along the exhibition wall",
+      "atelier.hint": "Drag prints across the worktable · click a print to inspect",
+      "atelier.reset": "Rearrange Table",
       "bio.heading": "Biography",
       "bio.intro": "Hrishita Paul (b. 2000, Kolkata, India) is a printmaker working across collagraph, woodcut, Japanese water-based Mokuhanga, lithography, serigraphy, digital illustration, ceramics, and 2D animation.",
       "bio.eduTitle": "Education",
@@ -40,6 +49,8 @@
       "contact.heading": "Contact",
       "contact.note": "For exhibition inquiries, studio roles, editions, and collaborations.",
       "contact.langs": "Bengali · English · Hindi · Japanese (studying)",
+      "lb.modeSheet": "Isolated Sheet",
+      "lb.modeRoom": "View in Room",
       "lb.zoomHint": "Click image to zoom",
       "lb.zoomOut": "Click to reset zoom",
       "lb.prev": "Prev",
@@ -51,12 +62,21 @@
       "nav.exhibitions": "展示歴",
       "nav.catalogue": "作品集",
       "nav.contact": "連絡先",
+      "theme.nocturne": "暗室展示",
+      "theme.daylight": "白壁展示",
       "works.heading": "作品 / Works",
       "filter.all": "すべて",
       "filter.collagraph": "コラグラフ",
       "filter.woodcut": "木版画",
       "filter.mokuhanga": "水性木版",
       "filter.etching": "エッチング",
+      "view.grid": "一覧",
+      "view.walk": "横移動",
+      "view.index": "目録",
+      "view.atelier": "作業台",
+      "walk.hint": "横スクロールまたはドラッグで展示壁面を移動できます",
+      "atelier.hint": "作品を自由にドラッグ配置・クリックで拡大表示",
+      "atelier.reset": "配置をリセット",
       "bio.heading": "経歴 / Biography",
       "bio.intro": "リシタ・ポール（2000年インド・コルカタ生）は、コラグラフ、木版画、日本の水性木版（Mokuhanga）、リトグラフ、シルクスクリーン、デジタルイラストレーション、陶芸、2Dアニメーションを手がける版画家です。",
       "bio.eduTitle": "学歴",
@@ -85,6 +105,8 @@
       "contact.heading": "連絡先 / Contact",
       "contact.note": "展示、スタジオ制作職、作品エディションに関するお問い合わせはこちらまで。",
       "contact.langs": "ベンガル語 · 英語 · ヒンディー語 · 日本語（学習中）",
+      "lb.modeSheet": "作品単体",
+      "lb.modeRoom": "展示室イメージ",
       "lb.zoomHint": "クリックで拡大",
       "lb.zoomOut": "クリックで縮小",
       "lb.prev": "前へ",
@@ -99,6 +121,8 @@
       image: "assets/works/work-01.jpg",
       year: "2026",
       size: "22 × 30 in",
+      wIn: 30,
+      hIn: 22,
       edition: "4/4",
       en: { title: "Untitled", medium: "Collagraph", note: "Textured collagraph exploring an intimate dialogue between figure and horse against patterned geometry." },
       jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "幾何学文様を背景に、人物と馬の静かな対話と温かな質感を刻んだコラグラフ作品。" }
@@ -109,6 +133,8 @@
       image: "assets/works/work-02.jpg",
       year: "2026",
       size: "9 × 13 in",
+      wIn: 9,
+      hIn: 13,
       edition: "2/4",
       en: { title: "Amorous Embrace", medium: "Collagraph", note: "Deep indigo currents and warm ochre textures weave memory and tenderness across the tactile plate." },
       jp: { title: "Amorous Embrace", medium: "コラグラフ", note: "深い藍色の流れと温かな黄土色のマチエールが記憶と親密さを織りなす作品。" }
@@ -119,6 +145,8 @@
       image: "assets/works/work-03.jpg",
       year: "2026",
       size: "20 × 13 in",
+      wIn: 13,
+      hIn: 20,
       edition: "2/4",
       en: { title: "Agony", medium: "Collagraph", note: "Crimson-inked horse and blindfolded figure fused within an architectural patchwork of checkered plate marks." },
       jp: { title: "Agony", medium: "コラグラフ", note: "鮮やかな紅の馬と目隠しをした人物像が、格子状の版目とともに融合する一作。" }
@@ -129,6 +157,8 @@
       image: "assets/works/work-04.jpg",
       year: "2026",
       size: "22 × 30 in",
+      wIn: 30,
+      hIn: 22,
       edition: "A/P",
       en: { title: "Untitled", medium: "Collagraph", note: "Horizontal composition uniting fragmented textile-like patterns with rearing equine motion." },
       jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "断片的な線描と躍動する馬の姿が画面を横断する横長構図のコラグラフ（A/P）。" }
@@ -139,6 +169,8 @@
       image: "assets/works/work-05.jpg",
       year: "2026",
       size: "9 × 13 in",
+      wIn: 9,
+      hIn: 13,
       edition: "4/4",
       en: { title: "Untitled", medium: "Collagraph", note: "Compact collagraph balancing luminous yellow orbs, cobalt wave patterns, and quiet introspection." },
       jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "光る球体と藍の波紋、内省的な人物像が凝縮された小品コラグラフ。" }
@@ -149,6 +181,8 @@
       image: "assets/works/work-06.jpg",
       year: "2026",
       size: "20 × 13 in",
+      wIn: 13,
+      hIn: 20,
       edition: "2/4",
       en: { title: "Untitled", medium: "Collagraph", note: "Vertical silhouette merging nocturnal blue horse imagery and grounded terracotta figure." },
       jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "夜色の馬と大地を思わせる人物が縦長のシルエットとして呼応する作品。" }
@@ -159,6 +193,8 @@
       image: "assets/works/work-07.jpg",
       year: "2025",
       size: "20 × 13 in",
+      wIn: 13,
+      hIn: 20,
       edition: "1/3",
       en: { title: "Khoj", medium: "Collagraph", note: "Layered profile, flowing ribbon, and carved relief textures symbolizing search and self-discovery." },
       jp: { title: "Khoj", medium: "コラグラフ", note: "横顔と風に舞う帯、版目の重なりによって「探求」を象徴的に描いた2025年作。" }
@@ -169,6 +205,8 @@
       image: "assets/works/work-08.jpg",
       year: "2026",
       size: "15 × 11 in",
+      wIn: 11,
+      hIn: 15,
       edition: "2/6",
       en: { title: "Untitled (Placid)", medium: "Mokuhanga", note: "Japanese water-based woodblock (Mokuhanga) print pairing soft mineral pigments with a quiet seated figure and resting horse." },
       jp: { title: "無題 (Placid)", medium: "水性木版（Mokuhanga）", note: "日本の伝統的な水性木版技法により、柔らかな色彩で穏やかな情景を摺り上げた作品。" }
@@ -179,6 +217,8 @@
       image: "assets/works/work-09.jpg",
       year: "2025",
       size: "44 × 33 in",
+      wIn: 33,
+      hIn: 44,
       edition: "2/2",
       en: { title: "Unbridled", medium: "Woodcut", note: "Large-scale multi-block woodcut swirling with golden carved rays around a turquoise horse and upward-gazing figure." },
       jp: { title: "Unbridled", medium: "木版画", note: "黄金色の彫り跡が渦を巻く大判木版画。青緑の馬と上を見上げる人物が力強く対峙する。" }
@@ -189,6 +229,8 @@
       image: "assets/works/work-10.jpg",
       year: "2025",
       size: "48 × 72 in",
+      wIn: 48,
+      hIn: 72,
       edition: "1/2",
       en: { title: "Sway", medium: "Woodcut", note: "Monumental 48 × 72 in woodcut capturing weightless motion on a swing suspended inside a luminous nocturnal arc." },
       jp: { title: "Sway", medium: "木版画", note: "48×72インチの大判木版画。夜空の弧の中でブランコに揺れる無重力感と馬の静謐さを描く。" }
@@ -199,6 +241,8 @@
       image: "assets/works/work-11.jpg",
       year: "2024",
       size: "24.5 × 30 in",
+      wIn: 30,
+      hIn: 24.5,
       edition: "2/4",
       en: { title: "Untitled", medium: "Woodcut", note: "Radiant amber and burnt-sienna woodcut depicting rider and horse soaring past an arched doorway into starlight." },
       jp: { title: "無題 (Untitled)", medium: "木版画", note: "琥珀色と茜色の光の渦の中、扉を越えて駆ける馬と人物を刻んだ2024年作。" }
@@ -209,6 +253,8 @@
       image: "assets/works/work-12.jpg",
       year: "2024",
       size: "24.5 × 30 in",
+      wIn: 30,
+      hIn: 24.5,
       edition: "3/4",
       en: { title: "Untitled", medium: "Woodcut", note: "Emerald-green and warm flesh-toned woodcut of a resting figure in quiet nocturnal communion with a horse." },
       jp: { title: "無題 (Untitled)", medium: "木版画", note: "深い緑の夜気の中で、馬と静かに寄り添う人物を繊細な刀跡で表現した木版画。" }
@@ -219,6 +265,8 @@
       image: "assets/works/work-13.jpg",
       year: "2025",
       size: "16 × 22 in",
+      wIn: 16,
+      hIn: 22,
       edition: "3/4",
       en: { title: "Dreaming", medium: "Woodcut", note: "Monochrome vermilion woodcut with rhythmic directional gouge marks enveloping sleeping profile and galloping horse." },
       jp: { title: "Dreaming", medium: "木版画", note: "朱色の単色刷りにリズミカルな彫り線が走る、夢幻的で詩情あふれる木版画。" }
@@ -229,6 +277,8 @@
       image: "assets/works/work-14.jpg",
       year: "2026",
       size: "44 × 33 in",
+      wIn: 33,
+      hIn: 44,
       edition: "1/2",
       en: { title: "Untitled", medium: "Woodcut", note: "Large-format vertical woodcut weaving warm ochre, forest green, and deep indigo around a contemplative figure and resting horse." },
       jp: { title: "無題 (Untitled)", medium: "木版画", note: "黄土色・深緑・藍色が重なり合う縦長大判の木版画。静思する人物と横たわる馬を描く。" }
@@ -239,6 +289,8 @@
       image: "assets/works/work-15.jpg",
       year: "2025",
       size: "15 × 22 in",
+      wIn: 22,
+      hIn: 15,
       edition: "3/4",
       en: { title: "Untitled", medium: "Etching Viscosity", note: "Multi-viscosity intaglio color print contrasting cool celadon ink with rich terracotta and glowing highlights." },
       jp: { title: "無題 (Untitled)", medium: "エッチング・ビスコシティー", note: "粘度の異なるインクを一版で刷り分けるビスコシティー技法による銅版画。" }
@@ -249,24 +301,42 @@
 
   let currentLang = "en";
   let currentFilter = "all";
+  let currentView = "grid";
+  let currentTheme = "daylight";
   let slideIdx = 0;
   let slideTimer = null;
   let lbIndex = 0;
+  let lbMode = "sheet";
+  let topZ = 10;
 
   const stageFrame = document.getElementById("stageFrame");
   const stageImg = document.getElementById("stageImg");
   const stageCaption = document.getElementById("stageCaption");
   const stageDots = document.getElementById("stageDots");
+
   const worksGrid = document.getElementById("worksGrid");
+  const walkView = document.getElementById("walkView");
+  const walkTrack = document.getElementById("walkTrack");
+  const indexView = document.getElementById("indexView");
+  const indexList = document.getElementById("indexList");
+  const indexPreviewImg = document.getElementById("indexPreviewImg");
+  const indexPreviewCap = document.getElementById("indexPreviewCap");
+  const atelierView = document.getElementById("atelierView");
+  const atelierBoard = document.getElementById("atelierBoard");
 
   const lightbox = document.getElementById("lightbox");
   const lbMedia = document.getElementById("lbMedia");
+  const lbRoom = document.getElementById("lbRoom");
   const lbImg = document.getElementById("lbImg");
+  const roomFrame = document.getElementById("roomFrame");
+  const roomImg = document.getElementById("roomImg");
+  const roomScaleNote = document.getElementById("roomScaleNote");
   const lbTitle = document.getElementById("lbTitle");
   const lbMeta = document.getElementById("lbMeta");
   const lbDesc = document.getElementById("lbDesc");
   const lbCount = document.getElementById("lbCount");
   const lbZoomTip = document.getElementById("lbZoomTip");
+  const themeLabel = document.getElementById("themeLabel");
 
   function getFeaturedWork() {
     const id = FEATURED_IDS[slideIdx];
@@ -314,8 +384,10 @@
       : WORKS.filter((w) => w.category === currentFilter);
   }
 
-  function renderGrid() {
+  function renderAllViews() {
     const list = getFilteredWorks();
+
+    // 1. Grid View
     worksGrid.innerHTML = list.map((work) => {
       const copy = work[currentLang];
       return `
@@ -330,12 +402,223 @@
         </figure>
       `;
     }).join("");
+
+    // 2. Horizontal Emakimono Walk View
+    walkTrack.innerHTML = list.map((work) => {
+      const copy = work[currentLang];
+      return `
+        <figure class="walk-piece" data-id="${work.id}" tabindex="0" role="button">
+          <img src="${work.image}" alt="${copy.title} — ${copy.medium}, ${work.year}" loading="lazy" />
+          <figcaption>
+            <span class="work-title">${copy.title}, ${work.year}</span>
+            <span class="work-sub">${copy.medium} · ${work.size} · Ed. ${work.edition}</span>
+          </figcaption>
+        </figure>
+      `;
+    }).join("");
+
+    // 3. Curatorial Index View
+    indexList.innerHTML = list.map((work) => {
+      const copy = work[currentLang];
+      return `
+        <div class="index-row" data-id="${work.id}" tabindex="0" role="button">
+          <span class="ir-year">${work.year}</span>
+          <span class="ir-title">${copy.title}</span>
+          <span class="ir-med">${copy.medium}</span>
+          <span class="ir-size">${work.size}</span>
+          <span class="ir-ed">${work.edition}</span>
+        </div>
+      `;
+    }).join("");
+
+    if (list.length > 0) {
+      updateIndexPreview(list[0]);
+    }
+
+    // 4. Interactive Atelier Studio Floor
+    renderAtelier(list);
   }
 
+  function updateIndexPreview(work) {
+    const copy = work[currentLang];
+    indexPreviewImg.src = work.image;
+    indexPreviewImg.alt = copy.title;
+    indexPreviewCap.textContent = `${copy.title} (${work.year}) — ${copy.medium}, ${work.size}`;
+  }
+
+  function renderAtelier(list) {
+    const bw = atelierBoard.clientWidth || 1000;
+    const bh = atelierBoard.clientHeight || 660;
+    const cols = bw < 640 ? 3 : 5;
+    topZ = 10;
+
+    atelierBoard.innerHTML = list.map((work, i) => {
+      const copy = work[currentLang];
+      const baseW = bw < 640 ? 112 : 165;
+      const scaleFactor = work.wIn >= 30 ? 1.18 : work.wIn <= 11 ? 0.85 : 1.0;
+      const width = Math.round(baseW * scaleFactor);
+
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const cellW = (bw - width - 32) / Math.max(1, cols - 1);
+      const rowsTotal = Math.ceil(list.length / cols);
+      const cellH = (bh - 220) / Math.max(1, rowsTotal - 1);
+
+      const jitterX = ((i * 37) % 36) - 18;
+      const jitterY = ((i * 53) % 34) - 17;
+      const x = Math.max(14, Math.min(bw - width - 14, Math.round(16 + col * cellW + jitterX)));
+      const y = Math.max(14, Math.min(bh - 190, Math.round(18 + row * cellH + jitterY)));
+      const tilt = (((i * 7) % 7) - 3) * 0.7;
+
+      return `
+        <figure class="atelier-sheet" data-id="${work.id}" style="left:${x}px; top:${y}px; width:${width}px; z-index:${i + 1}; transform:rotate(${tilt}deg);">
+          <img src="${work.image}" alt="${copy.title}" loading="lazy" />
+          <figcaption>${copy.title}, ${work.year}</figcaption>
+        </figure>
+      `;
+    }).join("");
+  }
+
+  // Draggable Atelier physics
+  let dragState = null;
+
+  atelierBoard.addEventListener("pointerdown", (e) => {
+    const sheet = e.target.closest(".atelier-sheet");
+    if (!sheet) return;
+    sheet.setPointerCapture(e.pointerId);
+    topZ += 1;
+    sheet.style.zIndex = String(topZ);
+    sheet.classList.add("dragging");
+
+    dragState = {
+      sheet,
+      id: sheet.dataset.id,
+      startX: e.clientX,
+      startY: e.clientY,
+      origLeft: parseFloat(sheet.style.left) || 0,
+      origTop: parseFloat(sheet.style.top) || 0,
+      moved: false
+    };
+  });
+
+  atelierBoard.addEventListener("pointermove", (e) => {
+    if (!dragState) return;
+    const dx = e.clientX - dragState.startX;
+    const dy = e.clientY - dragState.startY;
+    if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
+      dragState.moved = true;
+    }
+    const maxL = atelierBoard.clientWidth - dragState.sheet.offsetWidth - 8;
+    const maxT = atelierBoard.clientHeight - dragState.sheet.offsetHeight - 8;
+    const nextL = Math.max(8, Math.min(maxL, dragState.origLeft + dx));
+    const nextT = Math.max(8, Math.min(maxT, dragState.origTop + dy));
+    dragState.sheet.style.left = `${nextL}px`;
+    dragState.sheet.style.top = `${nextT}px`;
+  });
+
+  function endAtelierDrag() {
+    if (!dragState) return;
+    dragState.sheet.classList.remove("dragging");
+    const wasClick = !dragState.moved;
+    const id = dragState.id;
+    dragState = null;
+    if (wasClick) openLightbox(id);
+  }
+
+  atelierBoard.addEventListener("pointerup", endAtelierDrag);
+  atelierBoard.addEventListener("pointercancel", endAtelierDrag);
+
+  document.getElementById("atelierReset").addEventListener("click", () => {
+    renderAtelier(getFilteredWorks());
+  });
+
+  // View Switcher
+  function setActiveView(view) {
+    currentView = view;
+    document.querySelectorAll(".view-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.view === view);
+    });
+    worksGrid.hidden = view !== "grid";
+    walkView.hidden = view !== "walk";
+    indexView.hidden = view !== "index";
+    atelierView.hidden = view !== "atelier";
+
+    if (view === "atelier") {
+      renderAtelier(getFilteredWorks());
+    }
+  }
+
+  document.querySelectorAll(".view-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setActiveView(btn.dataset.view));
+  });
+
+  // Horizontal Walk scroll helpers
+  document.getElementById("walkPrev").addEventListener("click", () => {
+    walkTrack.scrollBy({ left: -460, behavior: "smooth" });
+  });
+  document.getElementById("walkNext").addEventListener("click", () => {
+    walkTrack.scrollBy({ left: 460, behavior: "smooth" });
+  });
+
+  let walkDrag = null;
+  walkTrack.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") return;
+    walkDrag = { x: e.clientX, sl: walkTrack.scrollLeft, moved: false };
+  });
+  walkTrack.addEventListener("pointermove", (e) => {
+    if (!walkDrag) return;
+    const dx = e.clientX - walkDrag.x;
+    if (Math.abs(dx) > 6) walkDrag.moved = true;
+    walkTrack.scrollLeft = walkDrag.sl - dx;
+  });
+  walkTrack.addEventListener("pointerup", () => {
+    setTimeout(() => { walkDrag = null; }, 0);
+  });
+
+  walkTrack.addEventListener("click", (e) => {
+    if (walkDrag && walkDrag.moved) return;
+    const piece = e.target.closest(".walk-piece");
+    if (piece) openLightbox(piece.dataset.id);
+  });
+
+  // Lightbox + View in Room
   function resetZoom() {
     lbMedia.classList.remove("zoomed");
     lbImg.style.transformOrigin = "center center";
     lbZoomTip.textContent = I18N[currentLang]["lb.zoomHint"];
+  }
+
+  function renderRoomScale(work) {
+    // Bench width is 240px representing a 72-inch (183cm) minimalist gallery bench -> 3.33px/inch
+    const wallW = lbRoom.clientWidth || 640;
+    const benchPx = Math.min(240, wallW * 0.42);
+    const pxPerIn = benchPx / 72;
+    const wPx = Math.max(32, Math.round(work.wIn * pxPerIn));
+    const hPx = Math.max(42, Math.round(work.hIn * pxPerIn));
+
+    roomFrame.style.width = `${wPx}px`;
+    roomFrame.style.height = `${hPx}px`;
+    roomImg.src = work.image;
+    roomImg.alt = `${work[currentLang].title} in gallery room`;
+
+    const wCm = Math.round(work.wIn * 2.54);
+    const hCm = Math.round(work.hIn * 2.54);
+    roomScaleNote.textContent = currentLang === "jp"
+      ? `実寸スケール目安：${work.size}（約 ${hCm} × ${wCm} cm）／ベンチ幅 183 cm 基準`
+      : `True-to-scale wall preview: ${work.size} (${wCm} × ${hCm} cm) above a 72 in (183 cm) gallery bench`;
+  }
+
+  function setLightboxMode(mode) {
+    lbMode = mode;
+    document.querySelectorAll(".lb-mode-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.lbmode === mode);
+    });
+    lbMedia.hidden = mode !== "sheet";
+    lbRoom.hidden = mode !== "room";
+    if (mode === "room") {
+      const list = getFilteredWorks();
+      if (list[lbIndex]) renderRoomScale(list[lbIndex]);
+    }
   }
 
   function renderLightbox() {
@@ -354,6 +637,10 @@
     lbMeta.textContent = `${copy.medium} · ${work.size} · Edition ${work.edition}`;
     lbDesc.textContent = copy.note;
     lbCount.textContent = `${lbIndex + 1} / ${list.length}`;
+
+    if (lbMode === "room") {
+      renderRoomScale(work);
+    }
   }
 
   function openLightbox(workId) {
@@ -364,11 +651,12 @@
       document.querySelectorAll(".med-btn").forEach((b) => {
         b.classList.toggle("active", b.dataset.filter === "all");
       });
-      renderGrid();
+      renderAllViews();
       list = WORKS;
       idx = WORKS.findIndex((w) => w.id === workId);
     }
     lbIndex = Math.max(0, idx);
+    setLightboxMode("sheet");
     renderLightbox();
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
@@ -382,6 +670,23 @@
     startAutoSlide();
   }
 
+  // Theme Toggle (Daylight / Nocturne)
+  function applyTheme(theme) {
+    currentTheme = theme;
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      localStorage.setItem("hp_gallery_theme", theme);
+    } catch {}
+    const key = theme === "daylight" ? "theme.nocturne" : "theme.daylight";
+    themeLabel.setAttribute("data-i18n", key);
+    themeLabel.textContent = I18N[currentLang][key];
+  }
+
+  document.getElementById("themeToggle").addEventListener("click", () => {
+    applyTheme(currentTheme === "daylight" ? "nocturne" : "daylight");
+  });
+
+  // Language Switch
   function applyLanguage(lang) {
     currentLang = lang;
     document.documentElement.lang = lang === "jp" ? "ja" : "en";
@@ -397,11 +702,10 @@
     });
 
     renderStage();
-    renderGrid();
+    renderAllViews();
     if (!lightbox.hidden) renderLightbox();
   }
 
-  // Language switch
   document.querySelectorAll(".lang-btn").forEach((btn) => {
     btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
   });
@@ -442,11 +746,11 @@
       currentFilter = btn.dataset.filter;
       document.querySelectorAll(".med-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      renderGrid();
+      renderAllViews();
     });
   });
 
-  // Works grid click & keyboard
+  // Grid & Index events
   worksGrid.addEventListener("click", (e) => {
     const item = e.target.closest(".work-item");
     if (item) openLightbox(item.dataset.id);
@@ -462,7 +766,23 @@
     }
   });
 
-  // Lightbox zoom & pan
+  indexList.addEventListener("mouseover", (e) => {
+    const row = e.target.closest(".index-row");
+    if (!row) return;
+    const work = WORKS.find((w) => w.id === row.dataset.id);
+    if (work) updateIndexPreview(work);
+  });
+
+  indexList.addEventListener("click", (e) => {
+    const row = e.target.closest(".index-row");
+    if (row) openLightbox(row.dataset.id);
+  });
+
+  // Lightbox Mode & Zoom events
+  document.querySelectorAll(".lb-mode-btn").forEach((btn) => {
+    btn.addEventListener("click", () => setLightboxMode(btn.dataset.lbmode));
+  });
+
   lbMedia.addEventListener("click", (e) => {
     const zoomed = lbMedia.classList.toggle("zoomed");
     if (zoomed) {
@@ -522,8 +842,15 @@
     });
   });
 
-  // Init
+  // Init saved theme
+  try {
+    const saved = localStorage.getItem("hp_gallery_theme");
+    if (saved === "nocturne" || saved === "daylight") {
+      applyTheme(saved);
+    }
+  } catch {}
+
   renderStage();
-  renderGrid();
+  renderAllViews();
   startAutoSlide();
 })();
