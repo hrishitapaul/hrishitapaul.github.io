@@ -3,44 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hrishita Paul — Printmaker</title>
-  <meta name="description" content="Printmaking monograph and selected works of Hrishita Paul (リシタ・ポール) — Collagraph, Woodcut, Mokuhanga, and Etching Viscosity." />
-  <meta property="og:title" content="Hrishita Paul — Printmaker" />
-  <meta property="og:description" content="Selected prints, artist statement, and exhibition history of Kolkata-based printmaker Hrishita Paul." />
+  <title>HRISHITA PAUL</title>
+  <meta name="description" content="Official artist website of Hrishita Paul (リシタ・ポール) — Printmaker working in Collagraph, Woodcut, Mokuhanga, and Etching Viscosity." />
+  <meta property="og:title" content="HRISHITA PAUL — Printmaker" />
+  <meta property="og:description" content="Selected prints, artist statement, biography, and exhibitions of printmaker Hrishita Paul." />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Subtle vertical marginalia -->
-  <aside class="marginalia" aria-hidden="true">
-    <span>HRISHITA PAUL · PRINTMAKING MONOGRAPH · 2024–2026</span>
-  </aside>
-
-  <!-- Minimal Gallery Header -->
+  <!-- White-Cube Navigation (Chiharu Shiota inspired) -->
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="#top" class="wordmark">
-        <span class="wm-en">Hrishita Paul</span>
-        <span class="wm-jp">リシタ・ポール</span>
+      <a href="#top" class="site-title">
+        <span>HRISHITA PAUL</span>
+        <small class="site-title-jp">リシタ・ポール</small>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <nav class="site-nav" aria-label="Main navigation">
         <a href="#works" data-i18n="nav.works">Works</a>
-        <a href="#statement" data-i18n="nav.statement">Statement</a>
-        <a href="#curriculum" data-i18n="nav.cv">Exhibitions &amp; Practice</a>
-        <a href="#colophon" data-i18n="nav.contact">Contact</a>
+        <a href="#biography" data-i18n="nav.bio">Biography</a>
+        <a href="#exhibitions" data-i18n="nav.exhibitions">Exhibitions</a>
+        <a href="#catalogue" data-i18n="nav.catalogue">Catalogue</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
-      <div class="header-right">
-        <button type="button" class="lang-switch" id="langSwitch" aria-label="Switch language">
-          <span class="lang-opt active" data-lang="en">EN</span>
-          <span class="lang-sep">/</span>
-          <span class="lang-opt" data-lang="jp">日本語</span>
-        </button>
-        <button type="button" class="nav-burger" aria-label="Menu" aria-expanded="false">
+      <div class="header-utils">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <span class="lang-div">/</span>
+          <button type="button" class="lang-btn" data-lang="jp">JP</button>
+        </div>
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false">
           <span></span><span></span>
         </button>
       </div>
@@ -48,245 +44,211 @@
   </header>
 
   <main id="top">
-    <!-- Asymmetric Art-First Hero -->
-    <section class="hero">
-      <div class="wrap hero-canvas">
-        <div class="hero-typography">
-          <p class="hero-kicker" data-i18n="hero.kicker">Printmaker · Visual Storyteller · Kolkata</p>
-          <h1 class="hero-name">
-            <span class="line-italic" data-i18n="hero.line1">Mythologies</span>
-            <span class="line-roman" data-i18n="hero.line2">in Ink &amp; Grain</span>
-          </h1>
-          <p class="hero-intro" data-i18n="hero.intro">
-            Collagraph, multi-block woodcut, Japanese water-based Mokuhanga, and viscosity etching—exploring memory, vulnerability, and the recurring alter ego of the horse.
-          </p>
-          <div class="hero-links">
-            <a href="#works" class="editorial-link" data-i18n="hero.enter">Enter Exhibition ↓</a>
-            <a href="https://drive.google.com/file/d/1lWTxSl8hzmBXwvxRvyN6BnWAUJj48xau/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" class="editorial-link muted-link" data-i18n="hero.pdf">Catalogue PDF ↗</a>
-          </div>
-        </div>
-
-        <figure class="hero-plate" id="heroPlate">
-          <div class="plate-surface">
-            <img src="assets/works/work-01.jpg" alt="Untitled, Collagraph 2026 by Hrishita Paul" />
-          </div>
-          <figcaption class="wall-label">
-            <span class="wl-title"><em>Untitled</em>, 2026</span>
-            <span class="wl-meta" data-i18n="hero.plateMeta">Collagraph on paper · 22 × 30 in · Edition 4/4</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <!-- Selected Works: Gallery + Index Views -->
-    <section id="works" class="works-section">
+    <!-- Artwork-First Hero Showcase (Jill Calder & Chiharu Shiota inspired) -->
+    <section class="hero-stage" aria-label="Featured works slideshow">
       <div class="wrap">
-        <div class="works-toolbar">
-          <div class="works-heading">
-            <h2 data-i18n="works.title">Selected Prints</h2>
-            <span class="works-count">2024 — 2026</span>
-          </div>
-
-          <div class="works-controls">
-            <div class="medium-filters" role="tablist" aria-label="Filter by medium">
-              <button type="button" class="text-filter active" data-filter="all" data-i18n="filter.all">All (15)</button>
-              <button type="button" class="text-filter" data-filter="collagraph" data-i18n="filter.collagraph">Collagraph</button>
-              <button type="button" class="text-filter" data-filter="woodcut" data-i18n="filter.woodcut">Woodcut</button>
-              <button type="button" class="text-filter" data-filter="mokuhanga" data-i18n="filter.mokuhanga">Mokuhanga</button>
-              <button type="button" class="text-filter" data-filter="etching" data-i18n="filter.etching">Etching Viscosity</button>
-            </div>
-
-            <div class="view-switcher" role="group" aria-label="View mode">
-              <button type="button" class="view-btn active" data-view="gallery" data-i18n="view.gallery">Gallery</button>
-              <button type="button" class="view-btn" data-view="index" data-i18n="view.index">Index</button>
-            </div>
-          </div>
+        <div class="stage-frame" id="stageFrame">
+          <img id="stageImg" src="assets/works/work-10.jpg" alt="Sway — Woodcut, 2025 by Hrishita Paul" />
         </div>
 
-        <!-- Gallery Asymmetric Stream -->
-        <div class="gallery-stream" id="galleryStream"></div>
+        <div class="stage-bar">
+          <div class="stage-caption" id="stageCaption">
+            <span class="sc-title">Sway</span>
+            <span class="sc-meta">Woodcut · 48 × 72 in · 2025</span>
+          </div>
 
-        <!-- Archive Index List (with floating image preview) -->
-        <div class="archive-index" id="archiveIndex" hidden>
-          <div class="index-table" id="indexTable"></div>
-          <div class="index-preview" id="indexPreview" aria-hidden="true">
-            <img src="assets/works/work-01.jpg" alt="" />
-            <p class="index-preview-cap"></p>
+          <div class="stage-controls">
+            <button type="button" class="stage-arrow" id="stagePrev" aria-label="Previous featured work">←</button>
+            <span class="stage-dots" id="stageDots" aria-label="Slide selector"></span>
+            <button type="button" class="stage-arrow" id="stageNext" aria-label="Next featured work">→</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Artist Statement & Editorial Bio -->
-    <section id="statement" class="statement-section">
-      <div class="wrap statement-layout">
-        <div class="statement-lead-col">
-          <span class="eyebrow-text" data-i18n="statement.kicker">Artist Statement</span>
-          <blockquote class="pull-quote" data-i18n="statement.pull">
-            “Each piece becomes a fragment of a larger mythology—a personal universe where vulnerability meets resilience, and fantasy becomes a way of understanding truth.”
-          </blockquote>
-          <figure class="artist-aside">
-            <img src="assets/portrait.jpg" alt="Hrishita Paul" />
-            <figcaption>
-              <strong>Hrishita Paul</strong>
-              <span data-i18n="statement.bioLine">b. 2000, Kolkata · BFA Visvabharati, MFA GCAC</span>
-            </figcaption>
-          </figure>
-        </div>
-
-        <div class="statement-essay">
-          <p class="dropcap" data-i18n="statement.p1">
-            Through the medium of printmaking, I explore the intersection between personal experience and imagined realities. My work often features illustrations of myself alongside the recurring motif of the horse, an emblem of freedom, power, and an emotional mirror to my inner world. These figures inhabit fantastical realms that emerge from a blend of memory, introspection, and dreams.
-          </p>
-          <p data-i18n="statement.p2">
-            By placing myself within these imagined narratives, I become both storyteller and subject, reconstructing lived experiences into symbolic visuals that blur the boundaries between the real and surreal. The horse, in particular, serves as both companion and alter ego, carrying the weight of emotional states I find difficult to express in literal terms.
-          </p>
-          <p data-i18n="statement.p3">
-            Printmaking allows me to layer, repeat, and transform these motifs, mirroring how memory and identity are constantly revised. Each piece becomes a fragment of a larger mythology, a personal universe where vulnerability meets resilience, and fantasy becomes a way of understanding truth.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Exhibitions, Practice & Education (Typographic Ledger) -->
-    <section id="curriculum" class="ledger-section">
-      <div class="wrap ledger-grid">
-        <div class="ledger-block">
-          <h3 data-i18n="ledger.exhTitle">Exhibitions</h3>
-          <dl class="ledger-list">
-            <div>
-              <dt>2026</dt>
-              <dd>
-                <strong data-i18n="exh.e1Title">3rd Print Biennale 2026</strong>
-                <span data-i18n="exh.e1Loc">Lalit Kala Akademi Regional Centre, Kolkata</span>
-              </dd>
-            </div>
-            <div>
-              <dt>2026</dt>
-              <dd>
-                <strong data-i18n="exh.e2Title">161st Student's Annual Exhibition</strong>
-                <span data-i18n="exh.e2Loc">Government College of Art and Craft, Calcutta</span>
-              </dd>
-            </div>
-            <div>
-              <dt>2025</dt>
-              <dd>
-                <strong data-i18n="exh.e3Title">160th Students' Annual Exhibition</strong>
-                <span data-i18n="exh.e3Loc">Government College of Art and Craft, Calcutta</span>
-              </dd>
-            </div>
-            <div>
-              <dt>2025</dt>
-              <dd>
-                <strong data-i18n="exh.e4Title">133rd All India Annual Art Exhibition</strong>
-                <span data-i18n="exh.e4Loc">The Bombay Art Society</span>
-              </dd>
-            </div>
-            <div>
-              <dt>2022</dt>
-              <dd>
-                <strong data-i18n="exh.e5Title">IPC Mini Print Taiwan 2022</strong>
-                <span data-i18n="exh.e5Loc">Taiwan</span>
-              </dd>
-            </div>
-          </dl>
-        </div>
-
-        <div class="ledger-block">
-          <h3 data-i18n="ledger.eduTitle">Education</h3>
-          <dl class="ledger-list">
-            <div>
-              <dt>2026</dt>
-              <dd>
-                <strong data-i18n="edu.mfaTitle">Master of Fine Arts (MFA)</strong>
-                <span data-i18n="edu.mfaSchool">Government College of Art and Craft, Kolkata</span>
-              </dd>
-            </div>
-            <div>
-              <dt>2024</dt>
-              <dd>
-                <strong data-i18n="edu.bfaTitle">Bachelor of Fine Arts (BFA)</strong>
-                <span data-i18n="edu.bfaSchool">Kalabhavana, Visvabharati University, Santiniketan</span>
-              </dd>
-            </div>
-          </dl>
-
-          <h3 class="sub-ledger-heading" data-i18n="ledger.practiceTitle">Mediums &amp; Studio Practice</h3>
-          <div class="practice-prose">
-            <p><em data-i18n="practice.reliefK">Relief —</em> Woodcut, Mokuhanga, Woodblock, Wood Engraving, Linocut</p>
-            <p><em data-i18n="practice.intaglioK">Intaglio —</em> Collagraphy, Etching Viscosity, Etching, Aquatint, Engraving, Sugar-lift, Gum / Spit Bite, Mezzotint, Drypoint</p>
-            <p><em data-i18n="practice.planoK">Planographic &amp; Stencil —</em> Lithography, Screen Printing / Serigraphy</p>
-            <p><em data-i18n="practice.otherK">Extended Practice —</em> Painting, Digital Illustration, 2D Animation, Ceramics</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Colophon & Contact -->
-    <footer id="colophon" class="colophon-section">
+    <!-- Works Archive -->
+    <section id="works" class="section">
       <div class="wrap">
-        <div class="colophon-grid">
-          <div>
-            <span class="eyebrow-text" data-i18n="colophon.kicker">Inquiries · Editions · Commissions</span>
-            <h2 class="colophon-heading" data-i18n="colophon.title">Studio &amp; Correspondence</h2>
-            <p class="colophon-note" data-i18n="colophon.note">
-              For exhibition inquiries, studio roles, print editions, or visual storytelling collaborations in Japan and internationally.
+        <div class="section-bar">
+          <h2 class="section-heading" data-i18n="works.heading">Works</h2>
+
+          <div class="medium-nav" role="tablist" aria-label="Filter works by medium">
+            <button type="button" class="med-btn active" data-filter="all" data-i18n="filter.all">All</button>
+            <button type="button" class="med-btn" data-filter="collagraph" data-i18n="filter.collagraph">Collagraph</button>
+            <button type="button" class="med-btn" data-filter="woodcut" data-i18n="filter.woodcut">Woodcut</button>
+            <button type="button" class="med-btn" data-filter="mokuhanga" data-i18n="filter.mokuhanga">Mokuhanga</button>
+            <button type="button" class="med-btn" data-filter="etching" data-i18n="filter.etching">Etching Viscosity</button>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- Biography & Artist Statement -->
+    <section id="biography" class="section section-rule">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 class="section-heading" data-i18n="bio.heading">Biography</h2>
+        </div>
+
+        <div class="bio-grid">
+          <div class="bio-profile">
+            <figure class="bio-photo">
+              <img src="assets/portrait.jpg" alt="Hrishita Paul" />
+            </figure>
+
+            <div class="bio-facts">
+              <p class="bio-lead" data-i18n="bio.intro">
+                <strong>Hrishita Paul</strong> (b. 2000, Kolkata, India) is a printmaker working across collagraph, woodcut, Japanese water-based Mokuhanga, lithography, serigraphy, digital illustration, ceramics, and 2D animation.
+              </p>
+
+              <div class="bio-subsection">
+                <h3 data-i18n="bio.eduTitle">Education</h3>
+                <ul>
+                  <li>
+                    <span>2026</span>
+                    <span data-i18n="bio.mfa">Master of Fine Arts (MFA), Government College of Art and Craft, Kolkata</span>
+                  </li>
+                  <li>
+                    <span>2024</span>
+                    <span data-i18n="bio.bfa">Bachelor of Fine Arts (BFA), Kalabhavana, Visvabharati University, Santiniketan</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bio-subsection">
+                <h3 data-i18n="bio.mediumsTitle">Mediums</h3>
+                <p class="bio-mediums-list" data-i18n="bio.mediumsText">
+                  Relief (Woodcut, Mokuhanga, Woodblock, Wood Engraving, Linocut) · Intaglio (Collagraphy, Etching Viscosity, Etching, Aquatint, Engraving, Sugar-lift, Gum/Spit Bite, Mezzotint, Drypoint) · Planographic (Lithography) · Stencil (Screen Printing / Serigraphy) · Painting · Digital Illustration · Ceramics · 2D Animation
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bio-statement">
+            <h3 data-i18n="bio.statementTitle">Artist Statement</h3>
+            <p data-i18n="statement.p1">
+              Through the medium of printmaking, I explore the intersection between personal experience and imagined realities. My work often features illustrations of myself alongside the recurring motif of the horse, an emblem of freedom, power, and an emotional mirror to my inner world. These figures inhabit fantastical realms that emerge from a blend of memory, introspection, and dreams.
             </p>
-            <div class="colophon-mail">
-              <a href="mailto:hrishita.paul.155000@gmail.com">hrishita.paul.155000@gmail.com</a>
-              <button type="button" class="copy-inline" id="copyEmailBtn" data-i18n="contact.copy">Copy</button>
+            <p data-i18n="statement.p2">
+              By placing myself within these imagined narratives, I become both storyteller and subject, reconstructing lived experiences into symbolic visuals that blur the boundaries between the real and surreal. The horse, in particular, serves as both companion and alter ego, carrying the weight of emotional states I find difficult to express in literal terms.
+            </p>
+            <p data-i18n="statement.p3">
+              Printmaking allows me to layer, repeat, and transform these motifs, mirroring how memory and identity are constantly revised. Each piece becomes a fragment of a larger mythology, a personal universe where vulnerability meets resilience, and fantasy becomes a way of understanding truth.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exhibitions Archive -->
+    <section id="exhibitions" class="section section-rule">
+      <div class="wrap">
+        <div class="section-bar">
+          <h2 class="section-heading" data-i18n="exh.heading">Exhibitions</h2>
+        </div>
+
+        <div class="exh-archive">
+          <div class="exh-year-group">
+            <div class="exh-yr">2026</div>
+            <div class="exh-rows">
+              <div class="exh-row">
+                <span class="exh-name" data-i18n="exh.e1Title">3rd Print Biennale 2026</span>
+                <span class="exh-place" data-i18n="exh.e1Loc">Lalit Kala Akademi Regional Centre, Kolkata</span>
+              </div>
+              <div class="exh-row">
+                <span class="exh-name" data-i18n="exh.e2Title">161st Student's Annual Exhibition 2026</span>
+                <span class="exh-place" data-i18n="exh.e2Loc">Government College of Art and Craft, Calcutta</span>
+              </div>
             </div>
           </div>
 
-          <div class="colophon-links">
-            <a href="https://drive.google.com/file/d/1lWTxSl8hzmBXwvxRvyN6BnWAUJj48xau/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
-              <span data-i18n="colophon.pdf">Full Portfolio PDF</span>
-              <span>↗</span>
-            </a>
-            <a href="https://www.instagram.com/___hrishita___15500/" target="_blank" rel="noopener noreferrer">
-              <span>Instagram (@___hrishita___15500)</span>
-              <span>↗</span>
-            </a>
-            <a href="https://www.linkedin.com/in/hrishita-paul-rb1505200024" target="_blank" rel="noopener noreferrer">
-              <span>LinkedIn</span>
-              <span>↗</span>
-            </a>
-            <a href="https://github.com/hrishitapaul" target="_blank" rel="noopener noreferrer">
-              <span>GitHub</span>
-              <span>↗</span>
-            </a>
+          <div class="exh-year-group">
+            <div class="exh-yr">2025</div>
+            <div class="exh-rows">
+              <div class="exh-row">
+                <span class="exh-name" data-i18n="exh.e3Title">160th Students' Annual Exhibition 2025</span>
+                <span class="exh-place" data-i18n="exh.e3Loc">Government College of Art and Craft, Calcutta</span>
+              </div>
+              <div class="exh-row">
+                <span class="exh-name" data-i18n="exh.e4Title">133rd All India Annual Art Exhibition 2025</span>
+                <span class="exh-place" data-i18n="exh.e4Loc">The Bombay Art Society</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="exh-year-group">
+            <div class="exh-yr">2022</div>
+            <div class="exh-rows">
+              <div class="exh-row">
+                <span class="exh-name" data-i18n="exh.e5Title">IPC Mini Print Taiwan 2022</span>
+                <span class="exh-place" data-i18n="exh.e5Loc">Taiwan</span>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="colophon-foot">
-          <span>© 2026 Hrishita Paul (リシタ・ポール)</span>
-          <span data-i18n="colophon.langs">Bengali · English · Hindi · Japanese (studying)</span>
+    <!-- Catalogue / Publications -->
+    <section id="catalogue" class="section section-rule">
+      <div class="wrap catalogue-row">
+        <div>
+          <h2 class="section-heading" data-i18n="cat.heading">Catalogue</h2>
+          <p class="cat-sub" data-i18n="cat.desc">Complete printmaking portfolio PDF (2024–2026) available to view or download.</p>
         </div>
+        <a class="plain-link" href="https://drive.google.com/file/d/1lWTxSl8hzmBXwvxRvyN6BnWAUJj48xau/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" data-i18n="cat.open">
+          Open Portfolio PDF ↗
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <footer id="contact" class="section section-rule site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <h2 class="section-heading" data-i18n="contact.heading">Contact</h2>
+          <p class="footer-note" data-i18n="contact.note">For exhibition inquiries, studio roles, editions, and collaborations.</p>
+          <a class="footer-email" href="mailto:hrishita.paul.155000@gmail.com">hrishita.paul.155000@gmail.com</a>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://www.instagram.com/___hrishita___15500/" target="_blank" rel="noopener noreferrer">Instagram (@___hrishita___15500) ↗</a>
+          <a href="https://www.linkedin.com/in/hrishita-paul-rb1505200024" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a href="https://github.com/hrishitapaul" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="wrap footer-bottom">
+        <span>© 2026 Hrishita Paul</span>
+        <span data-i18n="contact.langs">Bengali · English · Hindi · Japanese (studying)</span>
       </div>
     </footer>
   </main>
 
-  <!-- Print Room Loupe Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
-    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-    <div class="lightbox-stage">
-      <button type="button" class="lb-close" id="lightboxClose" aria-label="Close">×</button>
+  <!-- White-Cube Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+    <div class="lb-backdrop" id="lbBackdrop"></div>
+    <div class="lb-shell">
+      <button type="button" class="lb-close" id="lbClose" aria-label="Close">×</button>
 
-      <div class="lb-image-pane" id="lightboxPane" title="Click to inspect ink &amp; grain">
-        <img id="lightboxImg" src="" alt="" />
-        <span class="zoom-hint" id="zoomHint" data-i18n="lb.zoomHint">Click image to zoom 2×</span>
+      <div class="lb-media" id="lbMedia">
+        <img id="lbImg" src="" alt="" />
+        <span class="lb-zoom-tip" id="lbZoomTip" data-i18n="lb.zoomHint">Click image to zoom</span>
       </div>
 
-      <div class="lb-caption-pane">
-        <span class="lb-series" id="lightboxSeries"></span>
-        <h3 id="lightboxTitle"></h3>
-        <p class="lb-specs" id="lightboxSpecs"></p>
-        <p class="lb-note" id="lightboxDesc"></p>
+      <div class="lb-aside">
+        <div class="lb-details">
+          <h3 id="lbTitle"></h3>
+          <p class="lb-meta" id="lbMeta"></p>
+          <p class="lb-desc" id="lbDesc"></p>
+        </div>
 
-        <div class="lb-controls">
-          <button type="button" class="lb-nav-btn" id="lightboxPrev">← <span data-i18n="lb.prev">Prev</span></button>
-          <span class="lb-counter" id="lightboxCounter"></span>
-          <button type="button" class="lb-nav-btn" id="lightboxNext"><span data-i18n="lb.next">Next</span> →</button>
+        <div class="lb-nav">
+          <button type="button" id="lbPrev">← <span data-i18n="lb.prev">Prev</span></button>
+          <span id="lbCount"></span>
+          <button type="button" id="lbNext"><span data-i18n="lb.next">Next</span> →</button>
         </div>
       </div>
     </div>
