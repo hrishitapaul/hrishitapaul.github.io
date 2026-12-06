@@ -8,6 +8,9 @@
       "nav.contact": "Contact",
       "theme.nocturne": "Nocturne",
       "theme.daylight": "Daylight",
+      "hero.line1": "Impressions",
+      "hero.line2": "of Memory & Myth",
+      "hero.whisper": "Printmaking · Woodcut · Collagraph · Mokuhanga · Etching Viscosity",
       "works.heading": "Works",
       "filter.all": "All",
       "filter.collagraph": "Collagraph",
@@ -29,6 +32,7 @@
       "bio.mediumsTitle": "Mediums",
       "bio.mediumsText": "Relief (Woodcut, Mokuhanga, Woodblock, Wood Engraving, Linocut) · Intaglio (Collagraphy, Etching Viscosity, Etching, Aquatint, Engraving, Sugar-lift, Gum/Spit Bite, Mezzotint, Drypoint) · Planographic (Lithography) · Stencil (Screen Printing / Serigraphy) · Painting · Digital Illustration · Ceramics · 2D Animation",
       "bio.statementTitle": "Artist Statement",
+      "statement.pull": "“Each piece becomes a fragment of a larger mythology—where vulnerability meets resilience, and fantasy becomes a way of understanding truth.”",
       "statement.p1": "Through the medium of printmaking, I explore the intersection between personal experience and imagined realities. My work often features illustrations of myself alongside the recurring motif of the horse, an emblem of freedom, power, and an emotional mirror to my inner world. These figures inhabit fantastical realms that emerge from a blend of memory, introspection, and dreams.",
       "statement.p2": "By placing myself within these imagined narratives, I become both storyteller and subject, reconstructing lived experiences into symbolic visuals that blur the boundaries between the real and surreal. The horse, in particular, serves as both companion and alter ego, carrying the weight of emotional states I find difficult to express in literal terms.",
       "statement.p3": "Printmaking allows me to layer, repeat, and transform these motifs, mirroring how memory and identity are constantly revised. Each piece becomes a fragment of a larger mythology, a personal universe where vulnerability meets resilience, and fantasy becomes a way of understanding truth.",
@@ -64,6 +68,9 @@
       "nav.contact": "連絡先",
       "theme.nocturne": "暗室展示",
       "theme.daylight": "白壁展示",
+      "hero.line1": "記憶と神話の",
+      "hero.line2": "版画表現",
+      "hero.whisper": "版画 · 木版画 · コラグラフ · 水性木版（Mokuhanga） · ビスコシティー",
       "works.heading": "作品 / Works",
       "filter.all": "すべて",
       "filter.collagraph": "コラグラフ",
@@ -85,6 +92,7 @@
       "bio.mediumsTitle": "専門技法",
       "bio.mediumsText": "凸版（木版画・水性木版／Mokuhanga・板目木版・木口木版・リノカット） · 凹版（コラグラフ・ビスコシティー・エッチング・アクアチント・銅版彫版・シュガーリフト・スピットバイト・メゾチント・ドライポイント） · 平版（リトグラフ） · 孔版（シルクスクリーン） · 絵画 · デジタルイラストレーション · 陶芸 · 2Dアニメーション",
       "bio.statementTitle": "ステートメント",
+      "statement.pull": "「一つひとつの作品は、傷つきやすさと強靭さが出会い、空想が真実を理解する手段となる私的な神話の一片なのです。」",
       "statement.p1": "私は版画という表現媒体を通じて、個人的な経験と想像上の現実が交差する領域を探求しています。作品には私自身の姿とともに、自由と力、そして内面世界を映す感情の鏡として「馬」のモチーフが繰り返し登場します。これらの形象は、記憶・内省・夢が織りなす幻想的な世界の中に息づいています。",
       "statement.p2": "想像の物語の中に自分自身を置くことで、私は語り手であると同時に主題そのものとなり、実体験を現実と超現実の境界を曖昧にする象徴的なビジュアルへと再構成します。とりわけ馬は伴走者であり分身でもあり、言葉では言い表しがたい感情の重みを受け止める存在です。",
       "statement.p3": "版画の技法は、記憶やアイデンティティが絶えず書き換えられていく様子を映し出すかのように、モチーフを重ね合わせ、反復し、変容させることを可能にします。一つひとつの作品は、傷つきやすさと強靭さが出会い、空想が真実を理解する手段となる私的な神話の一片なのです。",
@@ -298,6 +306,7 @@
   ];
 
   const FEATURED_IDS = ["work-10", "work-01", "work-09", "work-08", "work-13"];
+  const ROMAN = ["I", "II", "III", "IV", "V"];
 
   let currentLang = "en";
   let currentFilter = "all";
@@ -313,6 +322,7 @@
   const stageImg = document.getElementById("stageImg");
   const stageCaption = document.getElementById("stageCaption");
   const stageDots = document.getElementById("stageDots");
+  const heroPlateIndex = document.getElementById("heroPlateIndex");
 
   const worksGrid = document.getElementById("worksGrid");
   const walkView = document.getElementById("walkView");
@@ -337,7 +347,208 @@
   const lbCount = document.getElementById("lbCount");
   const lbZoomTip = document.getElementById("lbZoomTip");
   const themeLabel = document.getElementById("themeLabel");
+  const scrollFill = document.getElementById("scrollFill");
 
+  /* -------------------------------------------------------------
+   * 1. Live Generative Sumi-Ink & Pigment Ambient Canvas
+   * ----------------------------------------------------------- */
+  const canvas = document.getElementById("inkCanvas");
+  const ctx = canvas ? canvas.getContext("2d") : null;
+  const pointer = { x: -999, y: -999, tx: -999, ty: -999 };
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (canvas && ctx && !prefersReducedMotion) {
+    let cw = 0;
+    let ch = 0;
+    let dpr = 1;
+    let t = 0;
+
+    const motes = Array.from({ length: 34 }, (_, i) => ({
+      x: Math.random(),
+      y: Math.random(),
+      r: 0.9 + (i % 4) * 0.65,
+      speedY: 0.00018 + Math.random() * 0.00025,
+      drift: Math.random() * Math.PI * 2,
+      kind: i % 7 === 0 ? "cinnabar" : i % 3 === 0 ? "ochre" : "ink"
+    }));
+
+    function resizeCanvas() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cw = window.innerWidth;
+      ch = window.innerHeight;
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    function drawAmbient() {
+      t += 0.0065;
+      pointer.x += (pointer.tx - pointer.x) * 0.08;
+      pointer.y += (pointer.ty - pointer.y) * 0.08;
+
+      ctx.clearRect(0, 0, cw, ch);
+      const dark = currentTheme === "nocturne";
+
+      // 3 organic flowing print-wash curves
+      for (let w = 0; w < 3; w++) {
+        ctx.beginPath();
+        const baseY = ch * (0.22 + w * 0.28);
+        const amp = 34 + w * 14;
+        for (let x = 0; x <= cw + 40; x += 36) {
+          let y = baseY + Math.sin(x * 0.0032 + t * (0.8 + w * 0.2) + w * 2.1) * amp
+                        + Math.cos(x * 0.0017 - t * 0.5) * (amp * 0.45);
+          const dx = x - pointer.x;
+          const dy = y - pointer.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 180) {
+            const push = (1 - dist / 180) * 28;
+            y += dy >= 0 ? push : -push;
+          }
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        if (w === 1) {
+          ctx.strokeStyle = dark ? "rgba(200, 86, 69, 0.065)" : "rgba(164, 56, 42, 0.055)";
+        } else {
+          ctx.strokeStyle = dark ? "rgba(242, 238, 230, 0.045)" : "rgba(22, 21, 19, 0.04)";
+        }
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+      }
+
+      // Drifting pigment motes
+      for (const m of motes) {
+        m.y -= m.speedY;
+        m.drift += 0.012;
+        if (m.y < -0.05) {
+          m.y = 1.05;
+          m.x = Math.random();
+        }
+        let px = m.x * cw + Math.sin(m.drift) * 18;
+        let py = m.y * ch;
+
+        const dx = px - pointer.x;
+        const dy = py - pointer.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 150 && dist > 0.1) {
+          const force = (1 - dist / 150) * 26;
+          px += (dx / dist) * force;
+          py += (dy / dist) * force;
+        }
+
+        if (m.kind === "cinnabar") {
+          ctx.fillStyle = dark ? "rgba(200, 86, 69, 0.28)" : "rgba(164, 56, 42, 0.22)";
+        } else if (m.kind === "ochre") {
+          ctx.fillStyle = dark ? "rgba(218, 179, 114, 0.18)" : "rgba(155, 118, 60, 0.16)";
+        } else {
+          ctx.fillStyle = dark ? "rgba(242, 238, 230, 0.16)" : "rgba(22, 21, 19, 0.12)";
+        }
+        ctx.beginPath();
+        ctx.arc(px, py, m.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawAmbient);
+    }
+
+    requestAnimationFrame(drawAmbient);
+  }
+
+  /* -------------------------------------------------------------
+   * 2. Custom Spring Gallery Cursor
+   * ----------------------------------------------------------- */
+  const galleryCursor = document.getElementById("galleryCursor");
+  const cursorLabel = document.getElementById("cursorLabel");
+  const cursorPos = { x: -100, y: -100 };
+
+  if (galleryCursor && !prefersReducedMotion) {
+    window.addEventListener("mousemove", (e) => {
+      pointer.tx = e.clientX;
+      pointer.ty = e.clientY;
+      if (!galleryCursor.classList.contains("visible")) {
+        cursorPos.x = e.clientX;
+        cursorPos.y = e.clientY;
+        galleryCursor.classList.add("visible");
+      }
+
+      const target = e.target.closest("[data-cursor], .work-item, .walk-piece, .atelier-sheet, a, button");
+      if (target && (target.hasAttribute("data-cursor") || target.classList.contains("work-item") || target.classList.contains("walk-piece"))) {
+        const label = target.getAttribute("data-cursor") || "VIEW";
+        cursorLabel.textContent = label;
+        galleryCursor.classList.add("has-label");
+        galleryCursor.classList.remove("is-link");
+      } else if (target && target.classList.contains("atelier-sheet")) {
+        cursorLabel.textContent = "DRAG";
+        galleryCursor.classList.add("has-label");
+        galleryCursor.classList.remove("is-link");
+      } else if (target && (target.tagName === "A" || target.tagName === "BUTTON")) {
+        galleryCursor.classList.remove("has-label");
+        galleryCursor.classList.add("is-link");
+      } else {
+        galleryCursor.classList.remove("has-label", "is-link");
+      }
+    });
+
+    document.addEventListener("mouseleave", () => {
+      galleryCursor.classList.remove("visible");
+      pointer.tx = -999;
+      pointer.ty = -999;
+    });
+
+    function animateCursor() {
+      cursorPos.x += (pointer.tx - cursorPos.x) * 0.2;
+      cursorPos.y += (pointer.ty - cursorPos.y) * 0.2;
+      galleryCursor.style.left = `${cursorPos.x}px`;
+      galleryCursor.style.top = `${cursorPos.y}px`;
+      requestAnimationFrame(animateCursor);
+    }
+    requestAnimationFrame(animateCursor);
+  }
+
+  /* -------------------------------------------------------------
+   * 3. Scroll Progress Ink Line & Reveal Choreography
+   * ----------------------------------------------------------- */
+  function updateScrollLine() {
+    if (!scrollFill) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    scrollFill.style.height = `${pct}%`;
+  }
+
+  window.addEventListener("scroll", updateScrollLine, { passive: true });
+  updateScrollLine();
+
+  let revealObserver = null;
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+  }
+
+  function observeReveals() {
+    const els = document.querySelectorAll(".reveal, .work-item");
+    if (!revealObserver) {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    els.forEach((el) => {
+      if (!el.classList.contains("is-visible")) {
+        revealObserver.observe(el);
+      }
+    });
+  }
+
+  /* -------------------------------------------------------------
+   * 4. Featured Hero Stage
+   * ----------------------------------------------------------- */
   function getFeaturedWork() {
     const id = FEATURED_IDS[slideIdx];
     return WORKS.find((w) => w.id === id) || WORKS[0];
@@ -346,12 +557,16 @@
   function renderStage() {
     const work = getFeaturedWork();
     const copy = work[currentLang];
+    if (heroPlateIndex) {
+      heroPlateIndex.textContent = `PLATE ${ROMAN[slideIdx]} / V`;
+    }
+
     stageImg.style.opacity = "0";
     setTimeout(() => {
       stageImg.src = work.image;
       stageImg.alt = `${copy.title} — ${copy.medium}, ${work.year}`;
       stageImg.style.opacity = "1";
-    }, 120);
+    }, 140);
 
     stageCaption.innerHTML = `
       <span class="sc-title">${copy.title}</span>
@@ -378,6 +593,9 @@
     }
   }
 
+  /* -------------------------------------------------------------
+   * 5. Four Works Views (Grid, Walk, Index, Atelier)
+   * ----------------------------------------------------------- */
   function getFilteredWorks() {
     return currentFilter === "all"
       ? WORKS
@@ -387,11 +605,12 @@
   function renderAllViews() {
     const list = getFilteredWorks();
 
-    // 1. Grid View
-    worksGrid.innerHTML = list.map((work) => {
+    // 1. Grid View with staggered entrance delay
+    worksGrid.innerHTML = list.map((work, i) => {
       const copy = work[currentLang];
+      const delay = (i % 3) * 85;
       return `
-        <figure class="work-item" data-id="${work.id}" tabindex="0" role="button" aria-label="${copy.title} (${copy.medium}, ${work.year})">
+        <figure class="work-item" data-id="${work.id}" data-cursor="VIEW" style="transition-delay:${delay}ms" tabindex="0" role="button" aria-label="${copy.title} (${copy.medium}, ${work.year})">
           <div class="work-thumb">
             <img src="${work.image}" alt="${copy.title} — ${copy.medium}, ${work.year}" loading="lazy" />
           </div>
@@ -407,7 +626,7 @@
     walkTrack.innerHTML = list.map((work) => {
       const copy = work[currentLang];
       return `
-        <figure class="walk-piece" data-id="${work.id}" tabindex="0" role="button">
+        <figure class="walk-piece" data-id="${work.id}" data-cursor="VIEW" tabindex="0" role="button">
           <img src="${work.image}" alt="${copy.title} — ${copy.medium}, ${work.year}" loading="lazy" />
           <figcaption>
             <span class="work-title">${copy.title}, ${work.year}</span>
@@ -437,6 +656,7 @@
 
     // 4. Interactive Atelier Studio Floor
     renderAtelier(list);
+    observeReveals();
   }
 
   function updateIndexPreview(work) {
@@ -471,7 +691,7 @@
       const tilt = (((i * 7) % 7) - 3) * 0.7;
 
       return `
-        <figure class="atelier-sheet" data-id="${work.id}" style="left:${x}px; top:${y}px; width:${width}px; z-index:${i + 1}; transform:rotate(${tilt}deg);">
+        <figure class="atelier-sheet" data-id="${work.id}" data-tilt="${tilt}" style="left:${x}px; top:${y}px; width:${width}px; z-index:${i + 1}; transform:rotate(${tilt}deg);">
           <img src="${work.image}" alt="${copy.title}" loading="lazy" />
           <figcaption>${copy.title}, ${work.year}</figcaption>
         </figure>
@@ -479,7 +699,7 @@
     }).join("");
   }
 
-  // Draggable Atelier physics
+  // Draggable Atelier velocity-tilt physics
   let dragState = null;
 
   atelierBoard.addEventListener("pointerdown", (e) => {
@@ -495,8 +715,10 @@
       id: sheet.dataset.id,
       startX: e.clientX,
       startY: e.clientY,
+      lastX: e.clientX,
       origLeft: parseFloat(sheet.style.left) || 0,
       origTop: parseFloat(sheet.style.top) || 0,
+      baseTilt: parseFloat(sheet.dataset.tilt) || 0,
       moved: false
     };
   });
@@ -505,6 +727,8 @@
     if (!dragState) return;
     const dx = e.clientX - dragState.startX;
     const dy = e.clientY - dragState.startY;
+    const vx = e.clientX - dragState.lastX;
+    dragState.lastX = e.clientX;
     if (Math.abs(dx) > 5 || Math.abs(dy) > 5) {
       dragState.moved = true;
     }
@@ -512,13 +736,17 @@
     const maxT = atelierBoard.clientHeight - dragState.sheet.offsetHeight - 8;
     const nextL = Math.max(8, Math.min(maxL, dragState.origLeft + dx));
     const nextT = Math.max(8, Math.min(maxT, dragState.origTop + dy));
+    const dynamicTilt = Math.max(-8, Math.min(8, dragState.baseTilt + vx * 0.35));
+
     dragState.sheet.style.left = `${nextL}px`;
     dragState.sheet.style.top = `${nextT}px`;
+    dragState.sheet.style.transform = `rotate(${dynamicTilt}deg) scale(1.03)`;
   });
 
   function endAtelierDrag() {
     if (!dragState) return;
     dragState.sheet.classList.remove("dragging");
+    dragState.sheet.style.transform = `rotate(${dragState.baseTilt}deg)`;
     const wasClick = !dragState.moved;
     const id = dragState.id;
     dragState = null;
@@ -545,6 +773,8 @@
 
     if (view === "atelier") {
       renderAtelier(getFilteredWorks());
+    } else if (view === "grid") {
+      observeReveals();
     }
   }
 
@@ -581,7 +811,9 @@
     if (piece) openLightbox(piece.dataset.id);
   });
 
-  // Lightbox + View in Room
+  /* -------------------------------------------------------------
+   * 6. Lightbox + True-Scale View in Room
+   * ----------------------------------------------------------- */
   function resetZoom() {
     lbMedia.classList.remove("zoomed");
     lbImg.style.transformOrigin = "center center";
@@ -589,7 +821,6 @@
   }
 
   function renderRoomScale(work) {
-    // Bench width is 240px representing a 72-inch (183cm) minimalist gallery bench -> 3.33px/inch
     const wallW = lbRoom.clientWidth || 640;
     const benchPx = Math.min(240, wallW * 0.42);
     const pxPerIn = benchPx / 72;
@@ -670,7 +901,9 @@
     startAutoSlide();
   }
 
-  // Theme Toggle (Daylight / Nocturne)
+  /* -------------------------------------------------------------
+   * 7. Theme & Language
+   * ----------------------------------------------------------- */
   function applyTheme(theme) {
     currentTheme = theme;
     document.documentElement.setAttribute("data-theme", theme);
@@ -686,7 +919,6 @@
     applyTheme(currentTheme === "daylight" ? "nocturne" : "daylight");
   });
 
-  // Language Switch
   function applyLanguage(lang) {
     currentLang = lang;
     document.documentElement.lang = lang === "jp" ? "ja" : "en";
@@ -852,5 +1084,6 @@
 
   renderStage();
   renderAllViews();
+  observeReveals();
   startAutoSlide();
 })();

@@ -10,14 +10,27 @@
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- White-Cube / Nocturne Gallery Navigation -->
+  <!-- Live Generative Sumi-Ink & Pigment Ambient Canvas -->
+  <canvas id="inkCanvas" class="ink-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Scroll Ink Line -->
+  <div class="scroll-line" aria-hidden="true"><span id="scrollFill"></span></div>
+
+  <!-- Custom Gallery Cursor (desktop pointer only) -->
+  <div class="gallery-cursor" id="galleryCursor" aria-hidden="true">
+    <span class="cursor-ring"></span>
+    <span class="cursor-label" id="cursorLabel"></span>
+  </div>
+
+  <!-- Header -->
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="#top" class="site-title">
+        <span class="seal-dot" aria-hidden="true">版</span>
         <span>HRISHITA PAUL</span>
         <small class="site-title-jp">リシタ・ポール</small>
       </a>
@@ -50,32 +63,67 @@
   </header>
 
   <main id="top">
-    <!-- Artwork-First Hero Slideshow -->
+    <!-- Artwork-First Animated Hero Stage -->
     <section class="hero-stage" aria-label="Featured works slideshow">
-      <div class="wrap">
-        <div class="stage-frame" id="stageFrame">
-          <img id="stageImg" src="assets/works/work-10.jpg" alt="Sway — Woodcut, 2025 by Hrishita Paul" />
+      <div class="wrap hero-layout">
+        <div class="hero-poetic-col">
+          <span class="hero-plate-index" id="heroPlateIndex">PLATE I / V</span>
+          <h1 class="hero-display">
+            <em data-i18n="hero.line1">Impressions</em>
+            <span data-i18n="hero.line2">of Memory &amp; Myth</span>
+          </h1>
+          <p class="hero-whisper" data-i18n="hero.whisper">
+            Printmaking · Woodcut · Collagraph · Mokuhanga · Etching Viscosity
+          </p>
         </div>
 
-        <div class="stage-bar">
-          <div class="stage-caption" id="stageCaption">
-            <span class="sc-title">Sway</span>
-            <span class="sc-meta">Woodcut · 48 × 72 in · 2025</span>
+        <div class="stage-wrap">
+          <div class="stage-frame" id="stageFrame" data-cursor="VIEW">
+            <img id="stageImg" src="assets/works/work-10.jpg" alt="Sway — Woodcut, 2025 by Hrishita Paul" />
           </div>
 
-          <div class="stage-controls">
-            <button type="button" class="stage-arrow" id="stagePrev" aria-label="Previous featured work">←</button>
-            <span class="stage-dots" id="stageDots" aria-label="Slide selector"></span>
-            <button type="button" class="stage-arrow" id="stageNext" aria-label="Next featured work">→</button>
+          <div class="stage-bar">
+            <div class="stage-caption" id="stageCaption">
+              <span class="sc-title">Sway</span>
+              <span class="sc-meta">Woodcut · 48 × 72 in · 2025</span>
+            </div>
+
+            <div class="stage-controls">
+              <button type="button" class="stage-arrow" id="stagePrev" aria-label="Previous featured work">←</button>
+              <span class="stage-dots" id="stageDots" aria-label="Slide selector"></span>
+              <button type="button" class="stage-arrow" id="stageNext" aria-label="Next featured work">→</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Live Meditative Printmaking Ribbon -->
+    <div class="ink-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>COLLAGRAPH</span><i>·</i>
+        <span>WOODCUT</span><i>·</i>
+        <span>MOKUHANGA</span><i>·</i>
+        <span>ETCHING VISCOSITY</span><i>·</i>
+        <span>LITHOGRAPHY</span><i>·</i>
+        <span>SERIGRAPHY</span><i>·</i>
+        <span>2D ANIMATION</span><i>·</i>
+        <span>CERAMICS</span><i>·</i>
+        <span>COLLAGRAPH</span><i>·</i>
+        <span>WOODCUT</span><i>·</i>
+        <span>MOKUHANGA</span><i>·</i>
+        <span>ETCHING VISCOSITY</span><i>·</i>
+        <span>LITHOGRAPHY</span><i>·</i>
+        <span>SERIGRAPHY</span><i>·</i>
+        <span>2D ANIMATION</span><i>·</i>
+        <span>CERAMICS</span><i>·</i>
+      </div>
+    </div>
+
     <!-- Works Archive with 4 Curated Views -->
     <section id="works" class="section">
       <div class="wrap">
-        <div class="section-bar">
+        <div class="section-bar reveal">
           <h2 class="section-heading" data-i18n="works.heading">Works</h2>
 
           <div class="works-toolbar-right">
@@ -96,7 +144,7 @@
           </div>
         </div>
 
-        <!-- 1. Grid View (White-Cube Wall) -->
+        <!-- 1. Grid View -->
         <div class="works-grid" id="worksGrid"></div>
 
         <!-- 2. Horizontal Emakimono Walk View -->
@@ -136,12 +184,12 @@
     <!-- Biography & Artist Statement -->
     <section id="biography" class="section section-rule">
       <div class="wrap">
-        <div class="section-bar">
+        <div class="section-bar reveal">
           <h2 class="section-heading" data-i18n="bio.heading">Biography</h2>
         </div>
 
         <div class="bio-grid">
-          <div class="bio-profile">
+          <div class="bio-profile reveal">
             <figure class="bio-photo">
               <img src="assets/portrait.jpg" alt="Hrishita Paul" />
             </figure>
@@ -174,8 +222,11 @@
             </div>
           </div>
 
-          <div class="bio-statement">
+          <div class="bio-statement reveal">
             <h3 data-i18n="bio.statementTitle">Artist Statement</h3>
+            <blockquote class="statement-pull" data-i18n="statement.pull">
+              “Each piece becomes a fragment of a larger mythology—where vulnerability meets resilience, and fantasy becomes a way of understanding truth.”
+            </blockquote>
             <p data-i18n="statement.p1">
               Through the medium of printmaking, I explore the intersection between personal experience and imagined realities. My work often features illustrations of myself alongside the recurring motif of the horse, an emblem of freedom, power, and an emotional mirror to my inner world. These figures inhabit fantastical realms that emerge from a blend of memory, introspection, and dreams.
             </p>
@@ -193,11 +244,11 @@
     <!-- Exhibitions Archive -->
     <section id="exhibitions" class="section section-rule">
       <div class="wrap">
-        <div class="section-bar">
+        <div class="section-bar reveal">
           <h2 class="section-heading" data-i18n="exh.heading">Exhibitions</h2>
         </div>
 
-        <div class="exh-archive">
+        <div class="exh-archive reveal">
           <div class="exh-year-group">
             <div class="exh-yr">2026</div>
             <div class="exh-rows">
@@ -241,7 +292,7 @@
 
     <!-- Catalogue / Publications -->
     <section id="catalogue" class="section section-rule">
-      <div class="wrap catalogue-row">
+      <div class="wrap catalogue-row reveal">
         <div>
           <h2 class="section-heading" data-i18n="cat.heading">Catalogue</h2>
           <p class="cat-sub" data-i18n="cat.desc">Complete printmaking portfolio PDF (2024–2026) available to view or download.</p>
@@ -254,7 +305,7 @@
 
     <!-- Contact -->
     <footer id="contact" class="section section-rule site-footer">
-      <div class="wrap footer-grid">
+      <div class="wrap footer-grid reveal">
         <div>
           <h2 class="section-heading" data-i18n="contact.heading">Contact</h2>
           <p class="footer-note" data-i18n="contact.note">For exhibition inquiries, studio roles, editions, and collaborations.</p>
