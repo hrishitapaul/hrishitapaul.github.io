@@ -11,6 +11,7 @@
       "hero.line1": "Impressions",
       "hero.line2": "of Memory & Myth",
       "hero.whisper": "Printmaking · Woodcut · Collagraph · Mokuhanga · Etching Viscosity",
+      "hero.lensHint": "Glide to reveal · Click to inspect",
       "works.heading": "Works",
       "filter.all": "All",
       "filter.collagraph": "Collagraph",
@@ -71,6 +72,7 @@
       "hero.line1": "記憶と神話の",
       "hero.line2": "版画表現",
       "hero.whisper": "版画 · 木版画 · コラグラフ · 水性木版（Mokuhanga） · ビスコシティー",
+      "hero.lensHint": "カーソルで水滴レンズ · クリックで拡大",
       "works.heading": "作品 / Works",
       "filter.all": "すべて",
       "filter.collagraph": "コラグラフ",
@@ -547,8 +549,252 @@
   }
 
   /* -------------------------------------------------------------
-   * 4. Featured Hero Stage
+   * 4. Featured Hero Stage + WebGL Liquid Lens Shader
    * ----------------------------------------------------------- */
+  const lensCanvas = document.getElementById("heroLensCanvas");
+  let updateLensTexture = () => {};
+
+  (function initLiquidLens() {
+    if (!lensCanvas || prefersReducedMotion) return;
+    const gl = lensCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, antialias: true });
+    if (!gl) return;
+
+    const vsSrc = `
+      attribute vec2 a_pos;
+      varying vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const fsSrc = `
+      precision highp float;
+      varying vec2 v_uv;
+      uniform sampler2D u_tex;
+      uniform vec2 u_canvasSize;
+      uniform vec2 u_imgSize;
+      uniform float u_time;
+      uniform float u_dark;
+      uniform vec3 u_blobs[5];
+
+      void main() {
+        if (u_imgSize.x < 1.0 || u_imgSize.y < 1.0) discard;
+        float canvasAspect = u_canvasSize.x / max(1.0, u_canvasSize.y);
+        float imgAspect = u_imgSize.x / max(1.0, u_imgSize.y);
+        vec2 scale = (canvasAspect > imgAspect)
+          ? vec2(imgAspect / canvasAspect, 1.0)
+          : vec2(1.0, canvasAspect / imgAspect);
+        vec2 imgUv = (v_uv - 0.5) / scale + 0.5;
+        if (imgUv.x < 0.0 || imgUv.x > 1.0 || imgUv.y < 0.0 || imgUv.y > 1.0) {
+          discard;
+        }
+
+        // Aspect-corrected space for organic Gaussian metaballs
+        vec2 p = (v_uv - 0.5) * vec2(canvasAspect, 1.0);
+        float field = 0.0;
+        vec2 grad = vec2(0.0);
+        for (int i = 0; i < 5; i++) {
+          vec2 bp = (u_blobs[i].xy - 0.5) * vec2(canvasAspect, 1.0);
+          float r = u_blobs[i].z;
+          vec2 d = p - bp;
+          float d2 = dot(d, d);
+          float g = exp(-d2 / (2.0 * r * r));
+          field += g;
+          grad += g * (-d / (r * r));
+        }
+
+        // Shoreline coastline wave distortion
+        float coastNoise = sin(p.x * 16.0 + u_time * 1.5) * cos(p.y * 14.0 - u_time * 1.2) * 0.042
+                         + sin((p.x + p.y) * 25.0 - u_time * 2.0) * 0.022;
+        float f = field + coastNoise;
+
+        float lensMask = smoothstep(0.58, 0.84, f);
+        float shoreRing = smoothstep(0.50, 0.72, f) * (1.0 - smoothstep(0.72, 0.96, f));
+
+        // Base veiled print (etched sepia-graphite monochrome outside the lens)
+        vec4 raw = texture2D(u_tex, imgUv);
+        float luma = dot(raw.rgb, vec3(0.299, 0.587, 0.114));
+        vec3 etchedLight = mix(vec3(0.24, 0.21, 0.19), vec3(0.95, 0.93, 0.89), luma * 0.88 + 0.12);
+        vec3 etchedDark  = mix(vec3(0.08, 0.075, 0.07), vec3(0.76, 0.72, 0.66), luma * 0.72 + 0.05);
+        vec3 outerCol = mix(etchedLight, etchedDark, u_dark);
+
+        // Refracted & softened shoreline inside the liquid lens
+        vec2 refrUv = clamp(imgUv + grad * 0.015 * (0.35 + 0.65 * shoreRing), 0.002, 0.998);
+        vec2 texel = (1.0 / max(u_imgSize, vec2(1.0))) * (1.8 + shoreRing * 4.5);
+        vec3 sharpCol = texture2D(u_tex, refrUv).rgb;
+        vec3 blurCol = (
+          sharpCol +
+          texture2D(u_tex, clamp(refrUv + vec2(texel.x, 0.0), 0.002, 0.998)).rgb +
+          texture2D(u_tex, clamp(refrUv - vec2(texel.x, 0.0), 0.002, 0.998)).rgb +
+          texture2D(u_tex, clamp(refrUv + vec2(0.0, texel.y), 0.002, 0.998)).rgb +
+          texture2D(u_tex, clamp(refrUv - vec2(0.0, texel.y), 0.002, 0.998)).rgb
+        ) * 0.2;
+
+        vec3 innerCol = mix(sharpCol, blurCol, shoreRing * 0.72);
+        innerCol += vec3(0.98, 0.96, 0.92) * shoreRing * 0.11;
+
+        vec3 finalRgb = mix(outerCol, innerCol, lensMask);
+        gl_FragColor = vec4(finalRgb, 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        gl.deleteShader(s);
+        return null;
+      }
+      return s;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vsSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return;
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const posLoc = gl.getAttribLocation(prog, "a_pos");
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+    const uTex = gl.getUniformLocation(prog, "u_tex");
+    const uCanvasSize = gl.getUniformLocation(prog, "u_canvasSize");
+    const uImgSize = gl.getUniformLocation(prog, "u_imgSize");
+    const uTime = gl.getUniformLocation(prog, "u_time");
+    const uDark = gl.getUniformLocation(prog, "u_dark");
+    const uBlobs = gl.getUniformLocation(prog, "u_blobs");
+    gl.uniform1i(uTex, 0);
+
+    let imgW = 0;
+    let imgH = 0;
+    let lensReady = false;
+    let hovering = false;
+    let targetX = 0.5;
+    let targetY = 0.52;
+    let lt = 0;
+
+    const blobs = [
+      { x: 0.5, y: 0.52, r: 0.14, lerp: 0.22 },
+      { x: 0.5, y: 0.52, r: 0.11, lerp: 0.13 },
+      { x: 0.5, y: 0.52, r: 0.088, lerp: 0.082 },
+      { x: 0.5, y: 0.52, r: 0.068, lerp: 0.052 },
+      { x: 0.5, y: 0.52, r: 0.052, lerp: 0.034 }
+    ];
+
+    function resizeLens() {
+      const rect = stageFrame.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(1, Math.round(rect.width * dpr));
+      const h = Math.max(1, Math.round(rect.height * dpr));
+      if (lensCanvas.width !== w || lensCanvas.height !== h) {
+        lensCanvas.width = w;
+        lensCanvas.height = h;
+      }
+      gl.viewport(0, 0, w, h);
+    }
+
+    resizeLens();
+    window.addEventListener("resize", resizeLens);
+
+    function uploadTexture(imgEl) {
+      if (!imgEl.complete || !imgEl.naturalWidth) return;
+      try {
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgEl);
+        imgW = imgEl.naturalWidth;
+        imgH = imgEl.naturalHeight;
+        lensReady = true;
+        stageFrame.classList.add("lens-active");
+      } catch {
+        // Fallback cleanly to standard <img> if opened over restricted file:// origin
+        lensReady = false;
+        stageFrame.classList.remove("lens-active");
+      }
+    }
+
+    updateLensTexture = (src) => {
+      const loader = new Image();
+      loader.onload = () => uploadTexture(loader);
+      loader.src = src;
+    };
+
+    if (stageImg.complete && stageImg.naturalWidth) {
+      uploadTexture(stageImg);
+    } else {
+      stageImg.addEventListener("load", () => uploadTexture(stageImg), { once: true });
+    }
+
+    function updatePointerFromClient(cx, cy) {
+      const rect = stageFrame.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      targetX = Math.max(0, Math.min(1, (cx - rect.left) / rect.width));
+      targetY = Math.max(0, Math.min(1, 1 - (cy - rect.top) / rect.height));
+      hovering = true;
+    }
+
+    stageFrame.addEventListener("mousemove", (e) => updatePointerFromClient(e.clientX, e.clientY));
+    stageFrame.addEventListener("touchmove", (e) => {
+      if (e.touches && e.touches[0]) {
+        updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: true });
+    stageFrame.addEventListener("mouseleave", () => {
+      hovering = false;
+    });
+
+    function renderLensFrame() {
+      lt += 0.016;
+      if (lensReady) {
+        resizeLens();
+        if (!hovering) {
+          targetX = 0.5 + Math.sin(lt * 0.62) * 0.16;
+          targetY = 0.52 + Math.sin(lt * 1.05) * 0.12;
+        }
+
+        const flat = [];
+        for (let i = 0; i < blobs.length; i++) {
+          const b = blobs[i];
+          const leader = i === 0 ? { x: targetX, y: targetY } : blobs[i - 1];
+          b.x += (leader.x - b.x) * b.lerp;
+          b.y += (leader.y - b.y) * b.lerp;
+          const pulse = b.r * (1 + 0.06 * Math.sin(lt * 1.8 + i));
+          flat.push(b.x, b.y, pulse);
+        }
+
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(uCanvasSize, lensCanvas.width, lensCanvas.height);
+        gl.uniform2f(uImgSize, imgW, imgH);
+        gl.uniform1f(uTime, lt);
+        gl.uniform1f(uDark, currentTheme === "nocturne" ? 1.0 : 0.0);
+        gl.uniform3fv(uBlobs, new Float32Array(flat));
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      requestAnimationFrame(renderLensFrame);
+    }
+
+    requestAnimationFrame(renderLensFrame);
+  })();
+
   function getFeaturedWork() {
     const id = FEATURED_IDS[slideIdx];
     return WORKS.find((w) => w.id === id) || WORKS[0];
@@ -561,6 +807,7 @@
       heroPlateIndex.textContent = `PLATE ${ROMAN[slideIdx]} / V`;
     }
 
+    updateLensTexture(work.image);
     stageImg.style.opacity = "0";
     setTimeout(() => {
       stageImg.src = work.image;
