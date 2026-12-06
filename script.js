@@ -2,21 +2,23 @@
   const I18N = {
     en: {
       "nav.about": "About",
-      "nav.portfolio": "Portfolio",
+      "nav.portfolio": "Selected Works",
       "nav.craft": "Mediums",
       "nav.exhibitions": "Exhibitions",
       "nav.contact": "Contact",
       "hero.eyebrow": "Printmaker Artist · Visual Storyteller",
-      "hero.lead": "Bridging traditional printmaking craftsmanship—relief, intaglio, lithography, and serigraphy—with contemporary illustration, ceramics, and 2D animation.",
+      "hero.lead": "Exploring the intersection of personal experience and imagined realities through Collagraph, Woodcut, Mokuhanga, Etching Viscosity, illustration, and 2D animation.",
       "hero.deg1": "MFA 2026 · GCAC Kolkata",
       "hero.deg2": "BFA 2024 · Kalabhavana, Visvabharati",
       "hero.avail": "Open to Opportunities in Japan",
-      "hero.ctaPortfolio": "Open Full Portfolio PDF ↗",
-      "hero.ctaExplore": "Explore Practice & Works",
+      "hero.ctaExplore": "Browse Selected Works (15)",
+      "hero.ctaPortfolio": "Open Original PDF ↗",
       "hero.caption": "Hrishita Paul · Kolkata, India",
       "about.title": "Artist Statement & Background",
-      "about.sub": "Traditional discipline meets contemporary design",
-      "about.quote": "“Passionate about visual storytelling and creative expression, my artistic journey is a fusion of traditional craftsmanship and modern design principles. Armed with a background in BFA and MFA, I have honed my skills through formal education and hands-on studio practice, continually striving to stay at the forefront of design trends so my work remains fresh and relevant.”",
+      "about.sub": "Memory, introspection, and the recurring motif of the horse",
+      "about.p1": "Through the medium of printmaking, I explore the intersection between personal experience and imagined realities. My work often features illustrations of myself alongside the recurring motif of the horse, an emblem of freedom, power, and an emotional mirror to my inner world. These figures inhabit fantastical realms that emerge from a blend of memory, introspection, and dreams.",
+      "about.p2": "By placing myself within these imagined narratives, I become both storyteller and subject, reconstructing lived experiences into symbolic visuals that blur the boundaries between the real and surreal. The horse, in particular, serves as both companion and alter ego, carrying the weight of emotional states I find difficult to express in literal terms.",
+      "about.p3": "Printmaking allows me to layer, repeat, and transform these motifs, mirroring how memory and identity are constantly revised. Each piece becomes a fragment of a larger mythology, a personal universe where vulnerability meets resilience, and fantasy becomes a way of understanding truth.",
       "about.langLabel": "Languages:",
       "about.langBn": "Bengali (Native)",
       "about.langEn": "English (Business)",
@@ -29,25 +31,25 @@
       "edu.bfaSchool": "Kalabhavana, Visvabharati University, Santiniketan",
       "edu.hseTitle": "12th Class (WBCHSE)",
       "edu.sseTitle": "10th Class (WBBSE)",
-      "portfolio.title": "Portfolio & Studio Disciplines",
-      "portfolio.sub": "View the complete artwork PDF or filter studio disciplines below",
-      "portfolio.pdfBadge": "COMPLETE ARCHIVE",
-      "portfolio.pdfTitle": "Selected Works & Printmaking Portfolio (PDF)",
-      "portfolio.pdfDesc": "Explore original woodcuts, intaglio etchings, lithographs, screen prints, digital illustrations, and exhibition works compiled in the full portfolio document.",
+      "portfolio.title": "Selected Works (2024–2026)",
+      "portfolio.sub": "15 original printmaking editions from the portfolio — click any work to view full scale",
+      "portfolio.pdfBadge": "CATALOGUE PDF",
+      "portfolio.pdfTitle": "Download or Preview Original Portfolio PDF",
+      "portfolio.pdfDesc": "All 15 works above are compiled alongside the artist statement in the downloadable portfolio booklet hosted on Google Drive.",
       "portfolio.openDrive": "View Full PDF on Google Drive ↗",
       "portfolio.togglePreview": "Preview PDF Inline",
       "portfolio.hidePreview": "Hide PDF Preview",
-      "filter.all": "All Disciplines",
-      "filter.relief": "Relief",
-      "filter.intaglio": "Intaglio",
-      "filter.plano": "Planographic & Screen",
-      "filter.digital": "Digital & Fine Art",
+      "filter.all": "All Works (15)",
+      "filter.collagraph": "Collagraph (7)",
+      "filter.woodcut": "Woodcut (6)",
+      "filter.mokuhanga": "Mokuhanga (1)",
+      "filter.etching": "Etching Viscosity (1)",
       "craft.title": "Printmaking & Creative Techniques",
       "craft.sub": "Specialized studio processes practiced across BFA and MFA training",
-      "craft.reliefTitle": "Relief Printmaking",
-      "craft.reliefDesc": "Carving expressive grain, high-contrast linework, and multi-block tonal registration on wood and linoleum matrices.",
-      "craft.intaglioTitle": "Intaglio Printmaking",
-      "craft.intaglioDesc": "Delicate acid-etched textures, velvety mezzotint grounds, painterly spit-bite washes, and tactile collagraphic plates.",
+      "craft.reliefTitle": "Relief Printmaking & Mokuhanga",
+      "craft.reliefDesc": "Large-scale multi-block woodcuts and Japanese water-based Mokuhanga prints carving expressive grain and luminous tonal layering.",
+      "craft.intaglioTitle": "Intaglio & Collagraphy",
+      "craft.intaglioDesc": "Textural collagraph matrices, multi-viscosity color etching, acid-etched aquatint, velvety mezzotint grounds, and drypoint.",
       "craft.planoTitle": "Lithography & Serigraphy",
       "craft.planoDesc": "Stone and plate lithography alongside layered silkscreen editions balancing fine brushwork with graphic precision.",
       "craft.otherTitle": "Digital, Motion & Fine Art",
@@ -76,22 +78,24 @@
       "footer.note": "Printmaker Artist · Kolkata, India"
     },
     jp: {
-      "nav.about": "プロフィール",
-      "nav.portfolio": "作品・専門",
+      "nav.about": "ステートメント",
+      "nav.portfolio": "作品集",
       "nav.craft": "版画技法",
       "nav.exhibitions": "展示歴",
       "nav.contact": "連絡先",
       "hero.eyebrow": "版画家・プリントメイカー ／ ビジュアルストーリーテラー",
-      "hero.lead": "木版・銅版・リトグラフ・シルクスクリーンといった伝統的な版画技法と、デジタルイラストレーション・陶芸・2Dアニメーションを融合した表現を制作しています。",
+      "hero.lead": "コラグラフ、木版画、木版（水性木版／Mokuhanga）、ビスコシティー・エッチングなどの版画技法を中心に、イラストレーションや2Dアニメーションを通じて個人的な経験と想像世界を描き出しています。",
       "hero.deg1": "MFA 2026 · コルカタ国立美術工芸大学大学院",
       "hero.deg2": "BFA 2024 · ヴィシュヴァ・バーラティ大学",
       "hero.avail": "日本での就業・制作機会を希望",
-      "hero.ctaPortfolio": "ポートフォリオPDFを開く ↗",
-      "hero.ctaExplore": "制作領域・展示実績を見る",
+      "hero.ctaExplore": "厳選作品を見る (15点)",
+      "hero.ctaPortfolio": "オリジナルPDFを開く ↗",
       "hero.caption": "リシタ・ポール · コルカタ（インド）",
-      "about.title": "ステートメント・経歴",
-      "about.sub": "伝統的な手仕事と現代的なデザイン原則の融合",
-      "about.quote": "「視覚的なストーリーテリングと創造的表現に強い情熱を持ち、伝統的な職人技と現代的なデザイン原則を融合させた制作を行っています。BFAおよびMFA課程で培った専門教育と実制作の経験を基に、常に最新のデザイントレンドを取り入れ、時代に合った新鮮な表現を追求しています。」",
+      "about.title": "アーティスト・ステートメント＆経歴",
+      "about.sub": "記憶・内省・そして自由と力の象徴としての馬のモチーフ",
+      "about.p1": "私は版画という表現媒体を通じて、個人的な経験と想像上の現実が交差する領域を探求しています。作品には私自身の姿とともに、自由と力、そして内面世界を映す感情の鏡として「馬」のモチーフが繰り返し登場します。これらの形象は、記憶・内省・夢が織りなす幻想的な世界の中に息づいています。",
+      "about.p2": "想像の物語の中に自分自身を置くことで、私は語り手であると同時に主題そのものとなり、実体験を現実と超現実の境界を曖昧にする象徴的なビジュアルへと再構成します。とりわけ馬は伴走者であり分身でもあり、言葉では言い表しがたい感情の重みを受け止める存在です。",
+      "about.p3": "版画の技法は、記憶やアイデンティティが絶えず書き換えられていく様子を映し出すかのように、モチーフを重ね合わせ、反復し、変容させることを可能にします。一つひとつの作品は、傷つきやすさと強靭さが出会い、空想が真実を理解する手段となる私的な神話の一片なのです。",
       "about.langLabel": "対応言語：",
       "about.langBn": "ベンガル語（母語）",
       "about.langEn": "英語（ビジネスレベル）",
@@ -104,25 +108,25 @@
       "edu.bfaSchool": "ヴィシュヴァ・バーラティ大学 カラ・バヴァナ（美術学部）",
       "edu.hseTitle": "高等中等教育修了（12年次 / WBCHSE）",
       "edu.sseTitle": "中等教育修了（10年次 / WBBSE）",
-      "portfolio.title": "ポートフォリオ・制作分野",
-      "portfolio.sub": "全作品をまとめたPDFの閲覧、または制作分野別の詳細をご覧いただけます",
-      "portfolio.pdfBadge": "ポートフォリオ集",
-      "portfolio.pdfTitle": "厳選作品集・版画ポートフォリオ（PDF）",
-      "portfolio.pdfDesc": "木版画、銅版エッチング、リトグラフ、シルクスクリーン、デジタルイラストレーション、展示作品などをまとめたポートフォリオPDFです。",
+      "portfolio.title": "制作作品（2024年〜2026年）",
+      "portfolio.sub": "ポートフォリオ収録の版画作品15点 ― クリックで拡大表示できます",
+      "portfolio.pdfBadge": "作品集 PDF",
+      "portfolio.pdfTitle": "オリジナル・ポートフォリオPDFの閲覧・ダウンロード",
+      "portfolio.pdfDesc": "上記の全15作品およびアーティスト・ステートメントを収録したGoogle Drive上のポートフォリオ冊子です。",
       "portfolio.openDrive": "Google DriveでPDFを見る ↗",
       "portfolio.togglePreview": "ページ内でプレビュー",
       "portfolio.hidePreview": "プレビューを閉じる",
-      "filter.all": "すべて",
-      "filter.relief": "凸版（レリーフ）",
-      "filter.intaglio": "凹版（インタリオ）",
-      "filter.plano": "平版・孔版",
-      "filter.digital": "デジタル・立体",
+      "filter.all": "すべて (15)",
+      "filter.collagraph": "コラグラフ (7)",
+      "filter.woodcut": "木版画 (6)",
+      "filter.mokuhanga": "水性木版 Mokuhanga (1)",
+      "filter.etching": "エッチング・ビスコシティー (1)",
       "craft.title": "専門技法・制作技術",
       "craft.sub": "BFA・MFA課程で習得・実践してきた各種版画および美術技法",
-      "craft.reliefTitle": "凸版画（Relief Printmaking）",
-      "craft.reliefDesc": "木目や彫りの質感を活かした木版画・板目木版・木口木版およびリノカットによる力強い線表現と多版刷り。",
-      "craft.intaglioTitle": "凹版画（Intaglio Printmaking）",
-      "craft.intaglioDesc": "腐蝕銅版（エッチング、アクアチント、シュガーリフト、ガムバイト／スピットバイト）からメゾチント、ドライポイント、コラグラフまで幅広く対応。",
+      "craft.reliefTitle": "凸版画・木版（Mokuhanga）",
+      "craft.reliefDesc": "大判の多色木版画から日本の伝統的な水性木版画（Mokuhanga）まで、木の質感と重層的な色彩表現を追求しています。",
+      "craft.intaglioTitle": "凹版画・コラグラフ",
+      "craft.intaglioDesc": "素材の質感を生かすコラグラフ、粘度の異なるインクによるビスコシティー・エッチング、アクアチント、メゾチント、ドライポイントに対応。",
       "craft.planoTitle": "平版・孔版（リトグラフ／シルクスクリーン）",
       "craft.planoDesc": "リトグラフの繊細な描画性と、スクリーンプリント（セリグラフ）の鮮やかなレイヤー表現を両立した版画制作。",
       "craft.otherTitle": "デジタル・2Dアニメーション・絵画・陶芸",
@@ -143,7 +147,7 @@
       "exh.tagAnnual": "年次展",
       "exh.tagNational": "全国展",
       "exh.tagIntl": "国際展",
-      "contact.eyebrow": "制作依頼 · 就職·スタジオ採用 · コラボレーション",
+      "contact.eyebrow": "制作依頼 · 就職・スタジオ採用 · コラボレーション",
       "contact.title": "お問い合わせ",
       "contact.desc": "日本および海外での版画アーティスト職、イラストレーション／ビジュアル制作、展示に関するご相談はお気軽にご連絡ください。",
       "contact.copy": "メールアドレスをコピー",
@@ -152,203 +156,229 @@
     }
   };
 
-  /**
-   * Studio discipline plates.
-   * To show your own artwork image in any card, add your image under `assets/works/`
-   * and set `image: "assets/works/your-file.jpg"` on the matching item below.
-   */
-  const PLATES = [
+  const WORKS = [
     {
-      id: "relief-woodcut",
-      category: "relief",
-      plateNo: "PLATE I",
-      image: "",
-      en: {
-        tag: "Relief Printmaking",
-        title: "Woodcut & Woodblock",
-        summary: "Carved wood matrices capturing organic grain, rhythmic contrast, and hand-burnished impressions.",
-        meta: "Techniques: Woodcut · Woodblock · Wood Engraving · Linocut"
-      },
-      jp: {
-        tag: "凸版画（レリーフ）",
-        title: "木版画・板目木版",
-        summary: "木の温もりと彫りの鋭さを活かし、手摺りならではの質感とコントラストを追求した凸版表現。",
-        meta: "技法：木版画・板目木版・木口木版・リノカット"
-      },
-      svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="300" fill="#f5efe4"/>
-        <rect x="34" y="28" width="332" height="244" fill="#1b1917"/>
-        <path d="M55 245 C120 175, 160 110, 215 155 C265 195, 305 120, 345 65" fill="none" stroke="#faf7f2" stroke-width="5"/>
-        <path d="M55 215 C110 140, 175 85, 225 125 C270 160, 305 90, 345 48" fill="none" stroke="#e4d9c5" stroke-width="2.5"/>
-        <circle cx="132" cy="96" r="28" fill="#b83b2b"/>
-        <path d="M60 258 H340 M75 248 H325" stroke="#faf7f2" stroke-width="2"/>
-      </svg>`
+      id: "work-01",
+      category: "collagraph",
+      image: "assets/works/work-01.jpg",
+      year: "2026",
+      size: '22" × 30"',
+      edition: "4/4",
+      en: { title: "Untitled", medium: "Collagraph", note: "Intricately textured collagraph exploring an intimate dialogue between figure and horse against patterned geometry." },
+      jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "幾何学文様を背景に、人物と馬の静かな対話と温かな質感を刻んだコラグラフ作品。" }
     },
     {
-      id: "intaglio-etching",
-      category: "intaglio",
-      plateNo: "PLATE II",
-      image: "",
-      en: {
-        tag: "Intaglio Printmaking",
-        title: "Etching, Aquatint & Mezzotint",
-        summary: "Fine incised copperplate lines layered with tonal aquatint, sugar-lift, spit-bite, and velvety drypoint burrs.",
-        meta: "Techniques: Etching · Aquatint · Sugar-lift · Gum/Spit Bite · Mezzotint · Drypoint"
-      },
-      jp: {
-        tag: "凹版画（インタリオ）",
-        title: "エッチング・アクアチント・メゾチント",
-        summary: "銅版上の繊細な線描に、アクアチントやシュガーリフト、スピットバイト、ドライポイントの豊かな階調を重ねた凹版制作。",
-        meta: "技法：エッチング・アクアチント・シュガーリフト・スピットバイト・メゾチント・ドライポイント"
-      },
-      svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="300" fill="#f3ece0"/>
-        <rect x="44" y="34" width="312" height="232" fill="none" stroke="#8c6d3f" stroke-width="1.5"/>
-        <rect x="52" y="42" width="296" height="216" fill="#ebe2d2" stroke="#191816" stroke-width="1"/>
-        <g stroke="#191816" stroke-opacity="0.7" stroke-width="1">
-          <line x1="70" y1="60" x2="220" y2="230"/><line x1="88" y1="60" x2="238" y2="230"/>
-          <line x1="106" y1="60" x2="256" y2="230"/><line x1="124" y1="60" x2="274" y2="230"/>
-          <line x1="220" y1="60" x2="70" y2="230"/><line x1="242" y1="60" x2="92" y2="230"/>
-        </g>
-        <circle cx="258" cy="146" r="52" fill="#191816" fill-opacity="0.86"/>
-        <circle cx="242" cy="134" r="18" fill="#b83b2b"/>
-      </svg>`
+      id: "work-02",
+      category: "collagraph",
+      image: "assets/works/work-02.jpg",
+      year: "2026",
+      size: '9" × 13"',
+      edition: "2/4",
+      en: { title: "Amorous Embrace", medium: "Collagraph", note: "Deep indigo hair currents and warm ochre textures weave memory and tenderness across the tactile plate." },
+      jp: { title: "Amorous Embrace", medium: "コラグラフ", note: "深い藍色の流れと温かな黄土色のマチエールが記憶と親密さを織りなす作品。" }
     },
     {
-      id: "intaglio-collagraph",
-      category: "intaglio",
-      plateNo: "PLATE III",
-      image: "",
-      en: {
-        tag: "Intaglio & Texture",
-        title: "Collagraphy & Engraving",
-        summary: "Tactile relief-intaglio hybrid matrices and precision burin engraving exploring surface memory and depth.",
-        meta: "Techniques: Collagraphy · Engraving"
-      },
-      jp: {
-        tag: "凹版・テクスチャ",
-        title: "コラグラフ・エングレーヴィング",
-        summary: "素材の質感を版に定着させるコラグラフと、ビュランによる精細な直刻彫版が織りなす立体的なマチエール。",
-        meta: "技法：コラグラフ・エングレーヴィング"
-      },
-      svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="300" fill="#efe8da"/>
-        <rect x="40" y="32" width="320" height="236" fill="#faf7f2" stroke="#191816" stroke-width="1.5"/>
-        <polygon points="80,230 165,70 250,230" fill="#2c2825"/>
-        <polygon points="175,230 245,105 320,230" fill="#b83b2b" fill-opacity="0.85"/>
-        <line x1="65" y1="245" x2="335" y2="245" stroke="#191816" stroke-width="2"/>
-      </svg>`
+      id: "work-03",
+      category: "collagraph",
+      image: "assets/works/work-03.jpg",
+      year: "2026",
+      size: '20" × 13"',
+      edition: "2/4",
+      en: { title: "Agony", medium: "Collagraph", note: "Crimson-inked horse and blindfolded figure fused within an architectural patchwork of checkered plate marks." },
+      jp: { title: "Agony", medium: "コラグラフ", note: "鮮やかな紅の馬と目隠しをした人物像が、格子状の版目とともに融合する表現力豊かな一作。" }
     },
     {
-      id: "plano-lithography",
-      category: "planographic",
-      plateNo: "PLATE IV",
-      image: "",
-      en: {
-        tag: "Planographic Print",
-        title: "Lithography",
-        summary: "Expressive tusche washes and crayon marks drawn directly onto limestone and plate matrices.",
-        meta: "Technique: Stone & Plate Lithography"
-      },
-      jp: {
-        tag: "平版画",
-        title: "リトグラフ（石版画）",
-        summary: "描画材の筆致や滲みをそのまま紙面へ写し取る、水と油の反発を活かした平版表現。",
-        meta: "技法：リトグラフ"
-      },
-      svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="300" fill="#f6f1e6"/>
-        <rect x="42" y="30" width="316" height="240" fill="#fffdf8" stroke="#c5bba8"/>
-        <ellipse cx="195" cy="145" rx="95" ry="74" fill="#d9cfc0"/>
-        <path d="M110 155 Q195 75 285 155 Q205 215 110 155Z" fill="#191816" fill-opacity="0.82"/>
-        <circle cx="255" cy="95" r="20" fill="#b83b2b"/>
-      </svg>`
+      id: "work-04",
+      category: "collagraph",
+      image: "assets/works/work-04.jpg",
+      year: "2026",
+      size: '22" × 30"',
+      edition: "A/P",
+      en: { title: "Untitled", medium: "Collagraph", note: "Dynamic horizontal composition uniting fragmented textile-like patterns with rearing equine motion." },
+      jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "断片的な線描と躍動する馬の姿が画面を横断する横長構図のコラグラフ（A/P）。" }
     },
     {
-      id: "screen-serigraphy",
-      category: "planographic",
-      plateNo: "PLATE V",
-      image: "",
-      en: {
-        tag: "Stencil & Edition",
-        title: "Screen Printing / Serigraphy",
-        summary: "Crisp multi-layer ink registration uniting contemporary graphic composition with hand-pulled editioning.",
-        meta: "Technique: Screen Printing · Serigraphy"
-      },
-      jp: {
-        tag: "孔版画",
-        title: "スクリーンプリント・シルクスクリーン",
-        summary: "鮮明な面構成と多色刷りの重なりにより、グラフィック性と手刷りの温かみを両立した孔版制作。",
-        meta: "技法：スクリーンプリント／シルクスクリーン"
-      },
-      svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="300" fill="#f2ebe0"/>
-        <rect x="65" y="45" width="160" height="190" fill="#b83b2b" fill-opacity="0.88"/>
-        <rect x="175" y="65" width="160" height="190" fill="#191816" fill-opacity="0.85"/>
-        <circle cx="200" cy="150" r="44" fill="#faf7f2"/>
-      </svg>`
+      id: "work-05",
+      category: "collagraph",
+      image: "assets/works/work-05.jpg",
+      year: "2026",
+      size: '9" × 13"',
+      edition: "4/4",
+      en: { title: "Untitled", medium: "Collagraph", note: "Compact square-framed collagraph balancing luminous yellow orbs, cobalt wave patterns, and quiet introspection." },
+      jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "光る球体と藍の波紋、内省的な人物像が凝縮された小品コラグラフ。" }
     },
     {
-      id: "digital-fineart",
-      category: "digital",
-      plateNo: "PLATE VI",
-      image: "",
-      en: {
-        tag: "Digital · Motion · Ceramics",
-        title: "Illustration, 2D Animation & Ceramics",
-        summary: "Narrative digital illustration, frame-driven 2D animation, painting, and sculptural ceramic practice.",
-        meta: "Disciplines: Digital Illustration · 2D Animation · Painting · Ceramics"
-      },
-      jp: {
-        tag: "デジタル・立体・絵画",
-        title: "デジタルイラスト・2Dアニメ・絵画・陶芸",
-        summary: "版画で培ったストーリーテリングを、デジタルイラストレーション、2Dアニメーション、絵画、陶芸へと展開。",
-        meta: "分野：デジタルイラストレーション・2Dアニメーション・絵画・陶芸"
-      },
-      svg: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
-        <rect width="400" height="300" fill="#f5efe4"/>
-        <rect x="46" y="42" width="132" height="216" fill="#191816"/>
-        <rect x="196" y="42" width="158" height="102" fill="#b83b2b"/>
-        <rect x="196" y="156" width="158" height="102" fill="#ded4c3" stroke="#191816" stroke-width="1.5"/>
-        <circle cx="112" cy="150" r="32" fill="#faf7f2"/>
-      </svg>`
+      id: "work-06",
+      category: "collagraph",
+      image: "assets/works/work-06.jpg",
+      year: "2026",
+      size: '20" × 13"',
+      edition: "2/4",
+      en: { title: "Untitled", medium: "Collagraph", note: "Vertical totem-like silhouette merging nocturnal blue horse imagery and grounded terracotta figure." },
+      jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "夜色の馬と大地を思わせる人物が縦長のシルエットとして呼応する作品。" }
+    },
+    {
+      id: "work-07",
+      category: "collagraph",
+      image: "assets/works/work-07.jpg",
+      year: "2025",
+      size: '20" × 13"',
+      edition: "1/3",
+      en: { title: "Khoj", medium: "Collagraph", note: "Layered profile, flowing ribbon, and carved relief textures symbolizing search and self-discovery." },
+      jp: { title: "Khoj", medium: "コラグラフ", note: "横顔と風に舞う帯、版目の重なりによって「探求」を象徴的に描いた2025年作。" }
+    },
+    {
+      id: "work-08",
+      category: "mokuhanga",
+      image: "assets/works/work-08.jpg",
+      year: "2026",
+      size: '15" × 11"',
+      edition: "2/6",
+      en: { title: "Untitled (Placid)", medium: "Mokuhanga", note: "Japanese water-based woodblock (Mokuhanga) print pairing soft mineral pigments with a quiet seated figure and resting blue horse." },
+      jp: { title: "無題 (Placid / 水性木版)", medium: "水性木版画（Mokuhanga）", note: "日本の伝統的な水性木版（Mokuhanga）技法により、柔らかな水彩調の色彩で穏やかな情景を摺り上げた作品。" }
+    },
+    {
+      id: "work-09",
+      category: "woodcut",
+      image: "assets/works/work-09.jpg",
+      year: "2025",
+      size: '44" × 33"',
+      edition: "2/2",
+      en: { title: "Unbridled", medium: "Woodcut", note: "Large-scale reduction/multi-block woodcut swirling with golden carved rays around a turquoise horse and upward-gazing figure." },
+      jp: { title: "Unbridled", medium: "木版画（Woodcut）", note: "黄金色の彫り跡が渦を巻く大判木版画。青緑の馬と上を見上げる人物が力強く対峙する。" }
+    },
+    {
+      id: "work-10",
+      category: "woodcut",
+      image: "assets/works/work-10.jpg",
+      year: "2025",
+      size: '48" × 72"',
+      edition: "1/2",
+      en: { title: "Sway", medium: "Woodcut", note: "Monumental 4 × 6 ft woodcut capturing weightless motion on a swing suspended inside a luminous nocturnal arc." },
+      jp: { title: "Sway", medium: "木版画（Woodcut）", note: "48×72インチの壮大な木版画。夜空の弧の中でブランコに揺れる無重力感と馬の静謐さを描く。" }
+    },
+    {
+      id: "work-11",
+      category: "woodcut",
+      image: "assets/works/work-11.jpg",
+      year: "2024",
+      size: '24.5" × 30"',
+      edition: "2/4",
+      en: { title: "Untitled", medium: "Woodcut", note: "Radiant amber and burnt-sienna woodcut depicting rider and horse soaring past an arched doorway into starlight." },
+      jp: { title: "無題 (Untitled)", medium: "木版画（Woodcut）", note: "琥珀色と茜色の光の渦の中、扉を越えて駆ける馬と人物を刻んだ2024年作。" }
+    },
+    {
+      id: "work-12",
+      category: "woodcut",
+      image: "assets/works/work-12.jpg",
+      year: "2024",
+      size: '24.5" × 30"',
+      edition: "3/4",
+      en: { title: "Untitled", medium: "Woodcut", note: "Emerald-green and warm flesh-toned woodcut of a resting figure in quiet nocturnal communion with a horse." },
+      jp: { title: "無題 (Untitled)", medium: "木版画（Woodcut）", note: "深い緑の夜気の中で、馬と静かに寄り添う人物を繊細な刀跡で表現した木版画。" }
+    },
+    {
+      id: "work-13",
+      category: "woodcut",
+      image: "assets/works/work-13.jpg",
+      year: "2025",
+      size: '16" × 22"',
+      edition: "3/4",
+      en: { title: "Dreaming", medium: "Woodcut", note: "Monochrome vermilion woodcut with rhythmic directional gouge marks enveloping sleeping profile and galloping horse." },
+      jp: { title: "Dreaming", medium: "木版画（Woodcut）", note: "朱色の単色刷りにリズミカルな彫り線が走る、夢幻的で詩情あふれる木版画。" }
+    },
+    {
+      id: "work-14",
+      category: "woodcut",
+      image: "assets/works/work-14.jpg",
+      year: "2026",
+      size: '44" × 33"',
+      edition: "1/2",
+      en: { title: "Untitled", medium: "Woodcut", note: "Large-format vertical woodcut weaving warm ochre, forest green, and deep indigo around a contemplative figure and resting horse." },
+      jp: { title: "無題 (Untitled)", medium: "木版画（Woodcut）", note: "黄土色・深緑・藍色が重なり合う縦長大判の木版画。静思する人物と横たわる馬を描く。" }
+    },
+    {
+      id: "work-15",
+      category: "etching",
+      image: "assets/works/work-15.jpg",
+      year: "2025",
+      size: '15" × 22"',
+      edition: "3/4",
+      en: { title: "Untitled", medium: "Etching Viscosity", note: "Multi-viscosity intaglio color print contrasting cool celadon ink with rich terracotta and glowing highlights." },
+      jp: { title: "無題 (Untitled)", medium: "エッチング・ビスコシティー", note: "粘度の異なるインクを一版で刷り分けるビスコシティー技法により、青磁色と赤土色の対比を実現した銅版画。" }
     }
   ];
 
   let currentLang = "en";
   let currentFilter = "all";
+  let activeWorkIndex = 0;
 
   const platesGrid = document.getElementById("platesGrid");
   const lightbox = document.getElementById("lightbox");
   const lightboxVisual = document.getElementById("lightboxVisual");
   const lightboxCategory = document.getElementById("lightboxCategory");
   const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxSpecs = document.getElementById("lightboxSpecs");
   const lightboxDesc = document.getElementById("lightboxDesc");
-  const lightboxMeta = document.getElementById("lightboxMeta");
+  const lightboxCounter = document.getElementById("lightboxCounter");
 
-  function renderPlates() {
-    const visible = currentFilter === "all"
-      ? PLATES
-      : PLATES.filter((p) => p.category === currentFilter);
+  function getFilteredWorks() {
+    return currentFilter === "all"
+      ? WORKS
+      : WORKS.filter((w) => w.category === currentFilter);
+  }
 
-    platesGrid.innerHTML = visible.map((plate) => {
-      const copy = plate[currentLang];
-      const visual = plate.image
-        ? `<img src="${plate.image}" alt="${copy.title}" loading="lazy" />`
-        : plate.svg;
+  function renderWorks() {
+    const visible = getFilteredWorks();
 
+    platesGrid.innerHTML = visible.map((work) => {
+      const copy = work[currentLang];
       return `
-        <article class="plate-card" data-id="${plate.id}" tabindex="0" role="button" aria-label="${copy.title}">
-          <div class="plate-visual">${visual}</div>
+        <article class="plate-card" data-id="${work.id}" tabindex="0" role="button" aria-label="${copy.title} — ${copy.medium}">
+          <div class="plate-visual">
+            <img src="${work.image}" alt="${copy.title} (${copy.medium}, ${work.year})" loading="lazy" />
+          </div>
           <div class="plate-meta-top">
-            <span>${copy.tag}</span>
-            <span>${plate.plateNo}</span>
+            <span>${copy.medium}</span>
+            <span>${work.year}</span>
           </div>
           <h3>${copy.title}</h3>
-          <p>${copy.summary}</p>
+          <p>${work.size} · Ed. ${work.edition}</p>
         </article>
       `;
     }).join("");
+  }
+
+  function renderLightboxContent() {
+    const list = getFilteredWorks();
+    if (!list.length) return;
+    if (activeWorkIndex < 0) activeWorkIndex = list.length - 1;
+    if (activeWorkIndex >= list.length) activeWorkIndex = 0;
+
+    const work = list[activeWorkIndex];
+    const copy = work[currentLang];
+
+    lightboxVisual.innerHTML = `<img src="${work.image}" alt="${copy.title} — ${copy.medium}" />`;
+    lightboxCategory.textContent = `${copy.medium} · ${work.year}`;
+    lightboxTitle.textContent = copy.title;
+    lightboxSpecs.textContent = `${work.size} · Edition ${work.edition}`;
+    lightboxDesc.textContent = copy.note;
+    lightboxCounter.textContent = `${activeWorkIndex + 1} / ${list.length}`;
+  }
+
+  function openLightbox(workId) {
+    const list = getFilteredWorks();
+    const idx = list.findIndex((w) => w.id === workId);
+    if (idx === -1) return;
+    activeWorkIndex = idx;
+    renderLightboxContent();
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
   }
 
   function applyLanguage(lang) {
@@ -375,28 +405,10 @@
         : dict["portfolio.hidePreview"];
     }
 
-    renderPlates();
-  }
-
-  function openLightbox(plateId) {
-    const plate = PLATES.find((p) => p.id === plateId);
-    if (!plate) return;
-    const copy = plate[currentLang];
-
-    lightboxVisual.innerHTML = plate.image
-      ? `<img src="${plate.image}" alt="${copy.title}" />`
-      : plate.svg;
-    lightboxCategory.textContent = `${plate.plateNo} · ${copy.tag}`;
-    lightboxTitle.textContent = copy.title;
-    lightboxDesc.textContent = copy.summary;
-    lightboxMeta.textContent = copy.meta;
-    lightbox.hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    lightbox.hidden = true;
-    document.body.style.overflow = "";
+    renderWorks();
+    if (!lightbox.hidden) {
+      renderLightboxContent();
+    }
   }
 
   // Language switcher
@@ -410,7 +422,7 @@
       currentFilter = btn.dataset.filter;
       document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-      renderPlates();
+      renderWorks();
     });
   });
 
@@ -430,11 +442,29 @@
     }
   });
 
-  // Lightbox close
+  // Lightbox controls
   document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
   document.getElementById("lightboxBackdrop").addEventListener("click", closeLightbox);
+  document.getElementById("lightboxPrev").addEventListener("click", () => {
+    activeWorkIndex -= 1;
+    renderLightboxContent();
+  });
+  document.getElementById("lightboxNext").addEventListener("click", () => {
+    activeWorkIndex += 1;
+    renderLightboxContent();
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+    if (lightbox.hidden) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") {
+      activeWorkIndex -= 1;
+      renderLightboxContent();
+    }
+    if (e.key === "ArrowRight") {
+      activeWorkIndex += 1;
+      renderLightboxContent();
+    }
   });
 
   // Inline PDF Preview toggle
@@ -481,5 +511,5 @@
   });
 
   // Init
-  renderPlates();
+  renderWorks();
 })();
