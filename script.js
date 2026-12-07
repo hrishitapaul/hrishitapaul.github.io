@@ -11,7 +11,7 @@
       "hero.line1": "Impressions",
       "hero.line2": "of Memory & Myth",
       "hero.whisper": "Printmaking · Woodcut · Collagraph · Mokuhanga · Etching Viscosity",
-      "hero.lensHint": "Glide to reveal · Click to inspect",
+      "hero.lensHint": "Move across print to ripple · Click to inspect",
       "works.heading": "Works",
       "filter.all": "All",
       "filter.collagraph": "Collagraph",
@@ -72,7 +72,7 @@
       "hero.line1": "記憶と神話の",
       "hero.line2": "版画表現",
       "hero.whisper": "版画 · 木版画 · コラグラフ · 水性木版（Mokuhanga） · ビスコシティー",
-      "hero.lensHint": "カーソルで水滴レンズ · クリックで拡大",
+      "hero.lensHint": "カーソルで水面リップル · クリックで拡大",
       "works.heading": "作品 / Works",
       "filter.all": "すべて",
       "filter.collagraph": "コラグラフ",
@@ -549,12 +549,12 @@
   }
 
   /* -------------------------------------------------------------
-   * 4. Featured Hero Stage + WebGL Liquid Lens Shader
+   * 4. Featured Hero Stage + WebGL Liquid Ripple Surface (myVWBGa style)
    * ----------------------------------------------------------- */
   const lensCanvas = document.getElementById("heroLensCanvas");
   let updateLensTexture = () => {};
 
-  (function initLiquidLens() {
+  (function initLiquidSurface() {
     if (!lensCanvas || prefersReducedMotion) return;
     const gl = lensCanvas.getContext("webgl", { alpha: true, premultipliedAlpha: false, antialias: true });
     if (!gl) return;
@@ -572,11 +572,9 @@
       precision highp float;
       varying vec2 v_uv;
       uniform sampler2D u_tex;
+      uniform sampler2D u_waveTex;
       uniform vec2 u_canvasSize;
       uniform vec2 u_imgSize;
-      uniform float u_time;
-      uniform float u_dark;
-      uniform vec3 u_blobs[5];
 
       void main() {
         if (u_imgSize.x < 1.0 || u_imgSize.y < 1.0) discard;
@@ -590,52 +588,37 @@
           discard;
         }
 
-        // Aspect-corrected space for organic Gaussian metaballs
-        vec2 p = (v_uv - 0.5) * vec2(canvasAspect, 1.0);
-        float field = 0.0;
-        vec2 grad = vec2(0.0);
-        for (int i = 0; i < 5; i++) {
-          vec2 bp = (u_blobs[i].xy - 0.5) * vec2(canvasAspect, 1.0);
-          float r = u_blobs[i].z;
-          vec2 d = p - bp;
-          float d2 = dot(d, d);
-          float g = exp(-d2 / (2.0 * r * r));
-          field += g;
-          grad += g * (-d / (r * r));
-        }
+        // Sample 2D wave heightfield gradients (nx, ny, height)
+        vec3 w = texture2D(u_waveTex, imgUv).rgb;
+        vec2 slope = (w.rg - 0.5) * 2.0;
+        vec3 N = normalize(vec3(-slope.x * 3.2, -slope.y * 3.2, 1.0));
 
-        // Shoreline coastline wave distortion
-        float coastNoise = sin(p.x * 16.0 + u_time * 1.5) * cos(p.y * 14.0 - u_time * 1.2) * 0.042
-                         + sin((p.x + p.y) * 25.0 - u_time * 2.0) * 0.022;
-        float f = field + coastNoise;
+        // Liquid surface displacement & subtle micro-dispersion on wave crests
+        vec2 dispUv = clamp(imgUv + N.xy * 0.048, 0.002, 0.998);
+        vec2 chroma = N.xy * 0.0035;
+        float r = texture2D(u_tex, clamp(dispUv + chroma, 0.002, 0.998)).r;
+        float g = texture2D(u_tex, dispUv).g;
+        float b = texture2D(u_tex, clamp(dispUv - chroma, 0.002, 0.998)).b;
+        vec3 base = vec3(r, g, b);
 
-        float lensMask = smoothstep(0.58, 0.84, f);
-        float shoreRing = smoothstep(0.50, 0.72, f) * (1.0 - smoothstep(0.72, 0.96, f));
+        // Glossy physical liquid sheen (metallic/low-roughness specular highlights)
+        vec3 V = vec3(0.0, 0.0, 1.0);
+        vec3 L1 = normalize(vec3(0.38, 0.62, 0.72));
+        vec3 L2 = normalize(vec3(-0.48, 0.32, 0.82));
+        vec3 H1 = normalize(L1 + V);
+        vec3 H2 = normalize(L2 + V);
 
-        // Base veiled print (etched sepia-graphite monochrome outside the lens)
-        vec4 raw = texture2D(u_tex, imgUv);
-        float luma = dot(raw.rgb, vec3(0.299, 0.587, 0.114));
-        vec3 etchedLight = mix(vec3(0.24, 0.21, 0.19), vec3(0.95, 0.93, 0.89), luma * 0.88 + 0.12);
-        vec3 etchedDark  = mix(vec3(0.08, 0.075, 0.07), vec3(0.76, 0.72, 0.66), luma * 0.72 + 0.05);
-        vec3 outerCol = mix(etchedLight, etchedDark, u_dark);
+        float spec1 = pow(max(dot(N, H1), 0.0), 46.0);
+        float spec2 = pow(max(dot(N, H2), 0.0), 34.0);
+        float waveEnergy = clamp(length(slope) * 2.4, 0.0, 1.0);
+        float fresnel = pow(1.0 - max(dot(N, V), 0.0), 2.2);
 
-        // Refracted & softened shoreline inside the liquid lens
-        vec2 refrUv = clamp(imgUv + grad * 0.015 * (0.35 + 0.65 * shoreRing), 0.002, 0.998);
-        vec2 texel = (1.0 / max(u_imgSize, vec2(1.0))) * (1.8 + shoreRing * 4.5);
-        vec3 sharpCol = texture2D(u_tex, refrUv).rgb;
-        vec3 blurCol = (
-          sharpCol +
-          texture2D(u_tex, clamp(refrUv + vec2(texel.x, 0.0), 0.002, 0.998)).rgb +
-          texture2D(u_tex, clamp(refrUv - vec2(texel.x, 0.0), 0.002, 0.998)).rgb +
-          texture2D(u_tex, clamp(refrUv + vec2(0.0, texel.y), 0.002, 0.998)).rgb +
-          texture2D(u_tex, clamp(refrUv - vec2(0.0, texel.y), 0.002, 0.998)).rgb
-        ) * 0.2;
+        vec3 tint = mix(vec3(1.0), base, 0.52);
+        vec3 sheen = tint * (spec1 * 0.78 + spec2 * 0.42) * (0.25 + 0.75 * waveEnergy)
+                   + tint * fresnel * waveEnergy * 0.24;
 
-        vec3 innerCol = mix(sharpCol, blurCol, shoreRing * 0.72);
-        innerCol += vec3(0.98, 0.96, 0.92) * shoreRing * 0.11;
-
-        vec3 finalRgb = mix(outerCol, innerCol, lensMask);
-        gl_FragColor = vec4(finalRgb, 1.0);
+        vec3 col = clamp(base + sheen, 0.0, 1.0);
+        gl_FragColor = vec4(col, 1.0);
       }
     `;
 
@@ -668,7 +651,9 @@
     gl.enableVertexAttribArray(posLoc);
     gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
 
+    // Texture 0: Artwork
     const tex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
@@ -676,29 +661,91 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
 
+    // Texture 1: 96x96 2D Shallow-Water Wave Grid
+    const GW = 96;
+    const GH = 96;
+    let curr = new Float32Array(GW * GH);
+    let prev = new Float32Array(GW * GH);
+    const waveBytes = new Uint8Array(GW * GH * 4);
+    for (let i = 0; i < GW * GH; i++) {
+      waveBytes[i * 4] = 128;
+      waveBytes[i * 4 + 1] = 128;
+      waveBytes[i * 4 + 2] = 128;
+      waveBytes[i * 4 + 3] = 255;
+    }
+
+    const waveTex = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, waveTex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
     const uTex = gl.getUniformLocation(prog, "u_tex");
+    const uWaveTex = gl.getUniformLocation(prog, "u_waveTex");
     const uCanvasSize = gl.getUniformLocation(prog, "u_canvasSize");
     const uImgSize = gl.getUniformLocation(prog, "u_imgSize");
-    const uTime = gl.getUniformLocation(prog, "u_time");
-    const uDark = gl.getUniformLocation(prog, "u_dark");
-    const uBlobs = gl.getUniformLocation(prog, "u_blobs");
     gl.uniform1i(uTex, 0);
+    gl.uniform1i(uWaveTex, 1);
 
     let imgW = 0;
     let imgH = 0;
     let lensReady = false;
-    let hovering = false;
-    let targetX = 0.5;
-    let targetY = 0.52;
-    let lt = 0;
+    let lastIu = null;
+    let lastIv = null;
 
-    const blobs = [
-      { x: 0.5, y: 0.52, r: 0.14, lerp: 0.22 },
-      { x: 0.5, y: 0.52, r: 0.11, lerp: 0.13 },
-      { x: 0.5, y: 0.52, r: 0.088, lerp: 0.082 },
-      { x: 0.5, y: 0.52, r: 0.068, lerp: 0.052 },
-      { x: 0.5, y: 0.52, r: 0.052, lerp: 0.034 }
-    ];
+    function injectDrop(iu, iv, radius, strength) {
+      if (iu < 0 || iu > 1 || iv < 0 || iv > 1) return;
+      const cx = iu * (GW - 1);
+      const cy = iv * (GH - 1);
+      const r2 = radius * radius;
+      const minX = Math.max(1, Math.floor(cx - radius * 2));
+      const maxX = Math.min(GW - 2, Math.ceil(cx + radius * 2));
+      const minY = Math.max(1, Math.floor(cy - radius * 2));
+      const maxY = Math.min(GH - 2, Math.ceil(cy + radius * 2));
+
+      for (let y = minY; y <= maxY; y++) {
+        for (let x = minX; x <= maxX; x++) {
+          const dx = x - cx;
+          const dy = y - cy;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < r2 * 3.5) {
+            curr[y * GW + x] += strength * Math.exp(-d2 / r2);
+          }
+        }
+      }
+    }
+
+    function stepWave() {
+      for (let y = 1; y < GH - 1; y++) {
+        const row = y * GW;
+        for (let x = 1; x < GW - 1; x++) {
+          const i = row + x;
+          let v = (curr[i - 1] + curr[i + 1] + curr[i - GW] + curr[i + GW]) * 0.5 - prev[i];
+          v *= 0.972;
+          if (v > 1.5) v = 1.5;
+          if (v < -1.5) v = -1.5;
+          prev[i] = v;
+        }
+      }
+      const tmp = curr;
+      curr = prev;
+      prev = tmp;
+
+      for (let y = 1; y < GH - 1; y++) {
+        const row = y * GW;
+        for (let x = 1; x < GW - 1; x++) {
+          const i = row + x;
+          const dx = (curr[i + 1] - curr[i - 1]) * 0.5;
+          const dy = (curr[i + GW] - curr[i - GW]) * 0.5;
+          const p4 = i * 4;
+          waveBytes[p4] = Math.max(0, Math.min(255, Math.round(128 + dx * 220)));
+          waveBytes[p4 + 1] = Math.max(0, Math.min(255, Math.round(128 + dy * 220)));
+          waveBytes[p4 + 2] = Math.max(0, Math.min(255, Math.round(128 + curr[i] * 160)));
+        }
+      }
+    }
 
     function resizeLens() {
       const rect = stageFrame.getBoundingClientRect();
@@ -718,14 +765,16 @@
     function uploadTexture(imgEl) {
       if (!imgEl.complete || !imgEl.naturalWidth) return;
       try {
+        gl.activeTexture(gl.TEXTURE0);
         gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, imgEl);
         imgW = imgEl.naturalWidth;
         imgH = imgEl.naturalHeight;
         lensReady = true;
         stageFrame.classList.add("lens-active");
+        injectDrop(0.5, 0.52, 4.2, -0.45);
       } catch {
-        // Fallback cleanly to standard <img> if opened over restricted file:// origin
         lensReady = false;
         stageFrame.classList.remove("lens-active");
       }
@@ -743,56 +792,78 @@
       stageImg.addEventListener("load", () => uploadTexture(stageImg), { once: true });
     }
 
-    function updatePointerFromClient(cx, cy) {
+    function clientToImgUv(cx, cy) {
       const rect = stageFrame.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      targetX = Math.max(0, Math.min(1, (cx - rect.left) / rect.width));
-      targetY = Math.max(0, Math.min(1, 1 - (cy - rect.top) / rect.height));
-      hovering = true;
+      if (!rect.width || !rect.height || !imgW || !imgH) return null;
+      const sx = (cx - rect.left) / rect.width;
+      const sy = 1 - (cy - rect.top) / rect.height;
+      const canvasAspect = rect.width / rect.height;
+      const imgAspect = imgW / imgH;
+      const scaleX = canvasAspect > imgAspect ? imgAspect / canvasAspect : 1.0;
+      const scaleY = canvasAspect > imgAspect ? 1.0 : canvasAspect / imgAspect;
+      return {
+        iu: (sx - 0.5) / scaleX + 0.5,
+        iv: (sy - 0.5) / scaleY + 0.5
+      };
     }
 
-    stageFrame.addEventListener("mousemove", (e) => updatePointerFromClient(e.clientX, e.clientY));
+    function handleWake(cx, cy) {
+      const uv = clientToImgUv(cx, cy);
+      if (!uv || uv.iu < 0 || uv.iu > 1 || uv.iv < 0 || uv.iv > 1) {
+        lastIu = null;
+        lastIv = null;
+        return;
+      }
+      if (lastIu === null) {
+        injectDrop(uv.iu, uv.iv, 3.0, -0.35);
+      } else {
+        const dist = Math.hypot(uv.iu - lastIu, uv.iv - lastIv);
+        const steps = Math.min(6, Math.max(1, Math.ceil(dist * 32)));
+        for (let s = 1; s <= steps; s++) {
+          const f = s / steps;
+          injectDrop(
+            lastIu + (uv.iu - lastIu) * f,
+            lastIv + (uv.iv - lastIv) * f,
+            2.6,
+            -0.22 / Math.sqrt(steps)
+          );
+        }
+      }
+      lastIu = uv.iu;
+      lastIv = uv.iv;
+    }
+
+    stageFrame.addEventListener("mousemove", (e) => handleWake(e.clientX, e.clientY));
     stageFrame.addEventListener("touchmove", (e) => {
       if (e.touches && e.touches[0]) {
-        updatePointerFromClient(e.touches[0].clientX, e.touches[0].clientY);
+        handleWake(e.touches[0].clientX, e.touches[0].clientY);
       }
     }, { passive: true });
     stageFrame.addEventListener("mouseleave", () => {
-      hovering = false;
+      lastIu = null;
+      lastIv = null;
     });
 
-    function renderLensFrame() {
-      lt += 0.016;
+    function renderLiquidFrame() {
       if (lensReady) {
         resizeLens();
-        if (!hovering) {
-          targetX = 0.5 + Math.sin(lt * 0.62) * 0.16;
-          targetY = 0.52 + Math.sin(lt * 1.05) * 0.12;
-        }
+        stepWave();
 
-        const flat = [];
-        for (let i = 0; i < blobs.length; i++) {
-          const b = blobs[i];
-          const leader = i === 0 ? { x: targetX, y: targetY } : blobs[i - 1];
-          b.x += (leader.x - b.x) * b.lerp;
-          b.y += (leader.y - b.y) * b.lerp;
-          const pulse = b.r * (1 + 0.06 * Math.sin(lt * 1.8 + i));
-          flat.push(b.x, b.y, pulse);
-        }
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, waveTex);
+        gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, GW, GH, 0, gl.RGBA, gl.UNSIGNED_BYTE, waveBytes);
 
         gl.clearColor(0, 0, 0, 0);
         gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform2f(uCanvasSize, lensCanvas.width, lensCanvas.height);
         gl.uniform2f(uImgSize, imgW, imgH);
-        gl.uniform1f(uTime, lt);
-        gl.uniform1f(uDark, currentTheme === "nocturne" ? 1.0 : 0.0);
-        gl.uniform3fv(uBlobs, new Float32Array(flat));
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       }
-      requestAnimationFrame(renderLensFrame);
+      requestAnimationFrame(renderLiquidFrame);
     }
 
-    requestAnimationFrame(renderLensFrame);
+    requestAnimationFrame(renderLiquidFrame);
   })();
 
   function getFeaturedWork() {
