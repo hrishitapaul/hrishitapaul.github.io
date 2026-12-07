@@ -960,13 +960,6 @@ html[data-theme="nocturne"] .stage-frame::before {
   background: var(--frame-bg);
   border: 0;
   box-shadow: var(--paper-shadow);
-  filter: grayscale(100%);
-  transition: filter 0.45s ease, transform 0.45s ease;
-}
-
-.bio-photo:hover img {
-  filter: grayscale(0%);
-  transform: scale(1.02);
 }
 
 .bio-lead {
