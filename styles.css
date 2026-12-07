@@ -11,6 +11,7 @@ html[data-theme="daylight"] {
   --room-wall: linear-gradient(180deg, #f3efe7 0%, #e7e1d5 78%, #dad2c3 100%);
   --room-floor: #cbc2b2;
   --bench-color: #2b2723;
+  --frame-bg: #f1ede4;
   --paper-shadow: 0 14px 32px rgba(22, 21, 19, 0.09);
   --display: "Instrument Serif", "Cormorant Garamond", "Noto Serif JP", Georgia, serif;
   --serif: "Cormorant Garamond", "Noto Serif JP", Georgia, serif;
@@ -29,6 +30,7 @@ html[data-theme="nocturne"] {
   --room-wall: linear-gradient(180deg, #242220 0%, #191816 78%, #121110 100%);
   --room-floor: #0b0a09;
   --bench-color: #3d3832;
+  --frame-bg: #f1ede4;
   --paper-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
 }
 
@@ -446,6 +448,9 @@ html[data-theme="nocturne"] .stage-frame::before {
   height: auto;
   object-fit: contain;
   display: block;
+  padding: 14px;
+  background: var(--frame-bg);
+  border: 0;
   box-shadow: var(--paper-shadow);
   animation: kenBurns 13s ease-in-out infinite alternate;
   transition: opacity 0.45s ease;
@@ -697,6 +702,9 @@ html[data-theme="nocturne"] .stage-frame::before {
   height: auto;
   object-fit: contain;
   display: block;
+  padding: 12px;
+  background: var(--frame-bg);
+  border: 0;
   box-shadow: var(--paper-shadow);
   transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
               filter 0.4s ease;
@@ -800,6 +808,9 @@ html[data-theme="nocturne"] .stage-frame::before {
   max-width: 78vw;
   object-fit: contain;
   display: block;
+  padding: 14px;
+  background: var(--frame-bg);
+  border: 0;
   box-shadow: var(--paper-shadow);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -873,6 +884,10 @@ html[data-theme="nocturne"] .stage-frame::before {
   max-height: 100%;
   object-fit: contain;
   display: block;
+  padding: 10px;
+  background: var(--frame-bg);
+  border: 0;
+  box-shadow: var(--paper-shadow);
   transition: opacity 0.25s ease, transform 0.35s ease;
 }
 
@@ -916,6 +931,9 @@ html[data-theme="nocturne"] .stage-frame::before {
   width: 100%;
   height: auto;
   display: block;
+  padding: 8px;
+  background: var(--frame-bg);
+  border: 0;
   box-shadow: var(--paper-shadow);
   pointer-events: none;
 }
@@ -951,6 +969,10 @@ html[data-theme="nocturne"] .stage-frame::before {
   width: 100%;
   height: auto;
   display: block;
+  padding: 8px;
+  background: var(--frame-bg);
+  border: 0;
+  box-shadow: var(--paper-shadow);
   filter: grayscale(100%);
   transition: filter 0.45s ease, transform 0.45s ease;
 }
@@ -1263,6 +1285,10 @@ html[data-theme="nocturne"] .stage-frame::before {
   width: auto;
   height: auto;
   object-fit: contain;
+  padding: 14px;
+  background: var(--frame-bg);
+  border: 0;
+  box-shadow: var(--paper-shadow);
   transition: transform 0.25s ease;
 }
 
@@ -1317,9 +1343,9 @@ html[data-theme="nocturne"] .stage-frame::before {
   position: relative;
   z-index: 2;
   box-sizing: content-box;
-  background: #ffffff;
-  padding: 2px;
-  border: 1px solid #2b2927;
+  background: var(--frame-bg);
+  padding: 5px;
+  border: 0;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
   margin-bottom: 22px;
   transition: width 0.25s ease, height 0.25s ease;

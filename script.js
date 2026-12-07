@@ -585,9 +585,16 @@
         vec2 scale = (canvasAspect > imgAspect)
           ? vec2(imgAspect / canvasAspect, 1.0)
           : vec2(1.0, canvasAspect / imgAspect);
-        vec2 imgUv = (v_uv - 0.5) / scale + 0.5;
-        if (imgUv.x < 0.0 || imgUv.x > 1.0 || imgUv.y < 0.0 || imgUv.y > 1.0) {
+        vec2 outerUv = (v_uv - 0.5) / scale + 0.5;
+        if (outerUv.x < 0.0 || outerUv.x > 1.0 || outerUv.y < 0.0 || outerUv.y > 1.0) {
           discard;
+        }
+        float padX = 0.026;
+        float padY = 0.026 * imgAspect;
+        vec2 imgUv = (outerUv - vec2(padX, padY)) / vec2(1.0 - 2.0 * padX, 1.0 - 2.0 * padY);
+        if (imgUv.x < 0.0 || imgUv.x > 1.0 || imgUv.y < 0.0 || imgUv.y > 1.0) {
+          gl_FragColor = vec4(0.945, 0.929, 0.894, 1.0);
+          return;
         }
 
         // Sample 2D wave heightfield gradients (nx, ny, height)
