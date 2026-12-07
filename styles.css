@@ -1078,36 +1078,6 @@ html[data-theme="nocturne"] .stage-frame::before {
   color: var(--muted);
 }
 
-/* Catalogue */
-.catalogue-row {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1.5rem;
-}
-
-.cat-sub {
-  margin: 0.5rem 0 0;
-  font-size: 0.88rem;
-  color: var(--muted);
-}
-
-.plain-link {
-  text-decoration: none;
-  color: var(--text);
-  font-size: 0.84rem;
-  letter-spacing: 0.08em;
-  border-bottom: 1px solid var(--text);
-  padding-bottom: 3px;
-  transition: color 0.25s ease, border-color 0.25s ease;
-}
-
-.plain-link:hover {
-  color: var(--cinnabar);
-  border-color: var(--cinnabar);
-}
-
 /* Footer / Contact */
 .site-footer {
   padding-bottom: 2.5rem;
