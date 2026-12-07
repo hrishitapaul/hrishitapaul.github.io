@@ -340,6 +340,8 @@
   const lbMedia = document.getElementById("lbMedia");
   const lbRoom = document.getElementById("lbRoom");
   const lbImg = document.getElementById("lbImg");
+  const roomWall = document.getElementById("roomWall");
+  const roomBench = document.getElementById("roomBench");
   const roomFrame = document.getElementById("roomFrame");
   const roomImg = document.getElementById("roomImg");
   const roomScaleNote = document.getElementById("roomScaleNote");
@@ -1139,23 +1141,37 @@
   }
 
   function renderRoomScale(work) {
-    const wallW = lbRoom.clientWidth || 640;
-    const benchPx = Math.min(240, wallW * 0.42);
-    const pxPerIn = benchPx / 72;
-    const wPx = Math.max(32, Math.round(work.wIn * pxPerIn));
-    const hPx = Math.max(42, Math.round(work.hIn * pxPerIn));
+    const wallW = roomWall.clientWidth || lbRoom.clientWidth || 640;
+    const wallH = roomWall.clientHeight || 360;
 
+    // Below frame: floor (72px) + bench (37px) + gap (22px) + top clearance (24px)
+    const availH = Math.max(140, wallH - 155);
+    const maxBenchByWidth = Math.min(240, wallW * 0.45);
+    const pxPerIn = Math.max(1.4, Math.min(maxBenchByWidth / 72, availH / 76));
+
+    const benchPx = Math.round(72 * pxPerIn);
+    const wPx = Math.round(work.wIn * pxPerIn);
+    const hPx = Math.round(work.hIn * pxPerIn);
+
+    roomBench.style.width = `${benchPx}px`;
     roomFrame.style.width = `${wPx}px`;
     roomFrame.style.height = `${hPx}px`;
     roomImg.src = work.image;
     roomImg.alt = `${work[currentLang].title} in gallery room`;
 
-    const wCm = Math.round(work.wIn * 2.54);
-    const hCm = Math.round(work.hIn * 2.54);
+    const nums = work.size.match(/[\d.]+/g) || [work.wIn, work.hIn];
+    const cmStr = nums.map((n) => Math.round(parseFloat(n) * 2.54)).join(" × ");
     roomScaleNote.textContent = currentLang === "jp"
-      ? `実寸スケール目安：${work.size}（約 ${hCm} × ${wCm} cm）／ベンチ幅 183 cm 基準`
-      : `True-to-scale wall preview: ${work.size} (${wCm} × ${hCm} cm) above a 72 in (183 cm) gallery bench`;
+      ? `実寸スケール目安：${work.size}（約 ${cmStr} cm）／ベンチ幅 183 cm 基準`
+      : `True-to-scale wall preview: ${work.size} (${cmStr} cm) above a 72 in (183 cm) gallery bench`;
   }
+
+  window.addEventListener("resize", () => {
+    if (!lightbox.hidden && lbMode === "room") {
+      const list = getFilteredWorks();
+      if (list[lbIndex]) renderRoomScale(list[lbIndex]);
+    }
+  });
 
   function setLightboxMode(mode) {
     lbMode = mode;
