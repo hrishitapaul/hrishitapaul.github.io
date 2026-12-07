@@ -1071,6 +1071,22 @@ html[data-theme="nocturne"] .stage-frame::before {
   color: var(--muted);
 }
 
+.exh-link {
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.exh-link::after {
+  content: " ↗";
+}
+
+.exh-link:hover {
+  color: var(--text);
+  border-bottom-color: var(--cinnabar);
+}
+
 /* Footer / Contact */
 .site-footer {
   padding-bottom: 2.5rem;
