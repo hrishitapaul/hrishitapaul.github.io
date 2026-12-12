@@ -1151,6 +1151,116 @@ html[data-theme="nocturne"] .stage-frame::before {
   color: var(--muted);
 }
 
+.footer-bottom-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.legal-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legal-footer-links a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.legal-footer-links a:hover {
+  color: var(--text);
+  border-bottom-color: var(--cinnabar);
+}
+
+/* Legal Pages */
+.legal-main {
+  padding: 4rem 0 5rem;
+}
+
+.legal-wrap {
+  max-width: 720px;
+}
+
+.legal-back {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  margin-bottom: 2rem;
+  transition: color 0.2s ease;
+}
+
+.legal-back:hover {
+  color: var(--text);
+}
+
+.legal-title {
+  margin: 0 0 0.4rem;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  line-height: 1.05;
+}
+
+.legal-updated {
+  margin: 0 0 2.5rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.legal-block {
+  margin-bottom: 2.1rem;
+}
+
+.legal-block h2 {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cinnabar);
+}
+
+.legal-block p,
+.legal-block li {
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--text);
+}
+
+.legal-block ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.legal-block code {
+  font-size: 0.84em;
+  color: var(--muted);
+}
+
+.legal-mail {
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+}
+
+.legal-mail:hover {
+  color: var(--cinnabar);
+  border-bottom-color: var(--cinnabar);
+}
+
 /* Lightbox + True-Scale View in Room */
 .lightbox {
   position: fixed;
