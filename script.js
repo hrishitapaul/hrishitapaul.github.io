@@ -935,7 +935,7 @@
       return `
         <figure class="work-item" data-id="${work.id}" data-cursor="VIEW" style="transition-delay:${delay}ms" tabindex="0" role="button" aria-label="${copy.title} (${copy.medium}, ${work.year})">
           <div class="work-thumb">
-            <img src="${work.image}" alt="${copy.title} — ${copy.medium}, ${work.year}" loading="lazy" />
+            <img src="${work.image}" alt="${copy.title} — ${copy.medium}, ${work.year}" loading="lazy" decoding="async" />
           </div>
           <figcaption class="work-cap">
             <span class="work-title">${copy.title}, ${work.year}</span>
@@ -1259,6 +1259,9 @@
   function applyLanguage(lang) {
     currentLang = lang;
     document.documentElement.lang = lang === "jp" ? "ja" : "en";
+    document.title = lang === "jp"
+      ? "リシタ・ポール（Hrishita Paul）— 版画家・プリントメイカー"
+      : "Hrishita Paul — Printmaker Artist | Woodcut, Collagraph & Mokuhanga";
     const dict = I18N[lang];
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -1411,7 +1414,7 @@
     });
   });
 
-  // Init saved theme
+  // Init saved theme & optional ?lang=jp query parameter
   try {
     const saved = localStorage.getItem("hp_gallery_theme");
     if (saved === "nocturne" || saved === "daylight") {
@@ -1419,8 +1422,13 @@
     }
   } catch {}
 
-  renderStage();
-  renderAllViews();
+  const urlLang = new URLSearchParams(window.location.search).get("lang");
+  if (urlLang === "jp" || urlLang === "ja") {
+    applyLanguage("jp");
+  } else {
+    renderStage();
+    renderAllViews();
+  }
   observeReveals();
   startAutoSlide();
 })();
