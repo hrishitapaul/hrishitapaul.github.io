@@ -6,6 +6,8 @@ html[data-theme="daylight"] {
   --muted: #6c665d;
   --line: #e2dacb;
   --cinnabar: #a4382a;
+  --sacred-gold: #b58324;
+  --damru-wood: rgba(164, 56, 42, 0.16);
   --header-bg: rgba(250, 247, 240, 0.9);
   --backdrop: rgba(250, 247, 240, 0.99);
   --room-wall: linear-gradient(180deg, #f3efe7 0%, #e7e1d5 78%, #dad2c3 100%);
@@ -25,6 +27,8 @@ html[data-theme="nocturne"] {
   --muted: #9b958b;
   --line: #282623;
   --cinnabar: #c85645;
+  --sacred-gold: #e2b754;
+  --damru-wood: rgba(200, 86, 69, 0.24);
   --header-bg: rgba(16, 16, 15, 0.9);
   --backdrop: rgba(12, 12, 11, 0.99);
   --room-wall: linear-gradient(180deg, #242220 0%, #191816 78%, #121110 100%);
@@ -1149,6 +1153,136 @@ html[data-theme="nocturne"] .stage-frame::before {
   border-top: 1px solid var(--line);
   font-size: 0.76rem;
   color: var(--muted);
+}
+
+.footer-credit {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.shiv-emblem {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  transition: transform 0.25s ease;
+}
+
+.shiv-emblem:hover {
+  transform: scale(1.12);
+}
+
+.shiv-svg {
+  display: block;
+  overflow: visible;
+}
+
+.shiv-svg .sacred-fill {
+  fill: var(--sacred-gold);
+}
+
+.shiv-svg .sacred-stroke {
+  stroke: var(--sacred-gold);
+}
+
+.shiv-svg .sacred-cinnabar-fill {
+  fill: var(--cinnabar);
+}
+
+.shiv-svg .sacred-cinnabar-stroke {
+  stroke: var(--cinnabar);
+}
+
+.shiv-svg .damru-body {
+  fill: var(--damru-wood);
+  stroke: var(--sacred-gold);
+}
+
+.trishul-group {
+  transform-box: view-box;
+  transform-origin: 11px 14px;
+  animation: trishul-float 3.2s ease-in-out infinite;
+}
+
+.damru-group {
+  transform-box: view-box;
+  transform-origin: 31px 14.5px;
+  animation: damru-play 2.4s ease-in-out infinite;
+}
+
+.damru-striker-a {
+  transform-box: view-box;
+  transform-origin: 29.5px 14.5px;
+  animation: damru-bead-swing 2.4s ease-in-out infinite;
+}
+
+.damru-striker-b {
+  transform-box: view-box;
+  transform-origin: 32.5px 14.5px;
+  animation: damru-bead-swing 2.4s ease-in-out infinite reverse;
+}
+
+.shiv-emblem:hover .damru-group,
+.shiv-emblem:hover .damru-striker-a,
+.shiv-emblem:hover .damru-striker-b {
+  animation-duration: 1.3s;
+}
+
+@keyframes trishul-float {
+  0%, 100% {
+    transform: translateY(0);
+    filter: drop-shadow(0 0 1px rgba(181, 131, 36, 0.22));
+  }
+  50% {
+    transform: translateY(-1.8px);
+    filter: drop-shadow(0 0 4px rgba(200, 86, 69, 0.45));
+  }
+}
+
+@keyframes damru-play {
+  0%, 100% {
+    transform: rotate(-16deg);
+  }
+  14% {
+    transform: rotate(-28deg);
+  }
+  26% {
+    transform: rotate(-4deg);
+  }
+  38% {
+    transform: rotate(-26deg);
+  }
+  50% {
+    transform: rotate(-16deg);
+  }
+}
+
+@keyframes damru-bead-swing {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  16% {
+    transform: rotate(20deg);
+  }
+  28% {
+    transform: rotate(-22deg);
+  }
+  40% {
+    transform: rotate(16deg);
+  }
+  52% {
+    transform: rotate(0deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trishul-group,
+  .damru-group,
+  .damru-striker-a,
+  .damru-striker-b {
+    animation: none;
+  }
 }
 
 .footer-bottom-right {
