@@ -1194,32 +1194,36 @@ html[data-theme="nocturne"] .stage-frame::before {
   stroke: var(--cinnabar);
 }
 
+.shiv-svg .damru-mask {
+  fill: var(--bg);
+}
+
 .shiv-svg .damru-body {
   fill: var(--damru-wood);
   stroke: var(--sacred-gold);
 }
 
-.trishul-group {
+.trishul-damru-group {
   transform-box: view-box;
-  transform-origin: 11px 14px;
+  transform-origin: 17px 18px;
   animation: trishul-float 3.2s ease-in-out infinite;
 }
 
 .damru-group {
   transform-box: view-box;
-  transform-origin: 31px 14.5px;
+  transform-origin: 17px 23px;
   animation: damru-play 2.4s ease-in-out infinite;
 }
 
 .damru-striker-a {
   transform-box: view-box;
-  transform-origin: 29.5px 14.5px;
+  transform-origin: 15.4px 23px;
   animation: damru-bead-swing 2.4s ease-in-out infinite;
 }
 
 .damru-striker-b {
   transform-box: view-box;
-  transform-origin: 32.5px 14.5px;
+  transform-origin: 18.6px 23px;
   animation: damru-bead-swing 2.4s ease-in-out infinite reverse;
 }
 
@@ -1235,26 +1239,26 @@ html[data-theme="nocturne"] .stage-frame::before {
     filter: drop-shadow(0 0 1px rgba(181, 131, 36, 0.22));
   }
   50% {
-    transform: translateY(-1.8px);
+    transform: translateY(-1.6px);
     filter: drop-shadow(0 0 4px rgba(200, 86, 69, 0.45));
   }
 }
 
 @keyframes damru-play {
   0%, 100% {
-    transform: rotate(-16deg);
+    transform: rotate(-24deg);
   }
   14% {
-    transform: rotate(-28deg);
+    transform: rotate(-34deg);
   }
   26% {
-    transform: rotate(-4deg);
+    transform: rotate(-14deg);
   }
   38% {
-    transform: rotate(-26deg);
+    transform: rotate(-32deg);
   }
   50% {
-    transform: rotate(-16deg);
+    transform: rotate(-24deg);
   }
 }
 
@@ -1263,13 +1267,13 @@ html[data-theme="nocturne"] .stage-frame::before {
     transform: rotate(0deg);
   }
   16% {
-    transform: rotate(20deg);
+    transform: rotate(18deg);
   }
   28% {
-    transform: rotate(-22deg);
+    transform: rotate(-20deg);
   }
   40% {
-    transform: rotate(16deg);
+    transform: rotate(15deg);
   }
   52% {
     transform: rotate(0deg);
@@ -1277,7 +1281,7 @@ html[data-theme="nocturne"] .stage-frame::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .trishul-group,
+  .trishul-damru-group,
   .damru-group,
   .damru-striker-a,
   .damru-striker-b {
