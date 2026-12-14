@@ -59,6 +59,124 @@
       "lb.prev": "Prev",
       "lb.next": "Next"
     },
+    fr: {
+      "nav.works": "Œuvres",
+      "nav.bio": "Biographie",
+      "nav.exhibitions": "Expositions",
+      "nav.contact": "Contact",
+      "theme.nocturne": "Nocturne",
+      "theme.daylight": "Lumière du jour",
+      "hero.line1": "Empreintes",
+      "hero.line2": "de mémoire & de mythe",
+      "hero.whisper": "Gravure · Xylogravure · Collographie · Mokuhanga · Eau-forte par viscosité",
+      "hero.lensHint": "Survolez pour onduler · Cliquez pour inspecter",
+      "works.heading": "Œuvres",
+      "filter.all": "Toutes",
+      "filter.collagraph": "Collographie",
+      "filter.woodcut": "Xylogravure",
+      "filter.mokuhanga": "Mokuhanga",
+      "filter.etching": "Eau-forte",
+      "view.grid": "Grille",
+      "view.walk": "Parcours",
+      "view.index": "Index",
+      "view.atelier": "Atelier",
+      "walk.hint": "Faites défiler ou glissez latéralement le long du mur d'exposition",
+      "atelier.hint": "Déplacez les estampes sur la table · cliquez pour inspecter",
+      "atelier.reset": "Réorganiser la table",
+      "bio.heading": "Biographie",
+      "bio.intro": "Hrishita Paul (née en 2000 à Calcutta, Inde) est une graveuse travaillant entre la collographie, la xylogravure, le Mokuhanga japonais à l'eau, la lithographie, la sérigraphie, l'illustration numérique, la céramique et l'animation 2D.",
+      "bio.eduTitle": "Formation",
+      "bio.mfa": "Master en Beaux-Arts (MFA), Government College of Art and Craft, Calcutta",
+      "bio.bfa": "Licence en Beaux-Arts (BFA), Kalabhavana, Université Visva-Bharati, Santiniketan",
+      "bio.mediumsTitle": "Techniques",
+      "bio.mediumsText": "Taille d'épargne (Xylogravure, Mokuhanga, Gravure sur bois de fil et de bout, Linogravure) · Taille-douce (Collographie, Eau-forte par viscosité, Eau-forte, Aquatinte, Burin, Aquatinte au sucre, Morsure au pinceau, Manière noire, Pointe sèche) · À plat (Lithographie) · Pochoir (Sérigraphie) · Peinture · Illustration numérique · Céramique · Animation 2D",
+      "bio.statementTitle": "Démarche artistique",
+      "statement.pull": "« Chaque pièce devient le fragment d'une mythologie plus vaste — où la vulnérabilité rencontre la résilience, et où la fantaisie devient une manière de comprendre la vérité. »",
+      "statement.p1": "À travers le médium de l'estampe, j'explore le point de rencontre entre l'expérience intime et les réalités imaginées. Mon travail met souvent en scène ma propre figure aux côtés du motif récurrent du cheval, emblème de liberté, de puissance et miroir émotionnel de mon monde intérieur. Ces figures habitent des contrées oniriques nées d'un entrelacs de mémoire, d'introspection et de rêves.",
+      "statement.p2": "En m'inscrivant au cœur de ces récits imaginés, je deviens à la fois conteuse et sujet, reconstruisant le vécu en images symboliques qui estompent la frontière entre le réel et le surréel. Le cheval, en particulier, agit comme compagnon et alter ego, portant le poids d'états émotionnels difficiles à formuler littéralement.",
+      "statement.p3": "La gravure me permet de superposer, répéter et transformer ces motifs, reflétant la révision constante de la mémoire et de l'identité. Chaque œuvre devient ainsi le fragment d'une mythologie personnelle, un univers où la vulnérabilité rejoint la force intérieure, et où l'imaginaire éclaire la vérité.",
+      "exh.heading": "Expositions",
+      "exh.e1Title": "3e Print Biennale 2026",
+      "exh.e1Loc": "Lalit Kala Akademi Regional Centre, Calcutta",
+      "exh.e2Title": "161e Exposition annuelle des étudiants 2026",
+      "exh.e2Loc": "Government College of Art and Craft, Calcutta",
+      "exh.e3Title": "160e Exposition annuelle des étudiants 2025",
+      "exh.e3Loc": "Government College of Art and Craft, Calcutta",
+      "exh.e4Title": "133e Exposition nationale annuelle d'art 2025",
+      "exh.e4Loc": "The Bombay Art Society",
+      "exh.e5Title": "IPC Mini Print Taïwan 2022",
+      "exh.e5Loc": "Taïwan",
+      "contact.heading": "Contact",
+      "contact.note": "Pour les demandes d'exposition, postes en atelier, tirages et collaborations.",
+      "contact.langs": "Bengali · Anglais · Hindi · Japonais (en cours d'étude)",
+      "legal.privacy": "Politique de confidentialité",
+      "legal.terms": "Conditions d'utilisation",
+      "lb.modeSheet": "Planche isolée",
+      "lb.modeRoom": "Vue en galerie",
+      "lb.zoomHint": "Cliquer pour zoomer",
+      "lb.zoomOut": "Cliquer pour réinitialiser",
+      "lb.prev": "Préc.",
+      "lb.next": "Suiv."
+    },
+    it: {
+      "nav.works": "Opere",
+      "nav.bio": "Biografia",
+      "nav.exhibitions": "Mostre",
+      "nav.contact": "Contatti",
+      "theme.nocturne": "Notturno",
+      "theme.daylight": "Luce diurna",
+      "hero.line1": "Impressioni",
+      "hero.line2": "di memoria e mito",
+      "hero.whisper": "Incisione · Xilografia · Collografia · Mokuhanga · Acquaforte a viscosità",
+      "hero.lensHint": "Muoviti sulla stampa per increspare · Clicca per ingrandire",
+      "works.heading": "Opere",
+      "filter.all": "Tutte",
+      "filter.collagraph": "Collografia",
+      "filter.woodcut": "Xilografia",
+      "filter.mokuhanga": "Mokuhanga",
+      "filter.etching": "Acquaforte",
+      "view.grid": "Griglia",
+      "view.walk": "Percorso",
+      "view.index": "Indice",
+      "view.atelier": "Atelier",
+      "walk.hint": "Scorri o trascina lateralmente lungo la parete espositiva",
+      "atelier.hint": "Trascina le stampe sul tavolo da lavoro · clicca per ispezionare",
+      "atelier.reset": "Riordina il tavolo",
+      "bio.heading": "Biografia",
+      "bio.intro": "Hrishita Paul (nata nel 2000 a Calcutta, India) è un'incisora attiva tra collografia, xilografia, Mokuhanga giapponese ad acqua, litografia, serigrafia, illustrazione digitale, ceramica e animazione 2D.",
+      "bio.eduTitle": "Formazione",
+      "bio.mfa": "Laurea Magistrale in Belle Arti (MFA), Government College of Art and Craft, Calcutta",
+      "bio.bfa": "Laurea in Belle Arti (BFA), Kalabhavana, Università Visva-Bharati, Santiniketan",
+      "bio.mediumsTitle": "Tecniche",
+      "bio.mediumsText": "Rilievo (Xilografia, Mokuhanga, Legno di filo e di testa, Linoleografia) · Calcografia (Collografia, Acquaforte a viscosità, Acquaforte, Acquatinta, Bulino, Ceramolle allo zucchero, Acido diretto, Maniera nera, Puntasecca) · Planografica (Litografia) · Stampa a matrice (Serigrafia) · Pittura · Illustrazione digitale · Ceramica · Animazione 2D",
+      "bio.statementTitle": "Dichiarazione d'artista",
+      "statement.pull": "«Ogni opera diventa il frammento di una mitologia più ampia — dove la vulnerabilità incontra la resilienza e la fantasia diventa un modo per comprendere la verità.»",
+      "statement.p1": "Attraverso il linguaggio dell'incisione esploro l'incontro tra l'esperienza personale e le realtà immaginate. Le mie opere ritraggono spesso me stessa accanto al motivo ricorrente del cavallo, emblema di libertà, forza e specchio emotivo del mio mondo interiore. Queste figure abitano regni fantastici nati dall'intreccio di memoria, introspezione e sogno.",
+      "statement.p2": "Collocandomi all'interno di queste narrazioni immaginate, divento insieme narratrice e soggetto, ricostruendo esperienze vissute in visioni simboliche che sfumano il confine tra reale e surreale. Il cavallo, in particolare, è compagno e alter ego, capace di sostenere il peso di stati d'animo difficili da esprimere a parole.",
+      "statement.p3": "L'incisione mi permette di stratificare, ripetere e trasformare questi motivi, rispecchiando il continuo mutare della memoria e dell'identità. Ogni stampa diventa il frammento di una mitologia personale: un universo in cui la vulnerabilità incontra la resilienza e l'immaginazione rivela la verità.",
+      "exh.heading": "Mostre",
+      "exh.e1Title": "3ª Print Biennale 2026",
+      "exh.e1Loc": "Lalit Kala Akademi Regional Centre, Calcutta",
+      "exh.e2Title": "161ª Mostra Annuale degli Studenti 2026",
+      "exh.e2Loc": "Government College of Art and Craft, Calcutta",
+      "exh.e3Title": "160ª Mostra Annuale degli Studenti 2025",
+      "exh.e3Loc": "Government College of Art and Craft, Calcutta",
+      "exh.e4Title": "133ª Mostra Nazionale d'Arte 2025",
+      "exh.e4Loc": "The Bombay Art Society",
+      "exh.e5Title": "IPC Mini Print Taiwan 2022",
+      "exh.e5Loc": "Taiwan",
+      "contact.heading": "Contatti",
+      "contact.note": "Per richieste espositive, collaborazioni in studio, edizioni e progetti.",
+      "contact.langs": "Bengalese · Inglese · Hindi · Giapponese (in studio)",
+      "legal.privacy": "Informativa sulla privacy",
+      "legal.terms": "Termini d'uso",
+      "lb.modeSheet": "Foglio singolo",
+      "lb.modeRoom": "Vista in galleria",
+      "lb.zoomHint": "Clicca per ingrandire",
+      "lb.zoomOut": "Clicca per ripristinare",
+      "lb.prev": "Prec.",
+      "lb.next": "Succ."
+    },
     jp: {
       "nav.works": "作品",
       "nav.bio": "経歴",
@@ -131,6 +249,8 @@
       hIn: 22,
       edition: "4/4",
       en: { title: "Untitled", medium: "Collagraph", note: "Textured collagraph exploring an intimate dialogue between figure and horse against patterned geometry." },
+      fr: { title: "Sans titre", medium: "Collographie", note: "Collographie texturée explorant un dialogue intime entre figure et cheval sur une géométrie rythmée." },
+      it: { title: "Senza titolo", medium: "Collografia", note: "Collografia materica che esplora un dialogo intimo tra figura e cavallo su trame geometriche." },
       jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "幾何学文様を背景に、人物と馬の静かな対話と温かな質感を刻んだコラグラフ作品。" }
     },
     {
@@ -143,6 +263,8 @@
       hIn: 13,
       edition: "2/4",
       en: { title: "Amorous Embrace", medium: "Collagraph", note: "Deep indigo currents and warm ochre textures weave memory and tenderness across the tactile plate." },
+      fr: { title: "Amorous Embrace", medium: "Collographie", note: "Des courants indigo profond et des textures ocre chaud entrelacent mémoire et tendresse sur la matrice tactile." },
+      it: { title: "Amorous Embrace", medium: "Collografia", note: "Correnti indaco profondo e calde trame ocra intrecciano memoria e tenerezza sulla matrice tattile." },
       jp: { title: "Amorous Embrace", medium: "コラグラフ", note: "深い藍色の流れと温かな黄土色のマチエールが記憶と親密さを織りなす作品。" }
     },
     {
@@ -155,6 +277,8 @@
       hIn: 20,
       edition: "2/4",
       en: { title: "Agony", medium: "Collagraph", note: "Crimson-inked horse and blindfolded figure fused within an architectural patchwork of checkered plate marks." },
+      fr: { title: "Agony", medium: "Collographie", note: "Cheval encré de cramoisi et figure aux yeux bandés fondus dans un damier d'empreintes architecturales." },
+      it: { title: "Agony", medium: "Collografia", note: "Cavallo inchiostrato di cremisi e figura bendata fusi in un mosaico architettonico di segni incisi." },
       jp: { title: "Agony", medium: "コラグラフ", note: "鮮やかな紅の馬と目隠しをした人物像が、格子状の版目とともに融合する一作。" }
     },
     {
@@ -167,6 +291,8 @@
       hIn: 22,
       edition: "A/P",
       en: { title: "Untitled", medium: "Collagraph", note: "Horizontal composition uniting fragmented textile-like patterns with rearing equine motion." },
+      fr: { title: "Sans titre", medium: "Collographie", note: "Composition horizontale unissant motifs textiles fragmentés et élan fougueux du cheval cabré." },
+      it: { title: "Senza titolo", medium: "Collografia", note: "Composizione orizzontale che unisce trame tessili frammentate allo slancio del cavallo rampante." },
       jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "断片的な線描と躍動する馬の姿が画面を横断する横長構図のコラグラフ（A/P）。" }
     },
     {
@@ -179,6 +305,8 @@
       hIn: 13,
       edition: "4/4",
       en: { title: "Untitled", medium: "Collagraph", note: "Compact collagraph balancing luminous yellow orbs, cobalt wave patterns, and quiet introspection." },
+      fr: { title: "Sans titre", medium: "Collographie", note: "Collographie intime équilibrant orbes jaunes lumineux, vagues cobalt et douce introspection." },
+      it: { title: "Senza titolo", medium: "Collografia", note: "Collografia raccolta che bilancia sfere gialle luminose, onde cobalto e quieta introspezione." },
       jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "光る球体と藍の波紋、内省的な人物像が凝縮された小品コラグラフ。" }
     },
     {
@@ -191,6 +319,8 @@
       hIn: 20,
       edition: "2/4",
       en: { title: "Untitled", medium: "Collagraph", note: "Vertical silhouette merging nocturnal blue horse imagery and grounded terracotta figure." },
+      fr: { title: "Sans titre", medium: "Collographie", note: "Silhouette verticale mêlant l'image d'un cheval bleu nocturne à une figure couleur terre cuite." },
+      it: { title: "Senza titolo", medium: "Collografia", note: "Silhouette verticale che fonde un cavallo blu notturno con una figura radicata nei toni terracotta." },
       jp: { title: "無題 (Untitled)", medium: "コラグラフ", note: "夜色の馬と大地を思わせる人物が縦長のシルエットとして呼応する作品。" }
     },
     {
@@ -203,6 +333,8 @@
       hIn: 20,
       edition: "1/3",
       en: { title: "Khoj", medium: "Collagraph", note: "Layered profile, flowing ribbon, and carved relief textures symbolizing search and self-discovery." },
+      fr: { title: "Khoj", medium: "Collographie", note: "Profil superposé, ruban flottant et reliefs gravés symbolisant la quête et la découverte de soi." },
+      it: { title: "Khoj", medium: "Collografia", note: "Profilo stratificato, nastro fluente e rilievi incisi a simbolo della ricerca e scoperta interiore." },
       jp: { title: "Khoj", medium: "コラグラフ", note: "横顔と風に舞う帯、版目の重なりによって「探求」を象徴的に描いた2025年作。" }
     },
     {
@@ -215,6 +347,8 @@
       hIn: 15,
       edition: "2/6",
       en: { title: "Untitled (Placid)", medium: "Mokuhanga", note: "Japanese water-based woodblock (Mokuhanga) print pairing soft mineral pigments with a quiet seated figure and resting horse." },
+      fr: { title: "Sans titre (Placid)", medium: "Mokuhanga", note: "Estampe japonaise sur bois à l'eau (Mokuhanga) associant pigments minéraux doux, figure assise et cheval au repos." },
+      it: { title: "Senza titolo (Placid)", medium: "Mokuhanga", note: "Xilografia giapponese ad acqua (Mokuhanga) che unisce tenui pigmenti minerali a una figura seduta e un cavallo a riposo." },
       jp: { title: "無題 (Placid)", medium: "水性木版（Mokuhanga）", note: "日本の伝統的な水性木版技法により、柔らかな色彩で穏やかな情景を摺り上げた作品。" }
     },
     {
@@ -227,6 +361,8 @@
       hIn: 44,
       edition: "2/2",
       en: { title: "Unbridled", medium: "Woodcut", note: "Large-scale multi-block woodcut swirling with golden carved rays around a turquoise horse and upward-gazing figure." },
+      fr: { title: "Unbridled", medium: "Xylogravure", note: "Grande xylogravure polychrome aux rayons dorés tourbillonnants autour d'un cheval turquoise et d'un regard levé." },
+      it: { title: "Unbridled", medium: "Xilografia", note: "Grande xilografia a più matrici percorsa da raggi dorati intorno a un cavallo turchese e a una figura rivolta al cielo." },
       jp: { title: "Unbridled", medium: "木版画", note: "黄金色の彫り跡が渦を巻く大判木版画。青緑の馬と上を見上げる人物が力強く対峙する。" }
     },
     {
@@ -239,6 +375,8 @@
       hIn: 72,
       edition: "1/2",
       en: { title: "Sway", medium: "Woodcut", note: "Monumental 48 × 72 in woodcut capturing weightless motion on a swing suspended inside a luminous nocturnal arc." },
+      fr: { title: "Sway", medium: "Xylogravure", note: "Xylogravure monumentale (48 × 72 po) capturant l'apesanteur d'une balançoire suspendue sous un arc nocturne lumineux." },
+      it: { title: "Sway", medium: "Xilografia", note: "Xilografia monumentale (48 × 72 poll.) che cattura la sospensione su un'altalena sotto un arco notturno luminoso." },
       jp: { title: "Sway", medium: "木版画", note: "48×72インチの大判木版画。夜空の弧の中でブランコに揺れる無重力感と馬の静謐さを描く。" }
     },
     {
@@ -251,6 +389,8 @@
       hIn: 24.5,
       edition: "2/4",
       en: { title: "Untitled", medium: "Woodcut", note: "Radiant amber and burnt-sienna woodcut depicting rider and horse soaring past an arched doorway into starlight." },
+      fr: { title: "Sans titre", medium: "Xylogravure", note: "Xylogravure ambre et terre de Sienne brûlée figurant cavalier et cheval s'élançant vers les étoiles au-delà d'une arche." },
+      it: { title: "Senza titolo", medium: "Xilografia", note: "Xilografia nei toni ambra e terra di Siena bruciata con figura e cavallo lanciati oltre un arco verso le stelle." },
       jp: { title: "無題 (Untitled)", medium: "木版画", note: "琥珀色と茜色の光の渦の中、扉を越えて駆ける馬と人物を刻んだ2024年作。" }
     },
     {
@@ -263,6 +403,8 @@
       hIn: 24.5,
       edition: "3/4",
       en: { title: "Untitled", medium: "Woodcut", note: "Emerald-green and warm flesh-toned woodcut of a resting figure in quiet nocturnal communion with a horse." },
+      fr: { title: "Sans titre", medium: "Xylogravure", note: "Xylogravure vert émeraude et tons chair d'une figure au repos en paisible communion nocturne avec un cheval." },
+      it: { title: "Senza titolo", medium: "Xilografia", note: "Xilografia verde smeraldo e caldi incarnati di una figura a riposo in quieta comunione notturna con un cavallo." },
       jp: { title: "無題 (Untitled)", medium: "木版画", note: "深い緑の夜気の中で、馬と静かに寄り添う人物を繊細な刀跡で表現した木版画。" }
     },
     {
@@ -275,6 +417,8 @@
       hIn: 22,
       edition: "3/4",
       en: { title: "Dreaming", medium: "Woodcut", note: "Monochrome vermilion woodcut with rhythmic directional gouge marks enveloping sleeping profile and galloping horse." },
+      fr: { title: "Dreaming", medium: "Xylogravure", note: "Xylogravure monochrome vermillon aux traits de gouge rythmiques enveloppant un profil endormi et un cheval au galop." },
+      it: { title: "Dreaming", medium: "Xilografia", note: "Xilografia monocroma vermiglio con segni ritmici di sgorbia attorno a un profilo dormiente e a un cavallo al galoppo." },
       jp: { title: "Dreaming", medium: "木版画", note: "朱色の単色刷りにリズミカルな彫り線が走る、夢幻的で詩情あふれる木版画。" }
     },
     {
@@ -287,6 +431,8 @@
       hIn: 44,
       edition: "1/2",
       en: { title: "Untitled", medium: "Woodcut", note: "Large-format vertical woodcut weaving warm ochre, forest green, and deep indigo around a contemplative figure and resting horse." },
+      fr: { title: "Sans titre", medium: "Xylogravure", note: "Grande xylogravure verticale tissant ocre chaud, vert forêt et indigo profond autour d'une figure pensive et d'un cheval couché." },
+      it: { title: "Senza titolo", medium: "Xilografia", note: "Grande xilografia verticale che intreccia ocra calda, verde bosco e indaco attorno a una figura assorta e un cavallo sdraiato." },
       jp: { title: "無題 (Untitled)", medium: "木版画", note: "黄土色・深緑・藍色が重なり合う縦長大判の木版画。静思する人物と横たわる馬を描く。" }
     },
     {
@@ -299,6 +445,8 @@
       hIn: 15,
       edition: "3/4",
       en: { title: "Untitled", medium: "Etching Viscosity", note: "Multi-viscosity intaglio color print contrasting cool celadon ink with rich terracotta and glowing highlights." },
+      fr: { title: "Sans titre", medium: "Eau-forte par viscosité", note: "Taille-douce en couleurs par viscosité opposant un céladon frais à une terre cuite profonde et des éclats lumineux." },
+      it: { title: "Senza titolo", medium: "Acquaforte a viscosità", note: "Stampa calcografica a viscosità multipla che contrasta il verde celadon freddo con caldi toni terracotta e luci vibranti." },
       jp: { title: "無題 (Untitled)", medium: "エッチング・ビスコシティー", note: "粘度の異なるインクを一版で刷り分けるビスコシティー技法による銅版画。" }
     }
   ];
@@ -1164,9 +1312,13 @@
 
     const nums = work.size.match(/[\d.]+/g) || [work.wIn, work.hIn];
     const cmStr = nums.map((n) => Math.round(parseFloat(n) * 2.54)).join(" × ");
-    roomScaleNote.textContent = currentLang === "jp"
-      ? `実寸スケール目安：${work.size}（約 ${cmStr} cm）／ベンチ幅 183 cm 基準`
-      : `True-to-scale wall preview: ${work.size} (${cmStr} cm) above a 72 in (183 cm) gallery bench`;
+    const scaleNotes = {
+      jp: `実寸スケール目安：${work.size}（約 ${cmStr} cm）／ベンチ幅 183 cm 基準`,
+      fr: `Aperçu à l'échelle réelle : ${work.size} (env. ${cmStr} cm) au-dessus d'un banc de galerie de 183 cm`,
+      it: `Anteprima in scala reale: ${work.size} (circa ${cmStr} cm) sopra una panca da galleria di 183 cm`,
+      en: `True-to-scale wall preview: ${work.size} (${cmStr} cm) above a 72 in (183 cm) gallery bench`
+    };
+    roomScaleNote.textContent = scaleNotes[currentLang] || scaleNotes.en;
   }
 
   window.addEventListener("resize", () => {
@@ -1201,8 +1353,15 @@
     resetZoom();
     lbImg.src = work.image;
     lbImg.alt = `${copy.title} — ${copy.medium}`;
+    const editionLabel = currentLang === "fr"
+      ? "Édition"
+      : currentLang === "it"
+        ? "Edizione"
+        : currentLang === "jp"
+          ? "エディション"
+          : "Edition";
     lbTitle.textContent = `${copy.title}, ${work.year}`;
-    lbMeta.textContent = `${copy.medium} · ${work.size} · Edition ${work.edition}`;
+    lbMeta.textContent = `${copy.medium} · ${work.size} · ${editionLabel} ${work.edition}`;
     lbDesc.textContent = copy.note;
     lbCount.textContent = `${lbIndex + 1} / ${list.length}`;
 
@@ -1263,12 +1422,21 @@
   });
 
   function applyLanguage(lang) {
-    currentLang = lang;
-    document.documentElement.lang = lang === "jp" ? "ja" : "en";
-    document.title = lang === "jp"
-      ? "リシタ・ポール（Hrishita Paul）— 版画家・プリントメイカー"
-      : "Hrishita Paul — Printmaker Artist | Woodcut, Collagraph & Mokuhanga";
-    const dict = I18N[lang];
+    const normalized = lang === "ja" ? "jp" : lang;
+    currentLang = I18N[normalized] ? normalized : "en";
+    const htmlLangMap = { en: "en", fr: "fr", it: "it", jp: "ja" };
+    const titleMap = {
+      en: "Hrishita Paul — Printmaker Artist | Woodcut, Collagraph & Mokuhanga",
+      fr: "Hrishita Paul — Artiste Graveuse | Xylogravure, Collographie & Mokuhanga",
+      it: "Hrishita Paul — Incisora e Artista Grafica | Xilografia, Collografia & Mokuhanga",
+      jp: "リシタ・ポール（Hrishita Paul）— 版画家・プリントメイカー"
+    };
+    document.documentElement.lang = htmlLangMap[currentLang] || "en";
+    document.title = titleMap[currentLang] || titleMap.en;
+    try {
+      localStorage.setItem("hp_gallery_lang", currentLang);
+    } catch {}
+    const dict = I18N[currentLang];
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
@@ -1276,7 +1444,9 @@
     });
 
     document.querySelectorAll(".lang-btn").forEach((b) => {
-      b.classList.toggle("active", b.dataset.lang === lang);
+      const active = b.dataset.lang === currentLang;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
     });
 
     renderStage();
@@ -1476,9 +1646,15 @@
     }
   } catch {}
 
-  const urlLang = new URLSearchParams(window.location.search).get("lang");
-  if (urlLang === "jp" || urlLang === "ja") {
-    applyLanguage("jp");
+  const rawUrlLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
+  const urlLang = rawUrlLang === "ja" ? "jp" : rawUrlLang;
+  let savedLang = "";
+  try {
+    savedLang = localStorage.getItem("hp_gallery_lang") || "";
+  } catch {}
+  const initialLang = I18N[urlLang] ? urlLang : I18N[savedLang] ? savedLang : "";
+  if (initialLang && initialLang !== "en") {
+    applyLanguage(initialLang);
   } else {
     renderStage();
     renderAllViews();

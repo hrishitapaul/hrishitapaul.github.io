@@ -1,6 +1,6 @@
 # Hrishita Paul (リシタ・ポール) — Artist Portfolio
 
-Bilingual (English / 日本語) static portfolio website for Printmaker Artist **Hrishita Paul**, designed for **GitHub Pages** at `https://hrishitapaul.github.io/`.
+Multilingual (English / Français / Italiano / 日本語) static portfolio website for Printmaker Artist **Hrishita Paul**, designed for **GitHub Pages** at `https://hrishitapaul.github.io/`.
 
 ## Structure
 

@@ -1854,6 +1854,32 @@ html[data-theme="nocturne"] .stage-frame::before {
   }
 }
 
+@media (max-width: 560px) {
+  .header-inner {
+    gap: 0.65rem;
+  }
+
+  .site-title {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+  }
+
+  .header-utils {
+    gap: 0.65rem;
+  }
+
+  .lang-switch {
+    gap: 0.14rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+
+  .lang-btn {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+  }
+}
+
 @media (pointer: coarse) {
   .theme-toggle,
   .lang-btn,
@@ -1867,6 +1893,11 @@ html[data-theme="nocturne"] .stage-frame::before {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
+  }
+
+  .lang-btn {
+    min-width: 26px;
+    justify-content: center;
   }
 
   .stage-arrow,
