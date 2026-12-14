@@ -46,6 +46,13 @@ html[data-theme="nocturne"] {
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+html.lb-open,
+body.lb-open {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 body {
@@ -57,8 +64,9 @@ body {
   font-weight: 300;
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(164, 56, 42, 0.16);
   transition: background-color 0.4s ease, color 0.4s ease;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Live Ambient Sumi-Ink & Pigment Canvas */
@@ -67,6 +75,7 @@ body {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   z-index: 0;
   pointer-events: none;
 }
@@ -157,6 +166,8 @@ body {
   z-index: 2;
   width: min(1240px, 88vw);
   margin: 0 auto;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 /* Header */
@@ -165,6 +176,7 @@ body {
   top: 0;
   z-index: 40;
   background: var(--header-bg);
+  -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
   transition: background-color 0.4s ease, border-color 0.4s ease;
@@ -302,11 +314,12 @@ html[lang="ja"] .site-title-jp {
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 26px;
-  height: 26px;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: transparent;
-  padding: 0;
+  padding: 10px 9px;
+  margin-right: -9px;
   cursor: pointer;
 }
 
@@ -376,6 +389,7 @@ html[lang="ja"] .site-title-jp {
 
 .stage-frame {
   height: min(68vh, 610px);
+  height: min(68dvh, 610px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -772,6 +786,8 @@ html[data-theme="nocturne"] .stage-frame::before {
   display: flex;
   gap: 4.5rem;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
   padding: 1.5rem 2rem 2.25rem 0;
   scroll-snap-type: x proximity;
   cursor: grab;
@@ -795,6 +811,7 @@ html[data-theme="nocturne"] .stage-frame::before {
 
 .walk-piece img {
   height: min(56vh, 520px);
+  height: min(56dvh, 520px);
   width: auto;
   max-width: 78vw;
   object-fit: contain;
@@ -1150,6 +1167,7 @@ html[data-theme="nocturne"] .stage-frame::before {
   gap: 1rem;
   margin-top: 3.5rem;
   padding-top: 1.5rem;
+  padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid var(--line);
   font-size: 0.76rem;
   color: var(--muted);
@@ -1204,26 +1222,25 @@ html[data-theme="nocturne"] .stage-frame::before {
 }
 
 .trishul-damru-group {
-  transform-box: view-box;
-  transform-origin: 17px 18px;
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform;
   animation: trishul-float 3.2s ease-in-out infinite;
 }
 
 .damru-group {
-  transform-box: view-box;
-  transform-origin: 17px 23px;
+  transform-origin: 0 0;
+  will-change: transform;
   animation: damru-play 2.4s ease-in-out infinite;
 }
 
 .damru-striker-a {
-  transform-box: view-box;
-  transform-origin: 15.4px 23px;
+  transform-origin: 0 0;
   animation: damru-bead-swing 2.4s ease-in-out infinite;
 }
 
 .damru-striker-b {
-  transform-box: view-box;
-  transform-origin: 18.6px 23px;
+  transform-origin: 0 0;
   animation: damru-bead-swing 2.4s ease-in-out infinite reverse;
 }
 
@@ -1236,11 +1253,9 @@ html[data-theme="nocturne"] .stage-frame::before {
 @keyframes trishul-float {
   0%, 100% {
     transform: translateY(0);
-    filter: drop-shadow(0 0 1px rgba(181, 131, 36, 0.22));
   }
   50% {
     transform: translateY(-1.6px);
-    filter: drop-shadow(0 0 4px rgba(200, 86, 69, 0.45));
   }
 }
 
@@ -1421,6 +1436,7 @@ html[data-theme="nocturne"] .stage-frame::before {
   z-index: 1;
   width: min(1160px, 95vw);
   height: min(88vh, 760px);
+  height: min(88dvh, 760px);
   display: grid;
   grid-template-columns: 1.48fr 0.52fr;
   gap: 2.5rem;
@@ -1432,8 +1448,8 @@ html[data-theme="nocturne"] .stage-frame::before {
   top: 0;
   right: 0;
   z-index: 5;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 0;
   background: transparent;
   font-size: 1.65rem;
@@ -1491,6 +1507,7 @@ html[data-theme="nocturne"] .stage-frame::before {
 
 .lb-media.zoomed {
   cursor: zoom-out;
+  touch-action: none;
 }
 
 .lb-media img {
@@ -1722,11 +1739,19 @@ html[data-theme="nocturne"] .stage-frame::before {
     top: 74px;
     left: 0;
     right: 0;
-    background: var(--bg);
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
     flex-direction: column;
-    padding: 1.25rem 6vw;
-    gap: 1rem;
+    padding: 1rem max(6vw, env(safe-area-inset-right)) 1.25rem max(6vw, env(safe-area-inset-left));
+    gap: 0.25rem;
+  }
+
+  .site-nav a {
+    padding: 0.65rem 0;
+    font-size: 0.92rem;
   }
 
   .site-nav.open {
@@ -1761,7 +1786,7 @@ html[data-theme="nocturne"] .stage-frame::before {
   }
 
   .lightbox {
-    padding: 0.75rem;
+    padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
   }
 
   .lb-shell {
@@ -1769,16 +1794,20 @@ html[data-theme="nocturne"] .stage-frame::before {
     padding: 0.85rem;
     height: auto;
     max-height: 94vh;
+    max-height: 94dvh;
     overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
 
   .lb-close {
-    top: 6px;
-    right: 8px;
+    top: 2px;
+    right: 4px;
   }
 
   .lb-media {
     min-height: 44vh;
+    min-height: 44dvh;
   }
 
   .room-wall {
@@ -1798,6 +1827,7 @@ html[data-theme="nocturne"] .stage-frame::before {
 
   .stage-frame {
     height: 52vh;
+    height: 52dvh;
   }
 
   .works-grid {
@@ -1821,5 +1851,27 @@ html[data-theme="nocturne"] .stage-frame::before {
   .exh-year-group {
     grid-template-columns: 1fr;
     gap: 0.6rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .theme-toggle,
+  .lang-btn,
+  .med-btn,
+  .view-btn,
+  .stage-arrow,
+  .walk-arrows button,
+  .atelier-reset,
+  .lb-mode-btn,
+  .lb-nav button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .stage-arrow,
+  .walk-arrows button {
+    min-width: 44px;
+    justify-content: center;
   }
 }

@@ -1227,14 +1227,16 @@
     setLightboxMode("sheet");
     renderLightbox();
     lightbox.hidden = false;
-    document.body.style.overflow = "hidden";
+    document.documentElement.classList.add("lb-open");
+    document.body.classList.add("lb-open");
     stopAutoSlide();
   }
 
   function closeLightbox() {
     resetZoom();
     lightbox.hidden = true;
-    document.body.style.overflow = "";
+    document.documentElement.classList.remove("lb-open");
+    document.body.classList.remove("lb-open");
     startAutoSlide();
   }
 
@@ -1244,6 +1246,10 @@
   function applyTheme(theme) {
     currentTheme = theme;
     document.documentElement.setAttribute("data-theme", theme);
+    const themeMeta = document.getElementById("themeColorMeta");
+    if (themeMeta) {
+      themeMeta.setAttribute("content", theme === "nocturne" ? "#10100f" : "#faf7f0");
+    }
     try {
       localStorage.setItem("hp_gallery_theme", theme);
     } catch {}
@@ -1355,13 +1361,52 @@
     btn.addEventListener("click", () => setLightboxMode(btn.dataset.lbmode));
   });
 
+  let lbPanState = null;
+  let suppressNextLbClick = false;
+
+  function updateLbZoomOrigin(cx, cy) {
+    const rect = lbMedia.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((cx - rect.left) / rect.width) * 100));
+    const y = Math.max(0, Math.min(100, ((cy - rect.top) / rect.height) * 100));
+    lbImg.style.transformOrigin = `${x}% ${y}%`;
+  }
+
+  lbMedia.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse" || !lbMedia.classList.contains("zoomed")) return;
+    lbPanState = { startX: e.clientX, startY: e.clientY, moved: false };
+    lbMedia.setPointerCapture(e.pointerId);
+  });
+
+  lbMedia.addEventListener("pointermove", (e) => {
+    if (!lbPanState || !lbMedia.classList.contains("zoomed")) return;
+    if (Math.hypot(e.clientX - lbPanState.startX, e.clientY - lbPanState.startY) > 6) {
+      lbPanState.moved = true;
+    }
+    if (lbPanState.moved) updateLbZoomOrigin(e.clientX, e.clientY);
+  });
+
+  function endLbTouchPan() {
+    if (!lbPanState) return;
+    if (lbPanState.moved) {
+      suppressNextLbClick = true;
+      setTimeout(() => {
+        suppressNextLbClick = false;
+      }, 350);
+    }
+    lbPanState = null;
+  }
+
+  lbMedia.addEventListener("pointerup", endLbTouchPan);
+  lbMedia.addEventListener("pointercancel", endLbTouchPan);
+
   lbMedia.addEventListener("click", (e) => {
+    if (suppressNextLbClick) {
+      suppressNextLbClick = false;
+      return;
+    }
     const zoomed = lbMedia.classList.toggle("zoomed");
     if (zoomed) {
-      const rect = lbMedia.getBoundingClientRect();
-      const x = ((e.clientX - rect.left) / rect.width) * 100;
-      const y = ((e.clientY - rect.top) / rect.height) * 100;
-      lbImg.style.transformOrigin = `${x}% ${y}%`;
+      updateLbZoomOrigin(e.clientX, e.clientY);
       lbZoomTip.textContent = I18N[currentLang]["lb.zoomOut"];
     } else {
       resetZoom();
@@ -1370,10 +1415,7 @@
 
   lbMedia.addEventListener("mousemove", (e) => {
     if (!lbMedia.classList.contains("zoomed")) return;
-    const rect = lbMedia.getBoundingClientRect();
-    const x = ((e.clientX - rect.left) / rect.width) * 100;
-    const y = ((e.clientY - rect.top) / rect.height) * 100;
-    lbImg.style.transformOrigin = `${x}% ${y}%`;
+    updateLbZoomOrigin(e.clientX, e.clientY);
   });
 
   document.getElementById("lbClose").addEventListener("click", closeLightbox);
@@ -1403,15 +1445,27 @@
   // Mobile nav
   const navToggle = document.querySelector(".nav-toggle");
   const siteNav = document.querySelector(".site-nav");
-  navToggle.addEventListener("click", () => {
+  function closeMobileNav() {
+    siteNav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+  }
+  navToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
     const open = siteNav.classList.toggle("open");
     navToggle.setAttribute("aria-expanded", String(open));
   });
   siteNav.querySelectorAll("a").forEach((a) => {
-    a.addEventListener("click", () => {
-      siteNav.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    });
+    a.addEventListener("click", closeMobileNav);
+  });
+  document.addEventListener("click", (e) => {
+    if (siteNav.classList.contains("open") && !siteNav.contains(e.target) && !navToggle.contains(e.target)) {
+      closeMobileNav();
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && siteNav.classList.contains("open")) {
+      closeMobileNav();
+    }
   });
 
   // Init saved theme & optional ?lang=jp query parameter

@@ -2,7 +2,8 @@
 <html lang="en" data-theme="daylight">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf7f0" id="themeColorMeta" />
   <title>Terms of Use &amp; Copyright — Hrishita Paul</title>
   <meta name="description" content="Terms of Use and Artwork Copyright Notice for the portfolio website of Hrishita Paul." />
   <meta name="robots" content="index, follow" />
@@ -15,12 +16,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261212" />
+  <link rel="stylesheet" href="styles.css?v=20261215" />
   <script>
     try {
       var savedTheme = localStorage.getItem("hp_gallery_theme");
       if (savedTheme === "nocturne" || savedTheme === "daylight") {
         document.documentElement.setAttribute("data-theme", savedTheme);
+        var meta = document.getElementById("themeColorMeta");
+        if (meta) meta.setAttribute("content", savedTheme === "nocturne" ? "#10100f" : "#faf7f0");
       }
     } catch (e) {}
   </script>
