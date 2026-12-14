@@ -7,7 +7,7 @@ Bilingual (English / 日本語) static portfolio website for Printmaker Artist *
 - `index.html` — Bilingual portfolio featuring Artist Statement, Education, 15 Selected Works (2024–2026), Printmaking Techniques, Exhibitions (2022–2026), and Contact
 - `styles.css` — Printmaking-atelier editorial styling
 - `script.js` — EN/日本語 language toggle, medium filter, lightbox viewer with Prev/Next navigation, and inline PDF preview toggle
-- `assets/portrait.jpg` — Artist portrait
+- `assets/hrishita-paul-printmaker-artist.jpg` — Artist portrait
 - `assets/works/work-01.jpg` … `work-15.jpg` — 15 printmaking artworks (Collagraph, Mokuhanga, Woodcut, Etching Viscosity)
 
 ## Adding More Artworks
