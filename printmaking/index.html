@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261215" />
-  <link rel="stylesheet" href="studio.css?v=20261215b" />
+  <link rel="stylesheet" href="studio.css?v=20261215d" />
   <script>
     try {
       var savedTheme = localStorage.getItem("hp_gallery_theme");
@@ -57,16 +57,158 @@
       <div class="studio-intro-row">
         <div>
           <a href="../index.html" class="legal-back">← Back to Portfolio</a>
-          <p class="studio-kicker">Interactive 3D Printmaking Primer · Linocut Relief Studio</p>
+          <p class="studio-kicker">Interactive 3D Printmaking Experience · Virtual Studio</p>
           <h1 class="studio-title">
-            <em>Carve, Ink &amp; Pull</em>
-            <span>Your First Relief Print in 3D</span>
+            <em>Experience Printmaking</em>
+            <span>From Your Art or Hand-Carved Block</span>
           </h1>
         </div>
         <p class="studio-intro-note">
-          Relief printmaking rests on one luminous inversion: <strong>everything you carve away stays blank paper</strong>, while the raised surface you leave behind holds the ink—and flips horizontally the moment the sheet lifts.
+          Upload any artwork (image or PDF) to watch a <strong>traditional 3D star-wheel printing press</strong> engrave, ink, press, and pull it onto rag paper—or switch to the <strong>Hand-Carve Studio</strong> to gouge and roll every step yourself.
         </p>
       </div>
+
+      <!-- Dual Studio Mode Selector -->
+      <div class="studio-mode-bar" role="tablist" aria-label="Choose virtual printmaking experience">
+        <button type="button" class="studio-mode-tab active" data-studio-mode="press" role="tab" aria-selected="true">
+          <span class="mode-kicker">Option 01 · Press Machine Simulator</span>
+          <span class="mode-title">Traditional Roller Press (Upload Art / PDF)</span>
+          <span class="mode-sub">Convert your image or PDF through a 3D star-wheel etching &amp; relief press</span>
+        </button>
+        <button type="button" class="studio-mode-tab" data-studio-mode="carve" role="tab" aria-selected="false">
+          <span class="mode-kicker">Option 02 · Interactive Backup Studio</span>
+          <span class="mode-title">3D Hand-Carve Linocut Workshop</span>
+          <span class="mode-sub">Spin 3D tools, carve grooves by hand, roll the brayer, and peel paper</span>
+        </button>
+      </div>
+
+      <!-- MODE 1: Traditional 3D Roller Press (Upload Any Image/PDF) -->
+      <section id="pressStudioRoot" class="studio-mode-section" aria-label="Traditional 3D Roller Press Studio">
+        <div class="studio-grid">
+          <section class="studio-viewport-panel" aria-label="3D Cast-Iron Etching Press">
+            <div class="viewport-bar">
+              <div class="cam-presets" role="group" aria-label="3D Press Camera Angles">
+                <button type="button" class="cam-btn" data-presscam="front">Front Wheel</button>
+                <button type="button" class="cam-btn active" data-presscam="threequarter">3/4 Press</button>
+                <button type="button" class="cam-btn" data-presscam="pulled">Pulled Proof</button>
+              </div>
+              <div class="drag-mode-wrap">
+                <button type="button" class="mode-switch-btn active" id="pressReplayBtn">Run 3D Press</button>
+              </div>
+            </div>
+
+            <div class="canvas-stage orbiting" id="pressStage">
+              <canvas id="pressCanvas" aria-label="Interactive 3D star-wheel printmaking press machine"></canvas>
+              <div class="canvas-hud-badge" id="pressHudBadge">Upload an image/PDF or choose a sample plate, then run the press</div>
+              <div class="canvas-orbit-tip">Drag anywhere to rotate 3D press · Scroll to zoom · Drop file here to convert</div>
+            </div>
+          </section>
+
+          <aside class="studio-sidebar">
+            <!-- Upload + Sample Artworks -->
+            <div class="studio-card">
+              <span class="card-kicker">1. YOUR ARTWORK OR SKETCH</span>
+              <h2 class="lesson-title" style="font-size:1.25rem;margin-bottom:0.7rem;">Upload Image / PDF or Pick a Plate</h2>
+
+              <label class="upload-dropzone" id="pressDropzone">
+                <input type="file" id="pressFileInput" accept="image/*,.pdf,application/pdf" />
+                <span class="upload-title">Click to Upload or Drop Artwork Here</span>
+                <span class="upload-hint">Supports PNG, JPG, WebP, SVG, GIF, or 1-page PDF</span>
+              </label>
+              <div class="upload-status" id="pressUploadStatus">Using starter plate: Studio Study (Horse &amp; Moon)</div>
+
+              <div class="chip-group" id="pressSampleChips" style="margin-bottom:0;">
+                <button type="button" class="ctrl-chip active" data-sample="horse">Horse Sketch</button>
+                <button type="button" class="ctrl-chip" data-sample="arch">Ghat Archway</button>
+                <button type="button" class="ctrl-chip" data-sample="bust">Portrait Study</button>
+              </div>
+            </div>
+
+            <!-- Printmaking Technique & Ink Settings -->
+            <div class="studio-card">
+              <span class="card-kicker">2. PRINTMAKING MEDIUM &amp; INK</span>
+              <div class="chip-group" id="pressMediumChips" style="margin-top:0.55rem;">
+                <button type="button" class="ctrl-chip active" data-medium="etching">Copper Etching</button>
+                <button type="button" class="ctrl-chip" data-medium="woodcut">Bold Woodcut</button>
+                <button type="button" class="ctrl-chip" data-medium="mokuhanga">Mokuhanga (Color)</button>
+                <button type="button" class="ctrl-chip" data-medium="lithograph">Lithograph</button>
+              </div>
+
+              <div class="swatch-group" id="pressInkSwatches">
+                <button type="button" class="swatch-btn active" data-ink="#1b1917" aria-label="Carbon Sumi ink">
+                  <span class="swatch-dot" style="background:#1b1917"></span><span>Sumi</span>
+                </button>
+                <button type="button" class="swatch-btn" data-ink="#9e2f22" aria-label="Cinnabar Vermilion ink">
+                  <span class="swatch-dot" style="background:#9e2f22"></span><span>Cinnabar</span>
+                </button>
+                <button type="button" class="swatch-btn" data-ink="#1d3557" aria-label="Prussian Blue ink">
+                  <span class="swatch-dot" style="background:#1d3557"></span><span>Prussian</span>
+                </button>
+                <button type="button" class="swatch-btn" data-ink="#5a3821" aria-label="Raw Sepia ink">
+                  <span class="swatch-dot" style="background:#5a3821"></span><span>Sepia</span>
+                </button>
+              </div>
+
+              <div class="range-pair">
+                <div class="range-item">
+                  <label for="pressContrastSlider"><span>Carve / Acid Bite Depth</span><strong id="pressContrastVal">58%</strong></label>
+                  <input type="range" id="pressContrastSlider" class="peel-slider" style="margin-bottom:0;" min="20" max="90" value="58" />
+                </div>
+                <div class="range-item">
+                  <label for="pressGrainSlider"><span>Plate Grain &amp; Chatter</span><strong id="pressGrainVal">45%</strong></label>
+                  <input type="range" id="pressGrainSlider" class="peel-slider" style="margin-bottom:0;" min="0" max="100" value="45" />
+                </div>
+              </div>
+
+              <label class="trace-toggle">
+                <input type="checkbox" id="pressMirrorToggle" checked />
+                <span>Mirror reversal during pull (authentic press physics)</span>
+              </label>
+            </div>
+
+            <!-- 3D Press Run & Download -->
+            <div class="studio-card">
+              <span class="card-kicker">3. OPERATE TRADITIONAL PRESS</span>
+              <div class="phase-badge-row" id="pressPhaseRow" style="margin-top:0.55rem;">
+                <span class="phase-pill active" data-phase="0">1. Engrave</span>
+                <span class="phase-pill" data-phase="1">2. Ink Plate</span>
+                <span class="phase-pill" data-phase="2">3. Roll Nip</span>
+                <span class="phase-pill" data-phase="3">4. Pull Print</span>
+              </div>
+
+              <label class="ctrl-label" for="pressTimelineSlider">Press Timeline (<span id="pressTimelineVal">100%</span>)</label>
+              <input type="range" id="pressTimelineSlider" class="peel-slider" min="0" max="100" value="100" />
+
+              <div class="ctrl-actions">
+                <button type="button" class="studio-btn studio-btn-primary" id="pressAnimateBtn">▶ Run Full Press Animation</button>
+                <button type="button" class="studio-btn" id="pressDownloadBtn">Download Pulled Print (PNG)</button>
+              </div>
+            </div>
+
+            <!-- Live Original vs Pulled Conversion HUD -->
+            <div class="studio-card mirror-card">
+              <div class="mirror-head">
+                <span class="card-kicker">PLATE MATRIX VS PRINT OUTPUT</span>
+                <span class="mirror-rule" id="pressMediumLabel">Copper Etching</span>
+              </div>
+              <div class="mirror-canvases">
+                <figure class="mirror-fig">
+                  <canvas id="pressHudPlate" width="160" height="200"></canvas>
+                  <figcaption>Engraved Matrix</figcaption>
+                </figure>
+                <span class="mirror-arrow" aria-hidden="true">→</span>
+                <figure class="mirror-fig">
+                  <canvas id="pressHudPrint" width="160" height="200"></canvas>
+                  <figcaption>Pulled Print</figcaption>
+                </figure>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- MODE 2: Backup Hand-Carve 3D Linocut Workshop (Existing Build) -->
+      <section id="carveStudioRoot" class="studio-mode-section" hidden aria-label="Hand-Carve 3D Linocut Workshop">
 
       <!-- 4-Step Process Rail + Tools Showcase Toggle -->
       <div class="studio-stepper" role="tablist" aria-label="Printmaking workflow steps">
@@ -253,6 +395,7 @@
           </div>
         </aside>
       </div>
+      </section>
 
       <!-- Beginner Essentials Strip -->
       <section class="essentials-section section-rule" aria-label="Printmaking essentials for beginners">
@@ -300,6 +443,7 @@
     </div>
   </footer>
 
-  <script src="studio.js?v=20261215b"></script>
+  <script src="studio.js?v=20261215d"></script>
+  <script src="press.js?v=20261215d"></script>
 </body>
 </html>
