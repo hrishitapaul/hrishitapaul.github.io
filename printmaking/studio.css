@@ -1,0 +1,541 @@
+/* Interactive 3D Printmaking Workshop — Matching Daylight / Nocturne Portfolio System */
+
+.studio-main {
+  padding: 2.25rem 0 4.5rem;
+}
+
+.studio-intro-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2.5rem;
+  align-items: end;
+  padding-bottom: 1.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.studio-kicker {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cinnabar);
+  font-weight: 500;
+}
+
+.studio-title {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.2vw, 3.35rem);
+  line-height: 1.02;
+}
+
+.studio-title em,
+.studio-title span {
+  display: block;
+}
+
+.studio-title em {
+  font-style: italic;
+}
+
+.studio-intro-note {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: var(--muted);
+}
+
+.studio-intro-note strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+/* 4-Step Process Rail */
+.studio-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin: 1.5rem 0;
+}
+
+.step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.58rem 0.95rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.step-pill:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.step-pill.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.step-pill .step-num {
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  opacity: 0.75;
+}
+
+.step-pill-tools {
+  margin-left: auto;
+  border-color: var(--cinnabar);
+  color: var(--cinnabar);
+  background: rgba(164, 56, 42, 0.05);
+}
+
+.step-pill-tools .step-num {
+  opacity: 1;
+  font-weight: 500;
+}
+
+.step-pill-tools.active {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: #faf7f0;
+}
+
+/* Workbench Grid */
+.studio-grid {
+  display: grid;
+  grid-template-columns: 1.42fr 0.78fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.studio-viewport-panel {
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.viewport-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.cam-presets,
+.drag-mode-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.cam-btn,
+.mode-switch-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  padding: 0.32rem 0.68rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.cam-btn:hover,
+.mode-switch-btn:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.cam-btn.active,
+.mode-switch-btn.active {
+  background: var(--bg-soft);
+  color: var(--text);
+  border-color: var(--cinnabar);
+}
+
+.canvas-stage {
+  position: relative;
+  height: min(64vh, 560px);
+  height: min(64dvh, 560px);
+  min-height: 360px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.canvas-stage.orbiting {
+  cursor: grab;
+}
+
+.canvas-stage.orbiting:active {
+  cursor: grabbing;
+}
+
+#studioCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas-hud-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.3rem 0.68rem;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  pointer-events: none;
+}
+
+.canvas-orbit-tip {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  padding: 0.22rem 0.58rem;
+  background: var(--header-bg);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-size: 0.69rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+/* Sidebar Cards */
+.studio-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.studio-card {
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 1.15rem 1.25rem;
+}
+
+.card-kicker {
+  display: inline-block;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cinnabar);
+  font-weight: 500;
+}
+
+.lesson-title {
+  margin: 0.35rem 0 0.55rem;
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.42rem;
+  line-height: 1.18;
+  color: var(--text);
+}
+
+.lesson-body,
+.tool-spec-note {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.68;
+  color: var(--muted);
+}
+
+.lesson-body strong,
+.tool-spec-note strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.ctrl-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chip-group,
+.swatch-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.ctrl-chip,
+.swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.4rem 0.72rem;
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.ctrl-chip:hover,
+.swatch-btn:hover {
+  border-color: var(--text);
+}
+
+.ctrl-chip.active,
+.swatch-btn.active {
+  border-color: var(--cinnabar);
+  background: var(--text);
+  color: var(--bg);
+}
+
+.swatch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.ctrl-toggle-row {
+  margin-bottom: 1rem;
+}
+
+.trace-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.ctrl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.studio-btn {
+  padding: 0.52rem 0.88rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.studio-btn:hover {
+  border-color: var(--text);
+  background: var(--bg-soft);
+}
+
+.studio-btn-primary {
+  background: var(--cinnabar);
+  border-color: var(--cinnabar);
+  color: #faf7f0;
+}
+
+.studio-btn-primary:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+}
+
+.meter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 0.35rem;
+}
+
+.meter-row strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.meter-track {
+  height: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  margin-bottom: 0.95rem;
+  overflow: hidden;
+}
+
+.meter-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--cinnabar);
+  transition: width 0.16s ease;
+}
+
+.peel-slider {
+  width: 100%;
+  accent-color: var(--cinnabar);
+  margin-bottom: 0.95rem;
+  cursor: pointer;
+}
+
+/* Live Mirror Preview */
+.mirror-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+
+.mirror-rule {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.mirror-canvases {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.mirror-fig {
+  margin: 0;
+  text-align: center;
+}
+
+.mirror-fig canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--frame-bg);
+  border: 1px solid var(--line);
+}
+
+.mirror-fig figcaption {
+  margin-top: 0.35rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.mirror-arrow {
+  font-size: 1rem;
+  color: var(--cinnabar);
+}
+
+/* Beginner Essentials Strip */
+.essentials-section {
+  margin-top: 3.5rem;
+  padding-top: 2.75rem;
+}
+
+.essentials-head {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.essentials-sub {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.essentials-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.essential-card {
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  padding: 1.2rem 1.25rem;
+}
+
+.ess-num {
+  display: block;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  color: var(--cinnabar);
+  margin-bottom: 0.4rem;
+}
+
+.essential-card h3 {
+  margin: 0 0 0.45rem;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.essential-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+@media (max-width: 1040px) {
+  .studio-intro-row,
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .essentials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .step-pill-tools {
+    margin-left: 0;
+  }
+
+  .canvas-stage {
+    height: 48vh;
+    height: 48dvh;
+    min-height: 300px;
+  }
+
+  .essentials-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (pointer: coarse) {
+  .step-pill,
+  .cam-btn,
+  .mode-switch-btn,
+  .ctrl-chip,
+  .swatch-btn,
+  .studio-btn {
+    min-height: 42px;
+  }
+}

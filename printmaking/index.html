@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="daylight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#faf7f0" id="themeColorMeta" />
+  <title>3D Relief Printmaking Studio for Beginners — Hrishita Paul</title>
+  <meta name="description" content="Interactive 3D Linocut Printmaking Workshop for Beginners: inspect 3D gouges, brayer, and baren, carve real relief grooves with mirror preview, ink the block, and peel paper in 3D." />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="apple-touch-icon" href="../assets/works/work-10.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261215" />
+  <link rel="stylesheet" href="studio.css?v=20261215b" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("hp_gallery_theme");
+      if (savedTheme === "nocturne" || savedTheme === "daylight") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        var meta = document.getElementById("themeColorMeta");
+        if (meta) meta.setAttribute("content", savedTheme === "nocturne" ? "#10100f" : "#faf7f0");
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="../index.html" class="site-title">
+        <span>HRISHITA PAUL</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Portfolio navigation">
+        <a href="../index.html#works">Works</a>
+        <a href="../index.html#biography">Biography</a>
+        <a href="../index.html#exhibitions">Exhibitions</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" class="theme-toggle" id="studioThemeToggle" aria-label="Toggle gallery lighting">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="studioThemeLabel">Nocturne</span>
+        </button>
+
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="studio-main">
+    <div class="wrap">
+      <div class="studio-intro-row">
+        <div>
+          <a href="../index.html" class="legal-back">← Back to Portfolio</a>
+          <p class="studio-kicker">Interactive 3D Printmaking Primer · Linocut Relief Studio</p>
+          <h1 class="studio-title">
+            <em>Carve, Ink &amp; Pull</em>
+            <span>Your First Relief Print in 3D</span>
+          </h1>
+        </div>
+        <p class="studio-intro-note">
+          Relief printmaking rests on one luminous inversion: <strong>everything you carve away stays blank paper</strong>, while the raised surface you leave behind holds the ink—and flips horizontally the moment the sheet lifts.
+        </p>
+      </div>
+
+      <!-- 4-Step Process Rail + Tools Showcase Toggle -->
+      <div class="studio-stepper" role="tablist" aria-label="Printmaking workflow steps">
+        <button type="button" class="step-pill active" data-step="1" role="tab" aria-selected="true">
+          <span class="step-num">01</span>
+          <span class="step-name">Sketch &amp; Tools</span>
+        </button>
+        <button type="button" class="step-pill" data-step="2" role="tab" aria-selected="false">
+          <span class="step-num">02</span>
+          <span class="step-name">Carve Block</span>
+        </button>
+        <button type="button" class="step-pill" data-step="3" role="tab" aria-selected="false">
+          <span class="step-num">03</span>
+          <span class="step-name">Roll Ink</span>
+        </button>
+        <button type="button" class="step-pill" data-step="4" role="tab" aria-selected="false">
+          <span class="step-num">04</span>
+          <span class="step-name">Burnish &amp; Peel</span>
+        </button>
+        <button type="button" class="step-pill step-pill-tools" id="toolInspectorBtn" aria-pressed="false">
+          <span class="step-num">3D</span>
+          <span class="step-name">Inspect Tools</span>
+        </button>
+      </div>
+
+      <!-- Studio Workbench Layout -->
+      <div class="studio-grid">
+        <!-- Left: 3D WebGL Workbench -->
+        <section class="studio-viewport-panel" aria-label="3D Printmaking Workbench">
+          <div class="viewport-bar">
+            <div class="cam-presets" role="group" aria-label="3D Camera Angles">
+              <button type="button" class="cam-btn" data-cam="top">Top</button>
+              <button type="button" class="cam-btn active" data-cam="bench">3/4 Bench</button>
+              <button type="button" class="cam-btn" data-cam="glancing">Glancing Light</button>
+            </div>
+
+            <div class="drag-mode-wrap">
+              <button type="button" class="mode-switch-btn active" id="interactModeBtn" aria-pressed="false">
+                <span id="interactModeLabel">Drag: Active Tool</span>
+              </button>
+              <button type="button" class="mode-switch-btn" id="orbitModeBtn" aria-pressed="false">
+                <span>Rotate 3D View</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="canvas-stage" id="canvasStage">
+            <canvas id="studioCanvas" aria-label="Interactive 3D printmaking block and tools canvas"></canvas>
+            <div class="canvas-hud-badge" id="canvasHudBadge">Step 1 · Choose a Motif or Inspect 3D Tools</div>
+            <div class="canvas-orbit-tip" id="canvasOrbitTip">Right-drag or use “Rotate 3D View” to orbit · Scroll to zoom</div>
+          </div>
+        </section>
+
+        <!-- Right: Guided Controls & Mirror Preview -->
+        <aside class="studio-sidebar">
+          <!-- Beginner Lesson Card -->
+          <div class="studio-card lesson-card">
+            <span class="card-kicker" id="lessonKicker">STEP 01 · PREPARATION</span>
+            <h2 class="lesson-title" id="lessonTitle">Design Backwards to Print Forwards</h2>
+            <p class="lesson-body" id="lessonBody">
+              Pick a beginner trace pattern below (or keep a blank block) and toggle <strong>3D Tools</strong> to rotate the Gouge, Brayer, and Baren in 360° before you make your first cut.
+            </p>
+          </div>
+
+          <!-- Dynamic Step Controls -->
+          <div class="studio-card controls-card">
+            <!-- Step 1 Panel -->
+            <div class="step-panel" data-panel="1">
+              <label class="ctrl-label">Starter Transfer Motif</label>
+              <div class="chip-group" id="motifChips">
+                <button type="button" class="ctrl-chip active" data-motif="horse">Equine Spirit</button>
+                <button type="button" class="ctrl-chip" data-motif="sway">Swinging Moon</button>
+                <button type="button" class="ctrl-chip" data-motif="lotus">Tidal Lotus</button>
+                <button type="button" class="ctrl-chip" data-motif="blank">Blank Block</button>
+              </div>
+              <div class="ctrl-actions">
+                <button type="button" class="studio-btn" id="watchDemoBtn">Watch Guided Carve Demo</button>
+                <button type="button" class="studio-btn studio-btn-primary" data-goto="2">Start Carving (Step 02) →</button>
+              </div>
+            </div>
+
+            <!-- Step 2 Panel -->
+            <div class="step-panel" data-panel="2" hidden>
+              <label class="ctrl-label">Select Carving Gouge Profile</label>
+              <div class="chip-group" id="gougeChips">
+                <button type="button" class="ctrl-chip active" data-gouge="v">#1 V-Gouge (Line)</button>
+                <button type="button" class="ctrl-chip" data-gouge="u">#3 U-Gouge (Medium)</button>
+                <button type="button" class="ctrl-chip" data-gouge="broad">#5 Broad Clear</button>
+              </div>
+              <div class="ctrl-toggle-row">
+                <label class="trace-toggle">
+                  <input type="checkbox" id="traceGuideToggle" checked />
+                  <span>Show charcoal transfer guide on block</span>
+                </label>
+              </div>
+              <div class="ctrl-actions">
+                <button type="button" class="studio-btn" id="undoCarveBtn">Undo Cut</button>
+                <button type="button" class="studio-btn" id="resetBlockBtn">Fresh Block</button>
+                <button type="button" class="studio-btn studio-btn-primary" data-goto="3">Move to Inking →</button>
+              </div>
+            </div>
+
+            <!-- Step 3 Panel -->
+            <div class="step-panel" data-panel="3" hidden>
+              <label class="ctrl-label">Select Block-Printing Ink</label>
+              <div class="swatch-group" id="inkSwatches">
+                <button type="button" class="swatch-btn active" data-ink="#1b1917" data-inkname="Carbon Sumi" aria-label="Carbon Sumi ink">
+                  <span class="swatch-dot" style="background:#1b1917"></span><span>Sumi</span>
+                </button>
+                <button type="button" class="swatch-btn" data-ink="#a4382a" data-inkname="Cinnabar Vermilion" aria-label="Cinnabar Vermilion ink">
+                  <span class="swatch-dot" style="background:#a4382a"></span><span>Cinnabar</span>
+                </button>
+                <button type="button" class="swatch-btn" data-ink="#223b5e" data-inkname="Indigo Night" aria-label="Indigo Night ink">
+                  <span class="swatch-dot" style="background:#223b5e"></span><span>Indigo</span>
+                </button>
+                <button type="button" class="swatch-btn" data-ink="#9b6a19" data-inkname="Raw Ochre" aria-label="Raw Ochre ink">
+                  <span class="swatch-dot" style="background:#9b6a19"></span><span>Ochre</span>
+                </button>
+              </div>
+              <div class="meter-row">
+                <span>Ink Coverage on Raised Matrix</span>
+                <strong id="inkPctLabel">0%</strong>
+              </div>
+              <div class="meter-track"><span class="meter-fill" id="inkPctBar"></span></div>
+              <div class="ctrl-actions">
+                <button type="button" class="studio-btn" id="autoInkBtn">Auto-Roll Even Coat</button>
+                <button type="button" class="studio-btn studio-btn-primary" data-goto="4">Lay Paper &amp; Press →</button>
+              </div>
+            </div>
+
+            <!-- Step 4 Panel -->
+            <div class="step-panel" data-panel="4" hidden>
+              <div class="meter-row">
+                <span>1. Rub 3D Baren Pressure Across Back</span>
+                <strong id="burnishPctLabel">0%</strong>
+              </div>
+              <div class="meter-track"><span class="meter-fill" id="burnishPctBar"></span></div>
+              <div class="ctrl-actions" style="margin-bottom: 1rem;">
+                <button type="button" class="studio-btn" id="autoBurnishBtn">Apply Even Hand Burnish</button>
+              </div>
+
+              <label class="ctrl-label" for="peelSlider">2. Pull &amp; Peel Print Reveal (<span id="peelPctLabel">0%</span>)</label>
+              <input type="range" id="peelSlider" class="peel-slider" min="0" max="100" value="0" />
+              <div class="ctrl-actions">
+                <button type="button" class="studio-btn studio-btn-primary" id="peelAnimateBtn">Peel Back Paper in 3D</button>
+                <button type="button" class="studio-btn" id="downloadPrintBtn">Download 1/1 Print (PNG)</button>
+              </div>
+            </div>
+
+            <!-- 3D Tool Inspector Panel -->
+            <div class="step-panel" data-panel="tools" hidden>
+              <label class="ctrl-label">Spin &amp; Study Each Printmaking Tool</label>
+              <div class="chip-group" id="inspectToolChips">
+                <button type="button" class="ctrl-chip active" data-tool="gouge">Carving Gouge</button>
+                <button type="button" class="ctrl-chip" data-tool="brayer">Rubber Brayer</button>
+                <button type="button" class="ctrl-chip" data-tool="baren">Bamboo Baren</button>
+              </div>
+              <p class="tool-spec-note" id="toolSpecNote">
+                <strong>Steel Gouge:</strong> Cradle the rounded wooden pear handle in your palm and guide gently with your index finger—always carving away from your stabilizing hand.
+              </p>
+              <div class="ctrl-actions">
+                <button type="button" class="studio-btn studio-btn-primary" id="closeToolInspectorBtn">Return to Workbench</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-Time Mirror Flip HUD -->
+          <div class="studio-card mirror-card">
+            <div class="mirror-head">
+              <span class="card-kicker">LIVE MIRROR PREVIEW</span>
+              <span class="mirror-rule">Block ⇄ Pulled Print</span>
+            </div>
+            <div class="mirror-canvases">
+              <figure class="mirror-fig">
+                <canvas id="hudBlockCanvas" width="160" height="200"></canvas>
+                <figcaption>Carved Matrix</figcaption>
+              </figure>
+              <span class="mirror-arrow" aria-hidden="true">⇄</span>
+              <figure class="mirror-fig">
+                <canvas id="hudPrintCanvas" width="160" height="200"></canvas>
+                <figcaption>Mirrored Print</figcaption>
+              </figure>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Beginner Essentials Strip -->
+      <section class="essentials-section section-rule" aria-label="Printmaking essentials for beginners">
+        <div class="essentials-head">
+          <h2 class="section-heading">Why Printmaking Looks Like Magic</h2>
+          <p class="essentials-sub">Four studio truths behind every finished woodcut, linocut, and Mokuhanga edition.</p>
+        </div>
+
+        <div class="essentials-grid">
+          <article class="essential-card">
+            <span class="ess-num">01</span>
+            <h3>Carved Away = White Paper</h3>
+            <p>Unlike painting where every brushstroke adds pigment, relief carving removes light—leaving untouched ridges to print boldly.</p>
+          </article>
+          <article class="essential-card">
+            <span class="ess-num">02</span>
+            <h3>The Mirror Inversion</h3>
+            <p>Pressing damp paper face-down onto an inked surface reverses every composition left-to-right, sharpening accidental energy.</p>
+          </article>
+          <article class="essential-card">
+            <span class="ess-num">03</span>
+            <h3>Chatter &amp; Wood Grain</h3>
+            <p>Shallow gouge ridges left inside open areas accidentally catch whisper-thin ink—creating expressive halos prized by printmakers.</p>
+          </article>
+          <article class="essential-card">
+            <span class="ess-num">04</span>
+            <h3>Every Pull Is an Original</h3>
+            <p>Even from one block, slight shifts in hand pressure and paper dampness make each numbered impression (<code>1/2</code>, <code>A/P</code>) singular.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="section section-rule site-footer">
+    <div class="wrap footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0;">
+      <span>© 2026 Hrishita Paul · 3D Beginner Studio Concept</span>
+      <span class="legal-footer-links">
+        <a href="../index.html">Portfolio</a>
+        <span>·</span>
+        <a href="../privacy.html">Privacy Policy</a>
+        <span>·</span>
+        <a href="../terms.html">Terms of Use</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="studio.js?v=20261215b"></script>
+</body>
+</html>
