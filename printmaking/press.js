@@ -262,10 +262,13 @@
       const buf = await file.arrayBuffer();
       const doc = await pdfjs.getDocument({ data: buf }).promise;
       const page = await doc.getPage(1);
-      const vp = page.getViewport({ scale: 1.5 });
+      // Cap rendered PDF canvas <= 960px so large posters stay safely under iOS Safari's 16.7MP canvas limit
+      const vp1 = page.getViewport({ scale: 1.0 });
+      const safeScale = Math.min(2.0, 960 / Math.max(1, vp1.width, vp1.height));
+      const vp = page.getViewport({ scale: safeScale });
       const pdfCan = document.createElement("canvas");
-      pdfCan.width = vp.width;
-      pdfCan.height = vp.height;
+      pdfCan.width = Math.max(1, Math.round(vp.width));
+      pdfCan.height = Math.max(1, Math.round(vp.height));
       await page.render({ canvasContext: pdfCan.getContext("2d"), viewport: vp }).promise;
       loadImageToSource(pdfCan, `${file.name} (Page 1)`);
       playPressAnimation();
@@ -444,10 +447,25 @@
     octx.textAlign = "right";
     octx.fillText("Star-Wheel Press '26", 700, 922);
 
-    const a = document.createElement("a");
-    a.download = `printmaking-${pState.medium}-proof.png`;
-    a.href = out.toDataURL("image/png");
-    a.click();
+    const filename = `printmaking-${pState.medium}-proof.png`;
+    if (out.toBlob) {
+      out.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.download = filename;
+        a.href = url;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }, "image/png");
+    } else {
+      const a = document.createElement("a");
+      a.download = filename;
+      a.href = out.toDataURL("image/png");
+      a.click();
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -666,7 +684,7 @@
       vec3 H1 = normalize(L1 + V);
       float diff1 = max(dot(N, L1), 0.0);
       float diff2 = max(dot(N, L2), 0.0);
-      float spec = pow(max(dot(N, H1), 0.0), shine) * specAmp;
+      float spec = pow(max(dot(N, H1), 0.0001), max(shine, 1.0)) * specAmp;
       vec3 col = base * (0.36 + diff1 * 0.62 + diff2 * 0.20) + vec3(spec);
       gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
     }
@@ -830,19 +848,47 @@
   };
 
   let pOrbit = null;
+  const pPointers = new Map();
+  let pPinchDist = null;
+
+  function twoFingerDist(map) {
+    const pts = Array.from(map.values());
+    return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+  }
+
   pressStage.addEventListener("pointerdown", (e) => {
-    pressStage.setPointerCapture(e.pointerId);
+    try { pressStage.setPointerCapture(e.pointerId); } catch {}
+    pPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pPointers.size === 2) {
+      pPinchDist = twoFingerDist(pPointers);
+      pOrbit = null;
+      return;
+    }
     pOrbit = { x: e.clientX, y: e.clientY, id: e.pointerId };
   });
   pressStage.addEventListener("pointermove", (e) => {
+    if (pPointers.has(e.pointerId)) {
+      pPointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+    if (pPointers.size === 2 && pPinchDist !== null) {
+      const nextDist = twoFingerDist(pPointers);
+      pCam.targetDist = Math.max(2.8, Math.min(8.2, pCam.targetDist - (nextDist - pPinchDist) * 0.014));
+      pPinchDist = nextDist;
+      return;
+    }
     if (!pOrbit || pOrbit.id !== e.pointerId) return;
     pCam.targetYaw -= (e.clientX - pOrbit.x) * 0.008;
     pCam.targetPitch = Math.max(0.16, Math.min(1.42, pCam.targetPitch + (e.clientY - pOrbit.y) * 0.007));
     pOrbit.x = e.clientX;
     pOrbit.y = e.clientY;
   });
-  pressStage.addEventListener("pointerup", () => { pOrbit = null; });
-  pressStage.addEventListener("pointercancel", () => { pOrbit = null; });
+  function endPressPtr(e) {
+    pPointers.delete(e.pointerId);
+    if (pPointers.size < 2) pPinchDist = null;
+    if (pOrbit && pOrbit.id === e.pointerId) pOrbit = null;
+  }
+  pressStage.addEventListener("pointerup", endPressPtr);
+  pressStage.addEventListener("pointercancel", endPressPtr);
   pressStage.addEventListener("wheel", (e) => {
     e.preventDefault();
     pCam.targetDist = Math.max(2.8, Math.min(8.2, pCam.targetDist + e.deltaY * 0.004));
@@ -910,7 +956,11 @@
   const dropzone = document.getElementById("pressDropzone");
   if (fileInput) {
     fileInput.addEventListener("change", (e) => {
-      if (e.target.files && e.target.files[0]) handleUploadedFile(e.target.files[0]);
+      if (e.target.files && e.target.files[0]) {
+        handleUploadedFile(e.target.files[0]);
+        // Allow re-picking the same file or another photo in iOS Safari Photos picker
+        fileInput.value = "";
+      }
     });
   }
   [dropzone, pressStage].forEach((zone) => {

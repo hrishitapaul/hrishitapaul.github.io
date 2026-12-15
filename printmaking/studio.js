@@ -58,16 +58,28 @@
   // Mobile nav drawer
   const navToggle = document.querySelector(".nav-toggle");
   const siteNav = document.querySelector(".site-nav");
+  function closeStudioNav() {
+    if (!siteNav || !navToggle) return;
+    siteNav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+  }
   if (navToggle && siteNav) {
     navToggle.addEventListener("click", (e) => {
       e.stopPropagation();
       const open = siteNav.classList.toggle("open");
       navToggle.setAttribute("aria-expanded", String(open));
     });
+    siteNav.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", closeStudioNav);
+    });
     document.addEventListener("click", (e) => {
       if (siteNav.classList.contains("open") && !siteNav.contains(e.target) && !navToggle.contains(e.target)) {
-        siteNav.classList.remove("open");
-        navToggle.setAttribute("aria-expanded", "false");
+        closeStudioNav();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && siteNav.classList.contains("open")) {
+        closeStudioNav();
       }
     });
   }
@@ -526,10 +538,25 @@
     octx.textAlign = "right";
     octx.fillText("3D Relief Workshop '26", 668, 862);
 
-    const a = document.createElement("a");
-    a.download = "linocut-relief-study-1-of-1.png";
-    a.href = out.toDataURL("image/png");
-    a.click();
+    const filename = "linocut-relief-study-1-of-1.png";
+    if (out.toBlob) {
+      out.toBlob((blob) => {
+        if (!blob) return;
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.download = filename;
+        a.href = url;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+      }, "image/png");
+    } else {
+      const a = document.createElement("a");
+      a.download = filename;
+      a.href = out.toDataURL("image/png");
+      a.click();
+    }
   }
 
   /* ------------------------------------------------------------------
@@ -839,7 +866,7 @@
 
       float diff1 = max(dot(N, L1), 0.0);
       float diff2 = max(dot(N, L2), 0.0);
-      float spec = pow(max(dot(N, H1), 0.0), shine) * specAmp;
+      float spec = pow(max(dot(N, H1), 0.0001), max(shine, 1.0)) * specAmp;
       float amb = 0.36;
 
       vec3 col = base * (amb + diff1 * 0.62 + diff2 * 0.20) + vec3(spec);
@@ -1229,8 +1256,23 @@
    * ------------------------------------------------------------------ */
   canvasStage.addEventListener("contextmenu", (e) => e.preventDefault());
 
+  const activePtrs = new Map();
+  let pinchStartDist = null;
+
+  function pinchDist(map) {
+    const pts = Array.from(map.values());
+    return Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+  }
+
   canvasStage.addEventListener("pointerdown", (e) => {
-    canvasStage.setPointerCapture(e.pointerId);
+    try { canvasStage.setPointerCapture(e.pointerId); } catch {}
+    activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (activePtrs.size === 2) {
+      pinchStartDist = pinchDist(activePtrs);
+      activeDrag = null;
+      return;
+    }
+
     const wantsOrbit = state.inspectingTools || state.orbitMode || e.button === 2 || e.shiftKey;
 
     if (wantsOrbit) {
@@ -1265,6 +1307,16 @@
   });
 
   canvasStage.addEventListener("pointermove", (e) => {
+    if (activePtrs.has(e.pointerId)) {
+      activePtrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    }
+    if (activePtrs.size === 2 && pinchStartDist !== null) {
+      const nextDist = pinchDist(activePtrs);
+      cam.targetDist = Math.max(2.1, Math.min(6.8, cam.targetDist - (nextDist - pinchStartDist) * 0.012));
+      pinchStartDist = nextDist;
+      return;
+    }
+
     const hit = raycastToBlockPlane(e.clientX, e.clientY);
     if (hit) {
       const dw = hit.wz - hoverPtr.wz;
@@ -1305,8 +1357,10 @@
     }
   });
 
-  function endDrag() {
-    activeDrag = null;
+  function endDrag(e) {
+    activePtrs.delete(e.pointerId);
+    if (activePtrs.size < 2) pinchStartDist = null;
+    if (activeDrag && activeDrag.pointerId === e.pointerId) activeDrag = null;
   }
   canvasStage.addEventListener("pointerup", endDrag);
   canvasStage.addEventListener("pointercancel", endDrag);
@@ -1598,7 +1652,11 @@
 
   let spinClock = 0;
 
+  const carveRoot = document.getElementById("carveStudioRoot");
+
   function renderFrame() {
+    requestAnimationFrame(renderFrame);
+    if (carveRoot && carveRoot.hidden) return;
     spinClock += 0.012;
     cam.yaw += (cam.targetYaw - cam.yaw) * 0.14;
     cam.pitch += (cam.targetPitch - cam.pitch) * 0.14;
@@ -1642,7 +1700,6 @@
       } else {
         drawBarenAssembly(Mat4.mul(Mat4.translate(0, -0.02, 0), Mat4.rotateY(spinClock * 0.45)));
       }
-      requestAnimationFrame(renderFrame);
       return;
     }
 
@@ -1686,8 +1743,6 @@
         drawBarenAssembly(bMat);
       }
     }
-
-    requestAnimationFrame(renderFrame);
   }
 
   requestAnimationFrame(renderFrame);

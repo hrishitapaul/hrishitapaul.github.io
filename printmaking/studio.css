@@ -198,15 +198,16 @@
 
 .canvas-hud-badge {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 0.3rem 0.68rem;
+  top: 10px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  padding: 0.28rem 0.62rem;
   background: var(--header-bg);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid var(--line);
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.71rem;
+  letter-spacing: 0.05em;
   color: var(--text);
   pointer-events: none;
 }
@@ -214,15 +215,19 @@
 .canvas-orbit-tip {
   position: absolute;
   bottom: 10px;
-  right: 12px;
-  padding: 0.22rem 0.58rem;
+  right: 10px;
+  max-width: calc(100% - 20px);
+  padding: 0.22rem 0.56rem;
   background: var(--header-bg);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
-  font-size: 0.69rem;
+  font-size: 0.68rem;
   letter-spacing: 0.04em;
   color: var(--muted);
   pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Sidebar Cards */
@@ -402,9 +407,37 @@
 }
 
 .peel-slider {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
+  height: 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
   accent-color: var(--cinnabar);
-  margin-bottom: 0.95rem;
+  margin: 0.35rem 0 0.95rem;
+  cursor: pointer;
+}
+
+.peel-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cinnabar);
+  border: 2px solid var(--bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.peel-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cinnabar);
+  border: 2px solid var(--bg);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
   cursor: pointer;
 }
 
@@ -521,14 +554,23 @@
 }
 
 @media (max-width: 680px) {
+  .studio-main {
+    padding: 1.4rem 0 3.25rem;
+  }
+
   .step-pill-tools {
     margin-left: 0;
   }
 
   .canvas-stage {
-    height: 48vh;
-    height: 48dvh;
-    min-height: 300px;
+    height: 44vh;
+    height: 44dvh;
+    min-height: 270px;
+  }
+
+  .canvas-orbit-tip {
+    font-size: 0.64rem;
+    padding: 0.18rem 0.45rem;
   }
 
   .essentials-grid {
@@ -542,8 +584,25 @@
   .mode-switch-btn,
   .ctrl-chip,
   .swatch-btn,
-  .studio-btn {
-    min-height: 42px;
+  .studio-btn,
+  .legal-back {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .trace-toggle {
+    min-height: 44px;
+  }
+
+  .peel-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+  }
+
+  .peel-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
   }
 }
 
