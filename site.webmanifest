@@ -1,0 +1,21 @@
+{
+  "name": "Hrishita Paul — Printmaker Artist",
+  "short_name": "Hrishita Paul",
+  "description": "Portfolio of Hrishita Paul, Printmaker Artist (Woodcut, Collagraph, Mokuhanga, Etching Viscosity).",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
+  "icons": [
+    {
+      "src": "assets/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
