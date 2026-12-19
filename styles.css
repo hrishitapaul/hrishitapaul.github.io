@@ -1131,7 +1131,7 @@ html[data-theme="nocturne"] .stage-frame::before {
 
 /* Footer / Contact */
 .site-footer {
-  padding-bottom: 2.5rem;
+  padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
 }
 
 .footer-grid {
@@ -1188,10 +1188,22 @@ html[data-theme="nocturne"] .stage-frame::before {
   gap: 1rem;
   margin-top: 3.5rem;
   padding-top: 1.5rem;
-  padding-bottom: env(safe-area-inset-bottom);
   border-top: 1px solid var(--line);
   font-size: 0.76rem;
   color: var(--muted);
+}
+
+.footer-copyright-note {
+  margin-top: 0.9rem;
+}
+
+.footer-copyright-note p {
+  margin: 0;
+  max-width: 78ch;
+  font-size: 0.72rem;
+  line-height: 1.65;
+  color: var(--muted);
+  opacity: 0.85;
 }
 
 .footer-credit {
