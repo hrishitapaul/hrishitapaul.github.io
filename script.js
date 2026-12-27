@@ -1,4 +1,7 @@
 (() => {
+  const ASSET_BASE = document.documentElement.dataset.assetBase || "";
+  const PAGE_LANG = document.documentElement.dataset.pageLang || "";
+
   const I18N = {
     en: {
       "nav.works": "Works",
@@ -453,7 +456,7 @@
       it: { title: "Senza titolo", medium: "Acquaforte a viscosità", note: "Stampa calcografica a viscosità multipla che contrasta il verde celadon freddo con caldi toni terracotta e luci vibranti." },
       jp: { title: "無題 (Untitled)", medium: "エッチング・ビスコシティー", note: "粘度の異なるインクを一版で刷り分けるビスコシティー技法による銅版画。" }
     }
-  ];
+  ].map((work) => ({ ...work, image: `${ASSET_BASE}${work.image}` }));
 
   const FEATURED_IDS = ["work-10", "work-01", "work-09", "work-08", "work-13"];
   const ROMAN = ["I", "II", "III", "IV", "V"];
@@ -1038,6 +1041,8 @@
     updateLensTexture(work.image);
     stageImg.style.opacity = "0";
     setTimeout(() => {
+      stageImg.removeAttribute("width");
+      stageImg.removeAttribute("height");
       stageImg.src = work.image;
       stageImg.alt = `${copy.title} — ${copy.medium}, ${work.year}`;
       stageImg.style.opacity = "1";
@@ -1136,6 +1141,8 @@
 
   function updateIndexPreview(work) {
     const copy = work[currentLang];
+    indexPreviewImg.removeAttribute("width");
+    indexPreviewImg.removeAttribute("height");
     indexPreviewImg.src = work.image;
     indexPreviewImg.alt = copy.title;
     indexPreviewCap.textContent = `${copy.title} (${work.year}) — ${copy.medium}, ${work.size}`;
@@ -1311,6 +1318,8 @@
     roomBench.style.width = `${benchPx}px`;
     roomFrame.style.width = `${wPx}px`;
     roomFrame.style.height = `${hPx}px`;
+    roomImg.removeAttribute("width");
+    roomImg.removeAttribute("height");
     roomImg.src = work.image;
     roomImg.alt = `${work[currentLang].title} in gallery room`;
 
@@ -1355,6 +1364,8 @@
     const copy = work[currentLang];
 
     resetZoom();
+    lbImg.removeAttribute("width");
+    lbImg.removeAttribute("height");
     lbImg.src = work.image;
     lbImg.alt = `${copy.title} — ${copy.medium}`;
     const editionLabel = currentLang === "fr"
@@ -1430,9 +1441,9 @@
     currentLang = I18N[normalized] ? normalized : "en";
     const htmlLangMap = { en: "en", fr: "fr", it: "it", jp: "ja" };
     const titleMap = {
-      en: "Hrishita Paul — Printmaker Artist | Woodcut, Collagraph & Mokuhanga",
-      fr: "Hrishita Paul — Artiste Graveuse | Xylogravure, Collographie & Mokuhanga",
-      it: "Hrishita Paul — Incisora e Artista Grafica | Xilografia, Collografia & Mokuhanga",
+      en: "Hrishita Paul — Printmaker | Woodcut, Collagraph & Mokuhanga",
+      fr: "Hrishita Paul — Artiste Graveuse | Xylogravure & Mokuhanga",
+      it: "Hrishita Paul — Artista Incisora | Xilografia & Mokuhanga",
       jp: "リシタ・ポール（Hrishita Paul）— 版画家・プリントメイカー"
     };
     document.documentElement.lang = htmlLangMap[currentLang] || "en";
@@ -1459,7 +1470,15 @@
   }
 
   document.querySelectorAll(".lang-btn").forEach((btn) => {
-    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    if (btn.tagName === "A") {
+      btn.addEventListener("click", () => {
+        try {
+          localStorage.setItem("hp_gallery_lang", btn.dataset.lang);
+        } catch {}
+      });
+    } else {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    }
   });
 
   // Hero stage controls
@@ -1652,13 +1671,11 @@
 
   const rawUrlLang = (new URLSearchParams(window.location.search).get("lang") || "").toLowerCase();
   const urlLang = rawUrlLang === "ja" ? "jp" : rawUrlLang;
-  let savedLang = "";
-  try {
-    savedLang = localStorage.getItem("hp_gallery_lang") || "";
-  } catch {}
-  const initialLang = I18N[urlLang] ? urlLang : I18N[savedLang] ? savedLang : "";
-  if (initialLang && initialLang !== "en") {
-    applyLanguage(initialLang);
+  const pageLang = PAGE_LANG === "ja" ? "jp" : PAGE_LANG;
+  const initialLang = I18N[urlLang] ? urlLang : I18N[pageLang] ? pageLang : "en";
+  currentLang = initialLang;
+  if (I18N[urlLang] && urlLang !== pageLang) {
+    applyLanguage(urlLang);
   } else {
     renderStage();
     renderAllViews();

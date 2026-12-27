@@ -306,6 +306,9 @@ html[lang="ja"] .site-title-jp {
   letter-spacing: 0.1em;
   color: var(--muted);
   cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
 
 .lang-btn.active {
@@ -898,6 +901,8 @@ html[data-theme="nocturne"] .stage-frame::before {
 .index-preview-box img {
   max-width: 100%;
   max-height: 100%;
+  width: auto;
+  height: auto;
   object-fit: contain;
   display: block;
   padding: 10px;
@@ -1904,6 +1909,10 @@ html[data-theme="nocturne"] .stage-frame::before {
   .site-title-logo {
     width: 22px;
     height: 22px;
+  }
+
+  html[lang="ja"] .site-title-jp {
+    display: none;
   }
 
   .header-utils {
