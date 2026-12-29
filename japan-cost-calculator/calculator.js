@@ -1,24 +1,25 @@
 (() => {
   "use strict";
 
+  const I18N = window.JCALC_I18N;
+
   // -----------------------------------------------------------------
   // 1. Reference Data (Tokyo = 1.00 baseline; editable estimates)
   // -----------------------------------------------------------------
   const CITIES = [
-    { id: "tokyo", name: "Tokyo", rent: 1.00, living: 1.00, note: "Highest rent nationwide; great train network & part-time job availability." },
-    { id: "yokohama", name: "Yokohama", rent: 0.84, living: 0.96, note: "Port city next to Tokyo with slightly calmer housing costs." },
-    { id: "osaka", name: "Osaka", rent: 0.78, living: 0.93, note: "Major hub with lower rents and famously affordable everyday dining." },
-    { id: "kyoto", name: "Kyoto", rent: 0.74, living: 0.92, note: "Rich student & arts culture; moderate rent outside tourist wards." },
-    { id: "nagoya", name: "Nagoya", rent: 0.70, living: 0.91, note: "Strong industrial & design job market with balanced living costs." },
-    { id: "kobe", name: "Kobe", rent: 0.72, living: 0.92, note: "Compact coastal city near Osaka with approachable apartment rents." },
-    { id: "fukuoka", name: "Fukuoka", rent: 0.65, living: 0.88, note: "Fast-growing startup & student city known for high value for money." },
-    { id: "sapporo", name: "Sapporo", rent: 0.60, living: 0.87, note: "Low rent, though winter heating adds noticeably to utility bills." },
-    { id: "sendai", name: "Sendai", rent: 0.61, living: 0.88, note: "Livability-focused Tohoku hub popular with university researchers." },
-    { id: "hiroshima", name: "Hiroshima", rent: 0.59, living: 0.87, note: "Relaxed regional hub with compact commutes and modest rents." },
-    { id: "regional", name: "Smaller / Regional City", rent: 0.50, living: 0.82, note: "Significant rent savings; check whether a bicycle or car is needed." }
+    { id: "tokyo", rent: 1.00, living: 1.00 },
+    { id: "yokohama", rent: 0.84, living: 0.96 },
+    { id: "osaka", rent: 0.78, living: 0.93 },
+    { id: "kyoto", rent: 0.74, living: 0.92 },
+    { id: "nagoya", rent: 0.70, living: 0.91 },
+    { id: "kobe", rent: 0.72, living: 0.92 },
+    { id: "fukuoka", rent: 0.65, living: 0.88 },
+    { id: "sapporo", rent: 0.60, living: 0.87 },
+    { id: "sendai", rent: 0.61, living: 0.88 },
+    { id: "hiroshima", rent: 0.59, living: 0.87 },
+    { id: "regional", rent: 0.50, living: 0.82 }
   ];
 
-  // Base monthly rent in Tokyo (Balanced lifestyle, JPY)
   const ACCOM_BASE_RENT = {
     dorm: 46000,
     sharehouse: 68000,
@@ -35,56 +36,57 @@
   };
 
   const CURRENCIES = {
-    JPY: { symbol: "¥", label: "JPY ¥", rate: 1, locale: "ja-JP", decimals: 0, unit: "¥" },
-    INR: { symbol: "₹", label: "INR ₹", rate: 0.57, locale: "en-IN", decimals: 0, unit: "₹ per ¥1" },
-    USD: { symbol: "$", label: "USD $", rate: 0.0061, locale: "en-US", decimals: 0, unit: "$ per ¥1" },
-    EUR: { symbol: "€", label: "EUR €", rate: 0.0058, locale: "en-IE", decimals: 0, unit: "€ per ¥1" }
+    JPY: { symbol: "¥", label: "JPY ¥", rate: 1, locale: "ja-JP", unit: "¥" },
+    INR: { symbol: "₹", label: "INR ₹", rate: 0.57, locale: "en-IN", unit: "₹ per ¥1" },
+    USD: { symbol: "$", label: "USD $", rate: 0.0061, locale: "en-US", unit: "$ per ¥1" },
+    EUR: { symbol: "€", label: "EUR €", rate: 0.0058, locale: "en-IE", unit: "€ per ¥1" }
   };
 
   const CATEGORIES = [
-    { id: "rent", label: "Rent / accommodation", color: "#10d996", max: 350000, step: 1000, studentBase: 68000, proBase: 94000 },
-    { id: "groceries", label: "Groceries & supermarkets", color: "#7f6be0", max: 120000, step: 1000, studentBase: 32000, proBase: 40000 },
-    { id: "dining", label: "Dining out / cafés / konbini", color: "#2b9e7e", max: 100000, step: 1000, studentBase: 12000, proBase: 21000 },
-    { id: "utilities", label: "Utilities (elec, gas, water)", color: "#5c7cfa", max: 50000, step: 500, studentBase: 8500, proBase: 12500 },
-    { id: "transport", label: "Commute / transit pass", color: "#9b87f5", max: 50000, step: 500, studentBase: 6500, proBase: 10000 },
-    { id: "telecom", label: "Mobile SIM & home internet", color: "#38b2ac", max: 25000, step: 500, studentBase: 5500, proBase: 6000 },
-    { id: "health", label: "Health insurance / medical", color: "#68d391", max: 50000, step: 500, studentBase: 2500, proBase: 0 },
-    { id: "leisure", label: "Leisure, museums & social", color: "#a78bfa", max: 80000, step: 1000, studentBase: 9500, proBase: 16500 },
-    { id: "other", label: "Other recurring (supplies, gym)", color: "#7a8596", max: 60000, step: 500, studentBase: 6500, proBase: 10000 }
+    { id: "rent", color: "#10d996", max: 350000, step: 1000, studentBase: 68000, proBase: 94000 },
+    { id: "groceries", color: "#7f6be0", max: 120000, step: 1000, studentBase: 32000, proBase: 40000 },
+    { id: "dining", color: "#2b9e7e", max: 100000, step: 1000, studentBase: 12000, proBase: 21000 },
+    { id: "utilities", color: "#5c7cfa", max: 50000, step: 500, studentBase: 8500, proBase: 12500 },
+    { id: "transport", color: "#9b87f5", max: 50000, step: 500, studentBase: 6500, proBase: 10000 },
+    { id: "telecom", color: "#38b2ac", max: 25000, step: 500, studentBase: 5500, proBase: 6000 },
+    { id: "health", color: "#68d391", max: 50000, step: 500, studentBase: 2500, proBase: 0 },
+    { id: "leisure", color: "#a78bfa", max: 80000, step: 1000, studentBase: 9500, proBase: 16500 },
+    { id: "other", color: "#7a8596", max: 60000, step: 500, studentBase: 6500, proBase: 10000 }
   ];
 
   const PRICE_ITEMS = [
-    { item: "Casual lunch set (teishoku / ramen)", cat: "Food & Drink", price: 1050, type: "living" },
-    { item: "Konbini bento / onigiri meal", cat: "Food & Drink", price: 650, type: "living" },
-    { item: "Café drip coffee / latte", cat: "Food & Drink", price: 500, type: "living" },
-    { item: "Mid-range dinner for two", cat: "Food & Drink", price: 5500, type: "living" },
-    { item: "Domestic draught beer (bar)", cat: "Food & Drink", price: 600, type: "living" },
-    { item: "Milk (1 L)", cat: "Groceries", price: 240, type: "living" },
-    { item: "Rice (5 kg)", cat: "Groceries", price: 3200, type: "living" },
-    { item: "Eggs (pack of 10)", cat: "Groceries", price: 280, type: "living" },
-    { item: "Chicken breast (1 kg)", cat: "Groceries", price: 1150, type: "living" },
-    { item: "Sliced bread loaf (shokupan)", cat: "Groceries", price: 210, type: "living" },
-    { item: "Apples / seasonal fruit (1 kg)", cat: "Groceries", price: 780, type: "living" },
-    { item: "Local train / metro single ride", cat: "Transit", price: 220, type: "living" },
-    { item: "Monthly commuter pass (average)", cat: "Transit", price: 9500, type: "living" },
-    { item: "Taxi start (first ~1 km)", cat: "Transit", price: 500, type: "living" },
-    { item: "Electricity, gas & water (1 person)", cat: "Utilities & Telecom", price: 11000, type: "living" },
-    { item: "Mobile SIM plan (20 GB)", cat: "Utilities & Telecom", price: 2970, type: "living" },
-    { item: "Home fiber internet (monthly)", cat: "Utilities & Telecom", price: 4500, type: "living" },
-    { item: "Private 1K apartment (outside centre)", cat: "Housing", price: 94000, type: "rent" },
-    { item: "Private 1K apartment (central ward)", cat: "Housing", price: 128000, type: "rent" },
-    { item: "Sharehouse private room", cat: "Housing", price: 68000, type: "rent" },
-    { item: "University dormitory room", cat: "Housing", price: 46000, type: "rent" },
-    { item: "24-hour gym membership", cat: "Daily Life", price: 7500, type: "living" },
-    { item: "Museum / exhibition entry", cat: "Daily Life", price: 1400, type: "living" },
-    { item: "Cinema ticket (standard adult)", cat: "Daily Life", price: 2000, type: "living" },
-    { item: "Haircut (salon, standard)", cat: "Daily Life", price: 4200, type: "living" }
+    { cat: "Food & Drink", price: 1050, type: "living" },
+    { cat: "Food & Drink", price: 650, type: "living" },
+    { cat: "Food & Drink", price: 500, type: "living" },
+    { cat: "Food & Drink", price: 5500, type: "living" },
+    { cat: "Food & Drink", price: 600, type: "living" },
+    { cat: "Groceries", price: 240, type: "living" },
+    { cat: "Groceries", price: 3200, type: "living" },
+    { cat: "Groceries", price: 280, type: "living" },
+    { cat: "Groceries", price: 1150, type: "living" },
+    { cat: "Groceries", price: 210, type: "living" },
+    { cat: "Groceries", price: 780, type: "living" },
+    { cat: "Transit", price: 220, type: "living" },
+    { cat: "Transit", price: 9500, type: "living" },
+    { cat: "Transit", price: 500, type: "living" },
+    { cat: "Utilities & Telecom", price: 11000, type: "living" },
+    { cat: "Utilities & Telecom", price: 2970, type: "living" },
+    { cat: "Utilities & Telecom", price: 4500, type: "living" },
+    { cat: "Housing", price: 94000, type: "rent" },
+    { cat: "Housing", price: 128000, type: "rent" },
+    { cat: "Housing", price: 68000, type: "rent" },
+    { cat: "Housing", price: 46000, type: "rent" },
+    { cat: "Daily Life", price: 7500, type: "living" },
+    { cat: "Daily Life", price: 1400, type: "living" },
+    { cat: "Daily Life", price: 2000, type: "living" },
+    { cat: "Daily Life", price: 4200, type: "living" }
   ];
 
   // -----------------------------------------------------------------
   // 2. State
   // -----------------------------------------------------------------
   const state = {
+    lang: "en",
     mode: "student",
     city: "tokyo",
     compareCity: "fukuoka",
@@ -155,11 +157,16 @@
   const priceFilters = document.getElementById("priceFilters");
   const priceConvCol = document.getElementById("priceConvCol");
   const priceTableBody = document.getElementById("priceTableBody");
+  const faqList = document.getElementById("faqList");
+  const themeLabel = document.getElementById("calcThemeLabel");
 
   // -----------------------------------------------------------------
   // 4. Helpers
   // -----------------------------------------------------------------
+  const t = () => I18N[state.lang] || I18N.en;
   const getCity = (id) => CITIES.find((c) => c.id === id) || CITIES[0];
+  const cityName = (id) => t().cities[id]?.name || id;
+  const cityDesc = (id) => t().cities[id]?.note || "";
 
   function roundTo(val, step) {
     return Math.round(val / step) * step;
@@ -242,32 +249,112 @@
   }
 
   // -----------------------------------------------------------------
-  // 5. Build Static Dropdowns & Expense Controls
+  // 5. Localization Render
   // -----------------------------------------------------------------
-  function initSelects() {
-    const opts = CITIES.map((c) => `<option value="${c.id}">${c.name}</option>`).join("");
-    citySelect.innerHTML = opts;
-    compareCitySelect.innerHTML = opts;
+  function renderLocalizedSelects() {
+    const dict = t();
+    const cityOpts = CITIES.map((c) => `<option value="${c.id}">${dict.cities[c.id].name}</option>`).join("");
+    citySelect.innerHTML = cityOpts;
+    compareCitySelect.innerHTML = cityOpts;
     citySelect.value = state.city;
     compareCitySelect.value = state.compareCity;
 
+    Array.from(accomSelect.options).forEach((opt) => {
+      if (dict.accom[opt.value]) opt.textContent = dict.accom[opt.value];
+    });
+    Array.from(lifestyleSelect.options).forEach((opt) => {
+      if (dict.lifestyle[opt.value]) opt.textContent = dict.lifestyle[opt.value];
+    });
+    Array.from(durationSelect.options).forEach((opt) => {
+      opt.textContent = dict.durationOpt(Number(opt.value));
+    });
+
+    document.querySelectorAll(".city-chip").forEach((chip) => {
+      const id = chip.dataset.quickCity;
+      if (dict.cities[id]) chip.textContent = dict.cities[id].name;
+    });
+
     const cats = ["All", ...new Set(PRICE_ITEMS.map((p) => p.cat))];
     priceFilters.innerHTML = cats
-      .map((c) => `<button type="button" class="ref-filter-btn ${c === state.priceCat ? "active" : ""}" data-cat="${c}" role="tab" aria-selected="${c === state.priceCat}">${c}</button>`)
+      .map((c) => {
+        const label = c === "All" ? dict.allCat : dict.priceCats[c];
+        return `<button type="button" class="ref-filter-btn ${c === state.priceCat ? "active" : ""}" data-cat="${c}" role="tab" aria-selected="${c === state.priceCat}">${label}</button>`;
+      })
       .join("");
   }
 
+  function renderFaq() {
+    const dict = t();
+    const openStates = Array.from(faqList.querySelectorAll("details")).map((d) => d.open);
+    faqList.innerHTML = dict.faq
+      .map((item, i) => `
+        <details class="faq-item"${openStates[i] ? " open" : ""}>
+          <summary>
+            <span>${item.q}</span>
+            <span class="faq-toggle" aria-hidden="true">+</span>
+          </summary>
+          <p>${item.a}</p>
+        </details>
+      `)
+      .join("");
+  }
+
+  function applyLanguage(lang) {
+    state.lang = I18N[lang] ? lang : "en";
+    const dict = t();
+    document.documentElement.lang = dict.htmlLang;
+    document.title = dict.pageTitle;
+    try {
+      localStorage.setItem("hp_jcalc_lang", state.lang);
+    } catch {}
+
+    document.querySelectorAll(".jc-lang-btn").forEach((b) => {
+      const active = b.dataset.lang === state.lang;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-pressed", String(active));
+    });
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (typeof dict[key] === "string") el.textContent = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const key = el.getAttribute("data-i18n-html");
+      if (typeof dict[key] === "string") {
+        el.innerHTML = dict[key].replace(/\n/g, "<br />");
+      }
+    });
+
+    arubaitoInput.placeholder = dict.phArubaito;
+    salaryInput.placeholder = dict.phSalary;
+
+    const curTheme = document.documentElement.getAttribute("data-theme") === "nocturne" ? "nocturne" : "daylight";
+    if (themeLabel) themeLabel.textContent = curTheme === "daylight" ? dict.themeToDark : dict.themeToLight;
+
+    renderLocalizedSelects();
+    renderExpenseInputs();
+    syncModeUI();
+    renderFaq();
+    renderResults();
+  }
+
+  // -----------------------------------------------------------------
+  // 6. Expense Controls
+  // -----------------------------------------------------------------
   function renderExpenseInputs() {
+    const dict = t();
     expenseList.innerHTML = CATEGORIES.map((cat) => {
       const val = Number(state.values[cat.id]) || 0;
       const sliderMax = Math.max(cat.max, val);
       const isOver = Boolean(state.overrides[cat.id]);
+      const label = dict.categories[cat.id];
       return `
         <div class="expense-row" data-cat="${cat.id}">
           <div class="expense-meta">
             <span class="expense-dot" style="background:${cat.color}" aria-hidden="true"></span>
-            <label class="expense-name" for="exp-num-${cat.id}">${cat.label}</label>
-            ${isOver ? `<span class="override-pill">Custom</span>` : ""}
+            <label class="expense-name" for="exp-num-${cat.id}">${label}</label>
+            ${isOver ? `<span class="override-pill">${dict.customPill}</span>` : ""}
           </div>
           <div class="expense-num-wrap">
             <span class="expense-prefix">¥</span>
@@ -291,7 +378,7 @@
             step="${cat.step}"
             value="${val}"
             data-exp-range="${cat.id}"
-            aria-label="${cat.label} slider"
+            aria-label="${label}"
           />
         </div>
       `;
@@ -299,6 +386,7 @@
   }
 
   function syncExpenseControls() {
+    const dict = t();
     CATEGORIES.forEach((cat) => {
       const val = Number(state.values[cat.id]) || 0;
       const row = expenseList.querySelector(`[data-cat="${cat.id}"]`);
@@ -315,7 +403,7 @@
       if (state.overrides[cat.id] && !existingPill) {
         const pill = document.createElement("span");
         pill.className = "override-pill";
-        pill.textContent = "Custom";
+        pill.textContent = dict.customPill;
         meta.appendChild(pill);
       } else if (!state.overrides[cat.id] && existingPill) {
         existingPill.remove();
@@ -324,7 +412,7 @@
   }
 
   // -----------------------------------------------------------------
-  // 6. Mode UI Sync & Live Calculation Render
+  // 7. Mode UI Sync & Live Calculation Render
   // -----------------------------------------------------------------
   function syncModeUI() {
     document.querySelectorAll(".calc-mode-tab").forEach((btn) => {
@@ -349,8 +437,8 @@
   }
 
   function renderResults() {
-    const city = getCity(state.city);
-    cityNote.textContent = city.note;
+    const dict = t();
+    cityNote.textContent = cityDesc(state.city);
     document.querySelectorAll(".city-chip").forEach((chip) => {
       chip.classList.toggle("active", chip.dataset.quickCity === state.city);
     });
@@ -363,70 +451,64 @@
     const isStudent = state.mode === "student";
     const missingIncome = (isStudent && state.hasArubaito && income <= 0) || (!isStudent && income <= 0);
 
-    // Primary + Secondary Monthly Figure
     monthlyPrimary.textContent = formatCurrency(monthlyTotal);
     const secCurr = state.currency === "JPY" ? "INR" : "JPY";
-    monthlySecondary.textContent = `≈ ${formatCurrency(monthlyTotal, secCurr)} / month`;
+    monthlySecondary.textContent = `≈ ${formatCurrency(monthlyTotal, secCurr)} ${dict.perMonth}`;
 
-    const lifeLabel = lifestyleSelect.options[lifestyleSelect.selectedIndex].textContent;
+    const lifeLabel = dict.lifestyle[state.lifestyle] || state.lifestyle;
     summaryPills.innerHTML = `
-      <span class="summary-pill">${city.name}</span>
-      <span class="summary-pill">${isStudent ? "Student" : "Professional"}</span>
+      <span class="summary-pill">${cityName(state.city)}</span>
+      <span class="summary-pill">${isStudent ? dict.modeShortStudent : dict.modeShortPro}</span>
       <span class="summary-pill">${lifeLabel}</span>
     `;
 
-    // 2x2 Metrics
-    periodCostLabel.textContent = `Cost over ${duration} month${duration > 1 ? "s" : ""}`;
+    periodCostLabel.textContent = dict.periodCostLabel(duration);
     periodCostVal.textContent = formatCurrency(periodTotal);
 
-    oneTimeLabel.textContent = isStudent ? "One-time + tuition" : "One-time / relocation";
+    oneTimeLabel.textContent = isStudent ? dict.oneTimeStudent : dict.oneTimePro;
     oneTimeVal.textContent = formatCurrency(oneTimeTotal);
 
-    incomeLabel.textContent = isStudent ? "Part-time earnings" : "Monthly net salary";
+    incomeLabel.textContent = isStudent ? dict.incomeStudent : dict.incomePro;
     incomeVal.textContent = missingIncome
-      ? "Enter income"
-      : `${formatCurrency(income)} / mo`;
+      ? dict.enterIncome
+      : `${formatCurrency(income)} ${dict.perMoShort}`;
 
     if (isStudent) {
       const needed = Math.max(0, (monthlyTotal - income) * duration + oneTimeTotal);
-      netOutcomeLabel.textContent = "Budget needed after income";
+      netOutcomeLabel.textContent = dict.budgetNeeded;
       netOutcomeVal.textContent = formatCurrency(needed);
     } else if (missingIncome) {
-      netOutcomeLabel.textContent = `Projected ${duration}-mo net`;
-      netOutcomeVal.textContent = "Enter salary";
+      netOutcomeLabel.textContent = dict.projectedNet(duration);
+      netOutcomeVal.textContent = dict.enterSalary;
     } else {
       const netPeriod = income * duration - periodTotal;
       netOutcomeLabel.textContent = netPeriod >= 0
-        ? `Projected ${duration}-mo savings`
-        : "Additional funds needed";
+        ? dict.projectedSavings(duration)
+        : dict.additionalNeeded;
       netOutcomeVal.textContent = formatCurrency(Math.abs(netPeriod));
     }
 
-    // Status Callout
     statusCallout.classList.remove("is-surplus", "is-shortfall");
     if (missingIncome) {
-      statusCallout.textContent = isStudent
-        ? "Enter your expected monthly part-time take-home pay above (or uncheck arubaito) to complete your student funding estimate."
-        : "Enter your monthly take-home net salary above to calculate projected monthly surplus and period savings.";
+      statusCallout.textContent = isStudent ? dict.statusMissingStudent : dict.statusMissingPro;
     } else if (isStudent && !state.hasArubaito) {
-      statusCallout.textContent = `No part-time income included. Plan roughly ${formatCurrency(periodTotal)} in savings, scholarships, or family support for ${duration} month${duration > 1 ? "s" : ""}.`;
+      statusCallout.textContent = dict.statusNoArubaito(formatCurrency(periodTotal), duration);
     } else {
       const diff = income - monthlyTotal;
       if (diff >= 0) {
         statusCallout.classList.add("is-surplus");
-        statusCallout.textContent = `Estimated monthly surplus of ${formatCurrency(diff)} before one-time/setup expenses.`;
+        statusCallout.textContent = dict.statusSurplus(formatCurrency(diff));
       } else {
         statusCallout.classList.add("is-shortfall");
-        statusCallout.textContent = `Monthly shortfall of ${formatCurrency(Math.abs(diff))} — consider a lower-rent city, sharehouse, or adjusting recurring categories.`;
+        statusCallout.textContent = dict.statusShortfall(formatCurrency(Math.abs(diff)));
       }
     }
 
-    // Breakdown Bars (sorted descending)
     const customCount = CATEGORIES.filter((c) => state.overrides[c.id]).length;
-    overrideStatus.textContent = customCount > 0 ? `${customCount} custom` : "Preset defaults";
+    overrideStatus.textContent = customCount > 0 ? dict.customCount(customCount) : dict.presetDefaults;
 
     const sorted = CATEGORIES
-      .map((cat) => ({ ...cat, value: Number(state.values[cat.id]) || 0 }))
+      .map((cat) => ({ ...cat, label: dict.categories[cat.id], value: Number(state.values[cat.id]) || 0 }))
       .sort((a, b) => b.value - a.value);
 
     breakdownBars.innerHTML = sorted.map((item) => {
@@ -444,30 +526,27 @@
       `;
     }).join("");
 
-    // Currency Rate Box
     if (state.currency === "JPY") {
       rateRow.hidden = true;
     } else {
       rateRow.hidden = false;
-      rateLabel.textContent = `Exchange rate (${CURRENCIES[state.currency].unit})`;
+      rateLabel.textContent = dict.rateLabel(CURRENCIES[state.currency].unit);
       if (document.activeElement !== rateInput) {
         rateInput.value = state.rates[state.currency];
       }
     }
 
-    // Export Validation
     exportCsvBtn.disabled = missingIncome;
-    exportCsvBtn.title = missingIncome ? "Enter required income before exporting CSV" : "Download budget as CSV";
-
     renderCityComparison();
     renderPriceTable();
   }
 
   function renderCityComparison() {
-    const cityA = getCity(state.city);
-    const cityB = getCity(state.compareCity);
-    const sugA = computeSuggested(cityA.id, state.mode, state.accom, state.lifestyle);
-    const sugB = computeSuggested(cityB.id, state.mode, state.accom, state.lifestyle);
+    const dict = t();
+    const nameA = cityName(state.city);
+    const nameB = cityName(state.compareCity);
+    const sugA = computeSuggested(state.city, state.mode, state.accom, state.lifestyle);
+    const sugB = computeSuggested(state.compareCity, state.mode, state.accom, state.lifestyle);
     const totA = sumMonthly(sugA);
     const totB = sumMonthly(sugB);
     const diff = totB - totA;
@@ -477,69 +556,79 @@
     const pctB = (totB / maxVal) * 100;
     const deltaCls = diff < 0 ? "cheaper" : diff > 0 ? "pricier" : "";
     const diffText = diff === 0
-      ? "Same baseline cost"
-      : `${formatCurrency(Math.abs(diff))} / mo ${diff < 0 ? "cheaper" : "higher"}`;
+      ? dict.cmpSame
+      : diff < 0 ? dict.cmpCheaper(formatCurrency(Math.abs(diff))) : dict.cmpHigher(formatCurrency(Math.abs(diff)));
     const yrDiff = Math.abs(diff) * 12;
 
     cityCompareBody.innerHTML = `
       <div class="compare-bars">
         <div class="compare-mini-line">
-          <span>${cityA.name.split(" ")[0]}</span>
+          <span>${nameA.split(" ")[0]}</span>
           <div class="compare-mini-track"><div class="compare-mini-fill" style="width:${pctA.toFixed(1)}%"></div></div>
           <span>${formatCurrency(totA)}</span>
         </div>
         <div class="compare-mini-line">
-          <span>${cityB.name.split(" ")[0]}</span>
+          <span>${nameB.split(" ")[0]}</span>
           <div class="compare-mini-track"><div class="compare-mini-fill alt" style="width:${pctB.toFixed(1)}%"></div></div>
           <span>${formatCurrency(totB)}</span>
         </div>
       </div>
       <div class="compare-row">
-        <span class="compare-label">${cityB.name} vs ${cityA.name}</span>
+        <span class="compare-label">${dict.cmpVs(nameB, nameA)}</span>
         <span class="compare-delta ${deltaCls}">${diffText}</span>
       </div>
       <div class="compare-row">
-        <span class="compare-label">Rent difference</span>
+        <span class="compare-label">${dict.cmpRentDiff}</span>
         <span>${rentDiff === 0 ? "—" : `${rentDiff < 0 ? "−" : "+"}${formatCurrency(Math.abs(rentDiff))}`}</span>
       </div>
       <div class="compare-row">
-        <span class="compare-label">12-month impact</span>
-        <span class="compare-delta ${deltaCls}">${diff === 0 ? "—" : `${formatCurrency(yrDiff)} ${diff < 0 ? "saved" : "more"}`}</span>
+        <span class="compare-label">${dict.cmp12mo}</span>
+        <span class="compare-delta ${deltaCls}">${diff === 0 ? "—" : (diff < 0 ? dict.cmpSaved(formatCurrency(yrDiff)) : dict.cmpMore(formatCurrency(yrDiff)))}</span>
       </div>
-      <p class="rate-note" style="margin:0;">Comparison uses preset city baselines for your selected mode, housing, and lifestyle.</p>
+      <p class="rate-note" style="margin:0;">${dict.cmpNote}</p>
     `;
   }
 
   function renderPriceTable() {
+    const dict = t();
     const city = getCity(state.city);
     const convCurr = state.currency === "JPY" ? "INR" : state.currency;
-    refSubtitle.textContent = `Typical estimated prices adjusted for ${city.name} (converted column in ${convCurr}).`;
-    priceConvCol.textContent = `Est. (${convCurr})`;
+    refSubtitle.textContent = dict.refSub(cityName(state.city), convCurr);
+    priceConvCol.textContent = dict.priceConvCol(convCurr);
 
-    const rows = state.priceCat === "All"
-      ? PRICE_ITEMS
-      : PRICE_ITEMS.filter((p) => p.cat === state.priceCat);
-
-    priceTableBody.innerHTML = rows.map((row) => {
-      const mult = row.type === "rent" ? city.rent : city.living;
-      const step = row.price >= 10000 ? 500 : row.price >= 1000 ? 50 : 10;
-      const adj = roundTo(row.price * mult, step);
-      return `
-        <tr>
-          <td>${row.item}</td>
-          <td><span class="cat-tag">${row.cat}</span></td>
-          <td class="num">${formatJPY(adj)}</td>
-          <td class="num">${formatCurrency(adj, convCurr)}</td>
-        </tr>
-      `;
-    }).join("");
+    priceTableBody.innerHTML = PRICE_ITEMS
+      .map((row, idx) => ({ ...row, name: dict.priceItems[idx], catLabel: dict.priceCats[row.cat] }))
+      .filter((row) => state.priceCat === "All" || row.cat === state.priceCat)
+      .map((row) => {
+        const mult = row.type === "rent" ? city.rent : city.living;
+        const step = row.price >= 10000 ? 500 : row.price >= 1000 ? 50 : 10;
+        const adj = roundTo(row.price * mult, step);
+        return `
+          <tr>
+            <td>${row.name}</td>
+            <td><span class="cat-tag">${row.catLabel}</span></td>
+            <td class="num">${formatJPY(adj)}</td>
+            <td class="num">${formatCurrency(adj, convCurr)}</td>
+          </tr>
+        `;
+      }).join("");
   }
 
   // -----------------------------------------------------------------
-  // 7. URL Share State Restore & Actions
+  // 8. URL Share State Restore & Actions
   // -----------------------------------------------------------------
   function loadStateFromUrl() {
     const params = new URLSearchParams(window.location.search);
+    const rawLang = (params.get("lang") || "").toLowerCase();
+    let savedLang = "";
+    try {
+      savedLang = localStorage.getItem("hp_jcalc_lang") || "";
+    } catch {}
+    if (I18N[rawLang]) state.lang = rawLang;
+    else if (rawLang === "jp") state.lang = "ja";
+    else if (rawLang === "ro") state.lang = "romaji";
+    else if (I18N[savedLang]) state.lang = savedLang;
+
     if (!params.toString()) return;
     if (params.get("mode") === "pro" || params.get("mode") === "student") state.mode = params.get("mode");
     if (CITIES.some((c) => c.id === params.get("city"))) state.city = params.get("city");
@@ -560,6 +649,7 @@
   function buildShareUrl() {
     const url = new URL(window.location.href);
     url.search = "";
+    url.searchParams.set("lang", state.lang);
     url.searchParams.set("mode", state.mode);
     url.searchParams.set("city", state.city);
     url.searchParams.set("cmp", state.compareCity);
@@ -576,7 +666,7 @@
   }
 
   function exportCsv() {
-    const city = getCity(state.city);
+    const dict = t();
     const monthly = sumMonthly();
     const oneTime = getOneTimeTotal();
     const income = getMonthlyIncome();
@@ -586,25 +676,24 @@
 
     const lines = [
       ["Field", "Value (JPY)", `Converted (${convCurr})`, "Notes"].map(csvSafe).join(","),
-      ["Profile Mode", state.mode === "student" ? "Student" : "Working Professional", "", ""].map(csvSafe).join(","),
-      ["City", city.name, "", ""].map(csvSafe).join(","),
-      ["Accommodation", accomSelect.options[accomSelect.selectedIndex].textContent, "", ""].map(csvSafe).join(","),
-      ["Lifestyle", lifestyleSelect.options[lifestyleSelect.selectedIndex].textContent, "", ""].map(csvSafe).join(","),
-      ["Duration (months)", state.duration, "", ""].map(csvSafe).join(","),
-      ["Exchange Rate", `1 JPY = ${convRate} ${convCurr}`, "", ""].map(csvSafe).join(","),
+      [dict.labelCity, cityName(state.city), "", ""].map(csvSafe).join(","),
+      [dict.labelAccom, dict.accom[state.accom], "", ""].map(csvSafe).join(","),
+      [dict.labelLifestyle, dict.lifestyle[state.lifestyle], "", ""].map(csvSafe).join(","),
+      [dict.labelDuration, state.duration, "", ""].map(csvSafe).join(","),
+      [`1 JPY = ${convRate} ${convCurr}`, "", "", ""].map(csvSafe).join(","),
       ""
     ];
 
     CATEGORIES.forEach((cat) => {
       const v = Number(state.values[cat.id]) || 0;
-      lines.push([cat.label, v, (v * convRate).toFixed(convCurr === "INR" ? 0 : 2), state.overrides[cat.id] ? "Custom" : "Preset"].map(csvSafe).join(","));
+      lines.push([dict.categories[cat.id], v, (v * convRate).toFixed(convCurr === "INR" ? 0 : 2), state.overrides[cat.id] ? dict.customPill : dict.presetDefaults].map(csvSafe).join(","));
     });
 
     lines.push("");
-    lines.push(["Monthly Living Total", monthly, (monthly * convRate).toFixed(convCurr === "INR" ? 0 : 2), ""].map(csvSafe).join(","));
-    lines.push(["One-Time + Setup Costs", oneTime, (oneTime * convRate).toFixed(convCurr === "INR" ? 0 : 2), ""].map(csvSafe).join(","));
-    lines.push([`Total Over ${state.duration} Months`, periodCost, (periodCost * convRate).toFixed(convCurr === "INR" ? 0 : 2), ""].map(csvSafe).join(","));
-    lines.push(["Monthly Net Income", income, (income * convRate).toFixed(convCurr === "INR" ? 0 : 2), ""].map(csvSafe).join(","));
+    lines.push([dict.deckKicker, monthly, (monthly * convRate).toFixed(convCurr === "INR" ? 0 : 2), ""].map(csvSafe).join(","));
+    lines.push([state.mode === "student" ? dict.oneTimeStudent : dict.oneTimePro, oneTime, (oneTime * convRate).toFixed(convCurr === "INR" ? 0 : 2), ""].map(csvSafe).join(","));
+    lines.push([dict.periodCostLabel(state.duration), periodCost, (periodCost * convRate).toFixed(convCurr === "INR" ? 0 : 2), ""].map(csvSafe).join(","));
+    lines.push([state.mode === "student" ? dict.incomeStudent : dict.incomePro, income, (income * convRate).toFixed(convCurr === "INR" ? 0 : 2), ""].map(csvSafe).join(","));
 
     const blob = new Blob(["\uFEFF" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
@@ -614,47 +703,52 @@
     a.click();
     a.remove();
     window.setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    showFeedback("Exported CSV budget sheet.");
+    showFeedback(dict.fbCsv);
   }
 
   function copySummary() {
-    const city = getCity(state.city);
+    const dict = t();
     const monthly = sumMonthly();
     const oneTime = getOneTimeTotal();
     const period = monthly * state.duration + oneTime;
     const text = [
-      `Japan Cost of Living Estimate — ${city.name} (${state.mode === "student" ? "Student" : "Working Pro"}, ${state.lifestyle})`,
-      `Monthly Total: ${formatCurrency(monthly)} (≈ ${formatCurrency(monthly, state.currency === "JPY" ? "INR" : "JPY")})`,
-      `${state.duration}-Month Total (incl. one-time): ${formatCurrency(period)}`,
-      `One-Time / Setup: ${formatCurrency(oneTime)}`,
-      `Monthly Income: ${formatCurrency(getMonthlyIncome())}`
+      `${dict.pageTitle} — ${cityName(state.city)} (${state.mode === "student" ? dict.modeShortStudent : dict.modeShortPro}, ${dict.lifestyle[state.lifestyle]})`,
+      `${dict.deckKicker}: ${formatCurrency(monthly)} (≈ ${formatCurrency(monthly, state.currency === "JPY" ? "INR" : "JPY")})`,
+      `${dict.periodCostLabel(state.duration)}: ${formatCurrency(period)}`,
+      `${state.mode === "student" ? dict.oneTimeStudent : dict.oneTimePro}: ${formatCurrency(oneTime)}`,
+      `${state.mode === "student" ? dict.incomeStudent : dict.incomePro}: ${formatCurrency(getMonthlyIncome())}`
     ].join("\n");
 
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
-        () => showFeedback("Copied summary to clipboard."),
-        () => showFeedback("Copy unavailable on this browser.")
+        () => showFeedback(dict.fbCopy),
+        () => showFeedback(dict.fbCopyFail)
       );
     } else {
-      showFeedback("Copy unavailable on this browser.");
+      showFeedback(dict.fbCopyFail);
     }
   }
 
   function copyShareLink() {
+    const dict = t();
     const url = buildShareUrl();
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(url).then(
-        () => showFeedback("Copied shareable link."),
-        () => showFeedback("Copy unavailable on this browser.")
+        () => showFeedback(dict.fbShare),
+        () => showFeedback(dict.fbCopyFail)
       );
     } else {
-      showFeedback("Copy unavailable on this browser.");
+      showFeedback(dict.fbCopyFail);
     }
   }
 
   // -----------------------------------------------------------------
-  // 8. Events
+  // 9. Events
   // -----------------------------------------------------------------
+  document.querySelectorAll(".jc-lang-btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+  });
+
   document.querySelectorAll(".calc-mode-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.mode = btn.dataset.mode;
@@ -742,7 +836,7 @@
     state.salary = estNet;
     salaryInput.value = estNet;
     renderResults();
-    showFeedback(`Applied estimated net pay: ${formatJPY(estNet)} / mo`);
+    showFeedback(t().fbGross(formatJPY(estNet)));
   });
 
   [
@@ -758,9 +852,7 @@
   });
 
   expenseList.addEventListener("input", (e) => {
-    const numCat = e.target.dataset.expNum;
-    const rangeCat = e.target.dataset.expRange;
-    const cat = numCat || rangeCat;
+    const cat = e.target.dataset.expNum || e.target.dataset.expRange;
     if (!cat) return;
     state.values[cat] = Math.max(0, Number(e.target.value) || 0);
     state.overrides[cat] = true;
@@ -772,7 +864,7 @@
     applySuggestions(false);
     syncExpenseControls();
     renderResults();
-    showFeedback("Restored suggested amounts for selected profile.");
+    showFeedback(t().fbSuggested);
   });
 
   document.getElementById("resetAllBtn").addEventListener("click", () => {
@@ -813,7 +905,7 @@
     applySuggestions(false);
     syncExpenseControls();
     renderResults();
-    showFeedback("Reset calculator to default student profile.");
+    showFeedback(t().fbReset);
   });
 
   document.querySelectorAll(".curr-btn").forEach((btn) => {
@@ -850,20 +942,17 @@
   copySummaryBtn.addEventListener("click", copySummary);
   shareLinkBtn.addEventListener("click", copyShareLink);
 
-  // Theme Toggle (synced with main portfolio localStorage)
+  // Theme Toggle
   const themeBtn = document.getElementById("calcThemeToggle");
-  const themeLabel = document.getElementById("calcThemeLabel");
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     const meta = document.getElementById("themeColorMeta");
     if (meta) meta.setAttribute("content", theme === "nocturne" ? "#080d0b" : "#f5f6fa");
-    if (themeLabel) themeLabel.textContent = theme === "daylight" ? "Dark" : "Light";
+    if (themeLabel) themeLabel.textContent = theme === "daylight" ? t().themeToDark : t().themeToLight;
     try {
       localStorage.setItem("hp_gallery_theme", theme);
     } catch {}
   }
-  const initialTheme = document.documentElement.getAttribute("data-theme") === "nocturne" ? "nocturne" : "daylight";
-  if (themeLabel) themeLabel.textContent = initialTheme === "daylight" ? "Dark" : "Light";
   themeBtn.addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme") === "nocturne" ? "nocturne" : "daylight";
     applyTheme(cur === "daylight" ? "nocturne" : "daylight");
@@ -890,12 +979,9 @@
   });
 
   // -----------------------------------------------------------------
-  // 9. Boot
+  // 10. Boot
   // -----------------------------------------------------------------
   loadStateFromUrl();
-  initSelects();
-  citySelect.value = state.city;
-  compareCitySelect.value = state.compareCity;
   accomSelect.value = state.accom;
   lifestyleSelect.value = state.lifestyle;
   durationSelect.value = String(state.duration);
@@ -906,8 +992,6 @@
     b.classList.toggle("active", b.dataset.curr === state.currency);
   });
 
-  syncModeUI();
   applySuggestions(false);
-  renderExpenseInputs();
-  renderResults();
+  applyLanguage(state.lang);
 })();

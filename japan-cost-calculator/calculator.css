@@ -1,7 +1,7 @@
 /* Cost of Living in Japan Calculator — ZeBeyond × Bloom Hybrid Design System */
 
 :root {
-  --jc-font: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --jc-font: "Plus Jakarta Sans", "Noto Sans JP", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --jc-bg: #f5f6fa;
   --jc-surface: #ffffff;
   --jc-tint: #f2eefb;
@@ -126,12 +126,58 @@ html[data-theme="nocturne"] .jcalc-header .site-nav a:hover {
   align-items: end;
 }
 
+.hero-top-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.hero-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  padding: 0.24rem;
+  border-radius: 9999px;
+  border: 1px solid var(--jc-deck-line);
+  background: rgba(255, 255, 255, 0.05);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.jc-lang-btn {
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  padding: 0.32rem 0.76rem;
+  font-family: var(--jc-font);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--jc-deck-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.jc-lang-btn:hover {
+  color: var(--jc-deck-text);
+}
+
+.jc-lang-btn.active {
+  background: var(--jc-mint);
+  color: #07120e;
+  font-weight: 600;
+}
+
 .hero-back {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  margin-bottom: 1rem;
-  padding: 0.32rem 0.78rem;
+  padding: 0.36rem 0.82rem;
   border-radius: 9999px;
   border: 1px solid var(--jc-deck-line);
   background: rgba(255, 255, 255, 0.05);
@@ -150,7 +196,7 @@ html[data-theme="nocturne"] .jcalc-header .site-nav a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  margin: 0 0 0.7rem 0.6rem;
+  margin: 0 0 0.78rem;
   padding: 0.3rem 0.75rem;
   border-radius: 9999px;
   border: 1px solid rgba(16, 217, 150, 0.28);
@@ -181,6 +227,7 @@ html[data-theme="nocturne"] .jcalc-header .site-nav a:hover {
 
 .accent-mint {
   color: var(--jc-mint);
+  white-space: nowrap;
 }
 
 .calc-hero-desc {
