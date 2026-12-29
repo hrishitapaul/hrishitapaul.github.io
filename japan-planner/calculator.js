@@ -1045,25 +1045,27 @@
     applyTheme(cur === "daylight" ? "nocturne" : "daylight");
   });
 
-  // Mobile Nav Drawer
+  // Mobile Nav Drawer (only when header is present)
   const navToggle = document.querySelector(".nav-toggle");
   const siteNav = document.querySelector(".site-nav");
-  function closeNav() {
-    siteNav.classList.remove("open");
-    navToggle.setAttribute("aria-expanded", "false");
+  if (navToggle && siteNav) {
+    function closeNav() {
+      siteNav.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
+    }
+    navToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = siteNav.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(open));
+    });
+    siteNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
+    document.addEventListener("click", (e) => {
+      if (siteNav.classList.contains("open") && !siteNav.contains(e.target) && !navToggle.contains(e.target)) closeNav();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && siteNav.classList.contains("open")) closeNav();
+    });
   }
-  navToggle.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const open = siteNav.classList.toggle("open");
-    navToggle.setAttribute("aria-expanded", String(open));
-  });
-  siteNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeNav));
-  document.addEventListener("click", (e) => {
-    if (siteNav.classList.contains("open") && !siteNav.contains(e.target) && !navToggle.contains(e.target)) closeNav();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && siteNav.classList.contains("open")) closeNav();
-  });
 
   // Boot
   loadStateFromUrl();
