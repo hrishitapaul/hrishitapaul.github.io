@@ -42,15 +42,15 @@
   };
 
   const CATEGORIES = [
-    { id: "rent", label: "Rent / accommodation", color: "#a4382a", max: 350000, step: 1000, studentBase: 68000, proBase: 94000 },
-    { id: "groceries", label: "Groceries & supermarkets", color: "#4d6b57", max: 120000, step: 1000, studentBase: 32000, proBase: 40000 },
-    { id: "dining", label: "Dining out / cafés / konbini", color: "#b77c3c", max: 100000, step: 1000, studentBase: 12000, proBase: 21000 },
-    { id: "utilities", label: "Utilities (elec, gas, water)", color: "#4d6478", max: 50000, step: 500, studentBase: 8500, proBase: 12500 },
-    { id: "transport", label: "Commute / transit pass", color: "#6d5b7b", max: 50000, step: 500, studentBase: 6500, proBase: 10000 },
-    { id: "telecom", label: "Mobile SIM & home internet", color: "#3d7a7a", max: 25000, step: 500, studentBase: 5500, proBase: 6000 },
-    { id: "health", label: "Health insurance / medical", color: "#8c5362", max: 50000, step: 500, studentBase: 2500, proBase: 0 },
-    { id: "leisure", label: "Leisure, museums & social", color: "#8d7845", max: 80000, step: 1000, studentBase: 9500, proBase: 16500 },
-    { id: "other", label: "Other recurring (supplies, gym)", color: "#6e6a63", max: 60000, step: 500, studentBase: 6500, proBase: 10000 }
+    { id: "rent", label: "Rent / accommodation", color: "#10d996", max: 350000, step: 1000, studentBase: 68000, proBase: 94000 },
+    { id: "groceries", label: "Groceries & supermarkets", color: "#7f6be0", max: 120000, step: 1000, studentBase: 32000, proBase: 40000 },
+    { id: "dining", label: "Dining out / cafés / konbini", color: "#2b9e7e", max: 100000, step: 1000, studentBase: 12000, proBase: 21000 },
+    { id: "utilities", label: "Utilities (elec, gas, water)", color: "#5c7cfa", max: 50000, step: 500, studentBase: 8500, proBase: 12500 },
+    { id: "transport", label: "Commute / transit pass", color: "#9b87f5", max: 50000, step: 500, studentBase: 6500, proBase: 10000 },
+    { id: "telecom", label: "Mobile SIM & home internet", color: "#38b2ac", max: 25000, step: 500, studentBase: 5500, proBase: 6000 },
+    { id: "health", label: "Health insurance / medical", color: "#68d391", max: 50000, step: 500, studentBase: 2500, proBase: 0 },
+    { id: "leisure", label: "Leisure, museums & social", color: "#a78bfa", max: 80000, step: 1000, studentBase: 9500, proBase: 16500 },
+    { id: "other", label: "Other recurring (supplies, gym)", color: "#7a8596", max: 60000, step: 500, studentBase: 6500, proBase: 10000 }
   ];
 
   const PRICE_ITEMS = [
@@ -351,6 +351,9 @@
   function renderResults() {
     const city = getCity(state.city);
     cityNote.textContent = city.note;
+    document.querySelectorAll(".city-chip").forEach((chip) => {
+      chip.classList.toggle("active", chip.dataset.quickCity === state.city);
+    });
 
     const monthlyTotal = sumMonthly();
     const duration = Number(state.duration) || 6;
@@ -662,6 +665,23 @@
     });
   });
 
+  document.querySelectorAll(".city-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      state.city = chip.dataset.quickCity;
+      citySelect.value = state.city;
+      if (state.compareCity === state.city) {
+        const alt = CITIES.find((c) => c.id !== state.city);
+        if (alt) {
+          state.compareCity = alt.id;
+          compareCitySelect.value = alt.id;
+        }
+      }
+      applySuggestions(true);
+      syncExpenseControls();
+      renderResults();
+    });
+  });
+
   citySelect.addEventListener("change", () => {
     state.city = citySelect.value;
     if (state.compareCity === state.city) {
@@ -836,14 +856,14 @@
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     const meta = document.getElementById("themeColorMeta");
-    if (meta) meta.setAttribute("content", theme === "nocturne" ? "#10100f" : "#faf7f0");
-    if (themeLabel) themeLabel.textContent = theme === "daylight" ? "Nocturne" : "Daylight";
+    if (meta) meta.setAttribute("content", theme === "nocturne" ? "#080d0b" : "#f5f6fa");
+    if (themeLabel) themeLabel.textContent = theme === "daylight" ? "Dark" : "Light";
     try {
       localStorage.setItem("hp_gallery_theme", theme);
     } catch {}
   }
   const initialTheme = document.documentElement.getAttribute("data-theme") === "nocturne" ? "nocturne" : "daylight";
-  if (themeLabel) themeLabel.textContent = initialTheme === "daylight" ? "Nocturne" : "Daylight";
+  if (themeLabel) themeLabel.textContent = initialTheme === "daylight" ? "Dark" : "Light";
   themeBtn.addEventListener("click", () => {
     const cur = document.documentElement.getAttribute("data-theme") === "nocturne" ? "nocturne" : "daylight";
     applyTheme(cur === "daylight" ? "nocturne" : "daylight");
