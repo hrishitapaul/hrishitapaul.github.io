@@ -1507,7 +1507,210 @@ html[data-theme="nocturne"] .faq-item[open] .faq-toggle {
   .ref-filter-btn,
   .city-chip,
   .pill-ghost-btn,
-  .cta-pill-dark {
+  .cta-pill-dark,
+  .dur-btn {
     min-height: 40px;
+  }
+}
+
+/* Original Planner Extensions: 3 Pathways, Duration Pills, SVG Donut Chart & Health Meter */
+.mode-bar-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dur-pills {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.34rem;
+}
+
+.dur-btn {
+  padding: 0.56rem 0.25rem;
+  border-radius: 12px;
+  border: 1px solid var(--jc-line);
+  background: var(--jc-surface);
+  color: var(--jc-muted);
+  font-family: var(--jc-font);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.dur-btn:hover {
+  border-color: var(--jc-ink);
+  color: var(--jc-ink);
+}
+
+.dur-btn.active {
+  background: var(--jc-ink);
+  border-color: var(--jc-ink);
+  color: var(--jc-bg);
+}
+
+html[data-theme="nocturne"] .dur-btn.active {
+  background: var(--jc-mint);
+  border-color: var(--jc-mint);
+  color: #07120e;
+}
+
+.season-bar {
+  padding: 0.68rem 0.9rem;
+  margin-bottom: 1.05rem;
+  border-radius: 12px;
+  border: 1px dashed var(--jc-line);
+  background: var(--jc-bg);
+}
+
+.setup-accordion {
+  cursor: default;
+}
+
+.setup-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+
+.setup-summary::-webkit-details-marker {
+  display: none;
+}
+
+.setup-accordion[open] .faq-toggle {
+  transform: rotate(45deg);
+  background: var(--jc-ink);
+  color: var(--jc-bg);
+}
+
+html[data-theme="nocturne"] .setup-accordion[open] .faq-toggle {
+  background: var(--jc-mint);
+  color: #07120e;
+}
+
+.deck-hero-split {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.6rem;
+}
+
+.annual-line {
+  margin-top: 0.25rem;
+  font-size: 0.74rem;
+  color: var(--jc-mint);
+  font-variant-numeric: tabular-nums;
+}
+
+.donut-wrap {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+}
+
+.donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.donut-center strong {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--jc-deck-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.donut-center span {
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  color: var(--jc-deck-muted);
+}
+
+.ring-legend {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.48rem 0.9rem;
+  margin-top: 0.85rem;
+  font-size: 0.7rem;
+  color: var(--jc-deck-muted);
+}
+
+.ring-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ring-leg-item i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.ring-leg-item strong {
+  color: var(--jc-deck-text);
+  font-weight: 600;
+}
+
+.health-bar {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.85rem;
+  padding: 0.4rem 0.78rem;
+  border-radius: 9999px;
+  width: fit-content;
+  font-size: 0.71rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--jc-deck-line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--jc-deck-muted);
+}
+
+.health-bar.is-good {
+  border-color: rgba(16, 217, 150, 0.36);
+  background: rgba(16, 217, 150, 0.12);
+  color: #9ff5d7;
+}
+
+.health-bar.is-mid {
+  border-color: rgba(229, 169, 60, 0.38);
+  background: rgba(229, 169, 60, 0.12);
+  color: #ffd98f;
+}
+
+.health-bar.is-warn {
+  border-color: rgba(240, 106, 92, 0.42);
+  background: rgba(240, 106, 92, 0.14);
+  color: #ffc5be;
+}
+
+@media (max-width: 980px) {
+  .mode-bar-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .deck-hero-split {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }
