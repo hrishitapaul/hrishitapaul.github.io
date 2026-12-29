@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css?v=20261228" />
-  <link rel="stylesheet" href="calculator.css?v=20261229e" />
+  <link rel="stylesheet" href="calculator.css?v=20261229f" />
   <script>
     try {
       var savedTheme = localStorage.getItem("hp_gallery_theme");
@@ -117,8 +117,8 @@
         </div>
       </section>
 
-      <!-- Dual Top-Level Tool Switcher -->
-      <nav class="tool-switch-bar" role="tablist" aria-label="Choose planner tool">
+      <!-- Triple Top-Level Tool Switcher -->
+      <nav class="tool-switch-bar tool-switch-3" role="tablist" aria-label="Choose planner tool">
         <button type="button" class="tool-switch-btn active" data-tool="living" role="tab" aria-selected="true">
           <span class="tool-num">01</span>
           <span class="tool-copy">
@@ -131,6 +131,13 @@
           <span class="tool-copy">
             <strong data-hsp-i18n="tool2Tab">HSP Visa Points Calculator</strong>
             <span data-hsp-i18n="tool2Sub">ISA i(a) / i(b) / i(c) · 70/80 PR fast-track</span>
+          </span>
+        </button>
+        <button type="button" class="tool-switch-btn" data-tool="salary" role="tab" aria-selected="false">
+          <span class="tool-num">03</span>
+          <span class="tool-copy">
+            <strong data-sal-i18n="tool3Tab">Salary &amp; Take-Home</strong>
+            <span data-sal-i18n="tool3Sub">2026 Tax · Year 1 vs Year 2 · Net donut</span>
           </span>
         </button>
       </nav>
@@ -716,6 +723,178 @@
           <div class="faq-list" id="hspFaqList"></div>
         </section>
       </section>
+
+      <!-- TOOL 03: Salary & Take-Home Calculator -->
+      <section id="salaryToolRoot" hidden aria-label="Japan Salary and Take-Home Calculator">
+        <div class="hsp-intro-card">
+          <div>
+            <span class="card-kicker" data-sal-i18n="salKicker">2026 Payroll Rules · Tokyo Default</span>
+            <h2 class="ref-title" data-sal-i18n="salTitle">Estimate your Japan take-home pay</h2>
+            <p class="ref-sub" data-sal-i18n="salDesc">See how gross salary converts to net pay after 2026 income tax, Year 1 vs. Year 2 resident tax, Kyōkai Kenpō health insurance, pension, and FY2026 employment insurance.</p>
+          </div>
+          <button type="button" class="pill-ghost-btn" id="salResetBtn" data-sal-i18n="salReset">Reset Salary</button>
+        </div>
+
+        <div class="calc-workbench" style="margin-top:1.35rem;">
+          <div class="calc-inputs-col">
+            <!-- (01) Compensation & Profile -->
+            <div class="calc-card calc-card-tint">
+              <div class="card-head">
+                <div>
+                  <span class="card-kicker" data-sal-i18n="sec1Kicker">(01) Compensation &amp; Profile</span>
+                  <h3 class="card-title" data-sal-i18n="sec1Title">Gross pay, age &amp; bonus structure</h3>
+                </div>
+              </div>
+
+              <div class="sal-seg-row">
+                <span class="field-label" data-sal-i18n="inpModeLabel">Input style</span>
+                <div class="sal-seg" role="group" aria-label="Salary input style">
+                  <button type="button" class="sal-seg-btn sal-inp-btn active" data-inpmode="annual" data-sal-i18n="inpAnnual">Annual Gross</button>
+                  <button type="button" class="sal-seg-btn sal-inp-btn" data-inpmode="monthly" data-sal-i18n="inpMonthly">Monthly Gross</button>
+                </div>
+              </div>
+
+              <div class="form-grid" style="margin-top:0.9rem;">
+                <label class="field">
+                  <span class="field-label" id="salGrossLbl">Annual gross salary (¥)</span>
+                  <input type="number" id="salGrossInput" class="field-control" min="0" max="200000000" step="100000" value="6000000" inputmode="numeric" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-sal-i18n="lblBonus">Bonus months per year</span>
+                  <input type="number" id="salBonusInput" class="field-control" min="0" max="12" step="0.5" value="2" inputmode="decimal" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-sal-i18n="lblAge">Age</span>
+                  <input type="number" id="salAgeInput" class="field-control" min="15" max="100" value="28" inputmode="numeric" />
+                </label>
+
+                <label class="field">
+                  <span class="field-label" data-sal-i18n="lblHealthRate">Health insurance employee rate (%)</span>
+                  <input type="number" id="salHealthRate" class="field-control" min="0" max="15" step="0.005" value="4.925" inputmode="decimal" />
+                  <span class="field-hint" data-sal-i18n="hintHealthRate">Tokyo Kyōkai Kenpō = 4.925% (March 2026). Adjust if outside Tokyo or using a company union plan.</span>
+                </label>
+              </div>
+
+              <p class="field-hint hsp-warn-note" id="salAgeWarn" hidden style="margin-top:0.75rem;" data-sal-i18n="age75Warn">Note: At age 75+, employees transition to Japan's Late-Stage Elderly Medical system—verify exact premiums with payroll.</p>
+
+              <div class="income-panel">
+                <span class="field-label" style="display:block;margin-bottom:0.5rem;" data-sal-i18n="lblYearMode">Resident tax timing</span>
+                <div class="sal-seg" style="width:100%;" role="group" aria-label="Resident tax year">
+                  <button type="button" class="sal-seg-btn sal-yr-btn" data-yrmode="yr1" data-sal-i18n="yr1Label">Year 1 (new arrival · ¥0 resident tax)</button>
+                  <button type="button" class="sal-seg-btn sal-yr-btn active" data-yrmode="yr2" data-sal-i18n="yr2Label">Year 2+ (full resident tax)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- (02) Household Deductions -->
+            <div class="calc-card">
+              <div class="card-head">
+                <div>
+                  <span class="card-kicker" data-sal-i18n="sec2Kicker">(02) Household Deductions (Optional)</span>
+                  <h3 class="card-title" data-sal-i18n="sec2Title">Spouse &amp; dependent allowances</h3>
+                </div>
+              </div>
+              <label class="check-row">
+                <input type="checkbox" id="salSpouseCheck" />
+                <span data-sal-i18n="chkSpouse">Claim non-working spouse deduction (~¥380k natl / ¥330k res)</span>
+              </label>
+              <label class="field" style="margin-top:0.85rem;max-width:260px;">
+                <span class="field-label" data-sal-i18n="lblDeps">Dependents aged 16+ (count)</span>
+                <input type="number" id="salDepsInput" class="field-control" min="0" max="20" value="0" inputmode="numeric" />
+                <span class="field-hint" data-sal-i18n="hintDeps">General dependent approximation; special youth/elderly tiers vary slightly.</span>
+              </label>
+            </div>
+
+            <!-- Expandable Audit Details -->
+            <details class="calc-card calc-card-tint setup-accordion">
+              <summary class="setup-summary">
+                <div>
+                  <span class="card-kicker">2026</span>
+                  <h3 class="card-title" data-sal-i18n="auditSummary">Assumptions &amp; 2026 calculation details</h3>
+                </div>
+                <span class="faq-toggle" aria-hidden="true">+</span>
+              </summary>
+              <div class="audit-grid" id="salAuditGrid"></div>
+            </details>
+          </div>
+
+          <!-- Sticky Salary Command Deck -->
+          <aside class="calc-results-col" aria-label="Take-home salary summary">
+            <div class="results-sticky">
+              <div class="summary-deck">
+                <div class="deck-glow" aria-hidden="true"></div>
+                <div class="summary-top">
+                  <span class="deck-kicker" data-sal-i18n="deckKicker">Estimated Monthly Take-Home</span>
+                </div>
+
+                <div class="deck-hero-split">
+                  <div>
+                    <div class="summary-main-figure" id="salMonthlyNet">¥385,000</div>
+                    <div class="summary-secondary" id="salAnnualNet">Estimated yearly net: ¥4,620,000</div>
+                    <div class="annual-line" id="salEffRate">Effective deduction rate: 23.0%</div>
+                  </div>
+                  <div class="donut-wrap" aria-label="Take-home share donut">
+                    <svg id="salDonutSvg" viewBox="0 0 112 112" width="108" height="108" role="img" aria-label="Salary split chart"></svg>
+                    <div class="donut-center">
+                      <strong id="salDonutPct">77%</strong>
+                      <span id="salDonutLbl">Take-home</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="ring-legend" id="salRingLegend"></div>
+
+                <!-- Year 1 vs Year 2 Strip -->
+                <div class="sal-yr-strip">
+                  <div class="yr-cell">
+                    <span data-sal-i18n="yr1Short">Year 1 net/mo</span>
+                    <strong id="salYr1Val">¥408,000</strong>
+                  </div>
+                  <div class="yr-cell">
+                    <span data-sal-i18n="yr2Short">Year 2+ net/mo</span>
+                    <strong id="salYr2Val">¥385,000</strong>
+                  </div>
+                </div>
+
+                <div class="deck-currency">
+                  <span class="deck-sub-label" data-i18n="deckCurrLabel">Display currency</span>
+                  <div class="currency-tabs" role="group" aria-label="Salary display currency">
+                    <button type="button" class="curr-btn sal-curr-btn active" data-curr="JPY">JPY ¥</button>
+                    <button type="button" class="curr-btn sal-curr-btn" data-curr="INR">INR ₹</button>
+                    <button type="button" class="curr-btn sal-curr-btn" data-curr="USD">USD $</button>
+                    <button type="button" class="curr-btn sal-curr-btn" data-curr="EUR">EUR €</button>
+                  </div>
+                </div>
+
+                <div class="hsp-bk-list sal-bk-single" id="salBreakdown"></div>
+
+                <div class="deck-actions">
+                  <button type="button" class="cta-pill-mint" id="salSendBudgetBtn">
+                    <span class="cta-badge" aria-hidden="true">→</span>
+                    <span data-sal-i18n="btnToBudget">Send Net → Budget Planner</span>
+                  </button>
+                  <button type="button" class="cta-pill-dark" id="salSendHspBtn" data-sal-i18n="btnToHsp">Send Gross → HSP Points</button>
+                  <button type="button" class="cta-pill-dark" id="salExportBtn" data-sal-i18n="btnExportSal">Export CSV</button>
+                  <button type="button" class="cta-pill-dark" id="salPrintBtn" data-sal-i18n="btnPrintSal">Print / PDF</button>
+                </div>
+                <p class="action-feedback" id="salFeedback" aria-live="polite"></p>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <section class="ref-section faq-section" aria-label="Salary FAQ">
+          <div class="ref-head">
+            <div>
+              <p class="card-kicker">2026 TAX</p>
+              <h2 class="ref-title" data-sal-i18n="faqTitle">Japan Salary &amp; Tax FAQ</h2>
+            </div>
+          </div>
+          <div class="faq-list" id="salFaqList"></div>
+        </section>
+      </section>
     </div>
   </main>
 
@@ -735,9 +914,11 @@
     </div>
   </footer>
 
-  <script src="translations.js?v=20261229e"></script>
-  <script src="hsp-translations.js?v=20261229e"></script>
-  <script src="calculator.js?v=20261229e"></script>
-  <script src="hsp.js?v=20261229e"></script>
+  <script src="translations.js?v=20261229f"></script>
+  <script src="hsp-translations.js?v=20261229f"></script>
+  <script src="salary-translations.js?v=20261229f"></script>
+  <script src="calculator.js?v=20261229f"></script>
+  <script src="hsp.js?v=20261229f"></script>
+  <script src="salary.js?v=20261229f"></script>
 </body>
 </html>

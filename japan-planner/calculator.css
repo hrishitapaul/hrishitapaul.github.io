@@ -2018,3 +2018,150 @@ html[data-theme="nocturne"] .isa-link {
     display: none !important;
   }
 }
+
+/* Tool 03: Salary & Take-Home Calculator */
+.tool-switch-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#salaryToolRoot[hidden],
+#salAgeWarn[hidden] {
+  display: none !important;
+}
+
+.sal-seg-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.sal-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  padding: 0.25rem;
+  border-radius: 14px;
+  border: 1px solid var(--jc-line);
+  background: var(--jc-surface);
+}
+
+.sal-seg-btn {
+  flex: 1 1 auto;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  padding: 0.45rem 0.78rem;
+  font-family: var(--jc-font);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--jc-muted);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.sal-seg-btn.active {
+  background: var(--jc-ink);
+  color: var(--jc-bg);
+}
+
+html[data-theme="nocturne"] .sal-seg-btn.active {
+  background: var(--jc-mint);
+  color: #07120e;
+}
+
+.sal-yr-strip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 0.95rem;
+  border: 1px solid var(--jc-deck-line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.yr-cell {
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  border-right: 1px solid var(--jc-deck-line);
+}
+
+.yr-cell:last-child {
+  border-right: 0;
+}
+
+.yr-cell span {
+  font-size: 0.69rem;
+  color: var(--jc-deck-muted);
+}
+
+.yr-cell strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--jc-deck-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.sal-bk-single {
+  grid-template-columns: 1fr;
+}
+
+.sal-total-row {
+  margin-top: 0.25rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--jc-deck-line);
+  color: var(--jc-deck-text);
+}
+
+.audit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.audit-cell {
+  padding: 0.65rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid var(--jc-line);
+  background: var(--jc-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.76rem;
+}
+
+.audit-cell span {
+  color: var(--jc-muted);
+}
+
+.audit-cell strong {
+  color: var(--jc-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 980px) {
+  .tool-switch-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .audit-grid,
+  .sal-yr-strip {
+    grid-template-columns: 1fr;
+  }
+  .yr-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--jc-deck-line);
+  }
+  .yr-cell:last-child {
+    border-bottom: 0;
+  }
+}
