@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="daylight">
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTR7DL3B"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#faf7f0" id="themeColorMeta" />
+  <title>Cost of Living in Japan Calculator — Hrishita Paul</title>
+  <meta name="description" content="Interactive Cost of Living in Japan Calculator for students and working professionals: compare 11 Japanese cities, customize monthly expenses, convert JPY to INR/USD/EUR, and export your budget." />
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css?v=20261228" />
+  <link rel="stylesheet" href="calculator.css?v=20261229" />
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("hp_gallery_theme");
+      if (savedTheme === "nocturne" || savedTheme === "daylight") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+        var meta = document.getElementById("themeColorMeta");
+        if (meta) meta.setAttribute("content", savedTheme === "nocturne" ? "#10100f" : "#faf7f0");
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="../index.html" class="site-title">
+        <img src="../assets/icon-192x192.png" alt="Hrishita Paul vermilion seal logo" class="site-title-logo" width="28" height="28" decoding="async" />
+        <span>HRISHITA PAUL</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Portfolio navigation">
+        <a href="../index.html#works">Works</a>
+        <a href="../index.html#biography">Biography</a>
+        <a href="../index.html#exhibitions">Exhibitions</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-utils">
+        <button type="button" class="theme-toggle" id="calcThemeToggle" aria-label="Toggle gallery lighting">
+          <span class="theme-dot" aria-hidden="true"></span>
+          <span id="calcThemeLabel">Nocturne</span>
+        </button>
+
+        <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="calc-main">
+    <div class="wrap">
+      <!-- Intro Header -->
+      <div class="calc-intro-row">
+        <div>
+          <a href="../index.html" class="legal-back">← Back to Portfolio</a>
+          <p class="calc-kicker">Interactive Planning Tool · Japan Living Guide</p>
+          <h1 class="calc-title">
+            <em>Cost of Living in Japan</em>
+            <span>Monthly Budget &amp; City Estimator</span>
+          </h1>
+        </div>
+        <p class="calc-intro-note">
+          Plan realistic monthly expenses for <strong>students</strong> or <strong>working professionals</strong> across 11 Japanese cities. Fine-tune every category, compare a second city side by side, convert between <strong>JPY, INR, USD, and EUR</strong>, and export your sheet.
+        </p>
+      </div>
+
+      <!-- Mode Selector Bar -->
+      <div class="calc-mode-bar" role="tablist" aria-label="Choose profile mode">
+        <button type="button" class="calc-mode-tab active" data-mode="student" role="tab" aria-selected="true">
+          <span class="mode-kicker">Mode 01 · Study &amp; Exchange</span>
+          <span class="mode-title">Student Budget</span>
+          <span class="mode-sub">Dorms, sharehouses, optional arubaito &amp; tuition tracking</span>
+        </button>
+        <button type="button" class="calc-mode-tab" data-mode="pro" role="tab" aria-selected="false">
+          <span class="mode-kicker">Mode 02 · Work &amp; Relocation</span>
+          <span class="mode-title">Working Professional</span>
+          <span class="mode-sub">Take-home salary, savings projection &amp; gross-to-net helper</span>
+        </button>
+      </div>
+
+      <!-- Two-Column Calculator Workbench -->
+      <div class="calc-workbench">
+        <!-- Left Panel: Inputs -->
+        <section class="calc-inputs-col" aria-label="Budget assumptions and expenses">
+          <!-- 1. Profile & Context -->
+          <div class="calc-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">01 · Profile &amp; Location</span>
+                <h2 class="card-title">Where &amp; How You Plan to Live</h2>
+              </div>
+              <button type="button" class="text-action-btn" id="resetAllBtn">Reset all</button>
+            </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">City in Japan</span>
+                <select id="citySelect" class="field-control"></select>
+                <span class="field-hint" id="cityNote"></span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Accommodation</span>
+                <select id="accomSelect" class="field-control">
+                  <option value="dorm">Student dormitory</option>
+                  <option value="sharehouse">Shared apartment / sharehouse</option>
+                  <option value="private_out">Private apartment (outside centre)</option>
+                  <option value="private_central">Private apartment (central)</option>
+                  <option value="family">Family-sized apartment (2LDK+)</option>
+                  <option value="covered">Rent already covered</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Lifestyle</span>
+                <select id="lifestyleSelect" class="field-control">
+                  <option value="budget">Budget-conscious</option>
+                  <option value="balanced" selected>Balanced</option>
+                  <option value="comfortable">Comfortable</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Planning duration</span>
+                <select id="durationSelect" class="field-control">
+                  <option value="1">1 month</option>
+                  <option value="3">3 months</option>
+                  <option value="6" selected>6 months</option>
+                  <option value="12">12 months</option>
+                  <option value="24">24 months</option>
+                </select>
+              </label>
+            </div>
+
+            <!-- Income Block -->
+            <div class="income-panel" id="studentIncomePanel">
+              <label class="check-row">
+                <input type="checkbox" id="hasArubaito" />
+                <span>I plan to work part-time in Japan (<em>arubaito</em>)</span>
+              </label>
+              <div class="income-reveal" id="arubaitoInputWrap" hidden>
+                <label class="field">
+                  <span class="field-label">Expected monthly part-time take-home pay (¥)</span>
+                  <input type="number" id="arubaitoInput" class="field-control" min="0" max="100000000" step="1000" placeholder="e.g. 60000" inputmode="numeric" />
+                  <span class="field-hint">Tip: Student visa holders are generally limited to 28 hrs/week during term (~¥100,000–¥125,000 gross at typical urban hourly wages).</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="income-panel" id="proIncomePanel" hidden>
+              <label class="field">
+                <span class="field-label">Monthly take-home net salary (¥)</span>
+                <input type="number" id="salaryInput" class="field-control" min="0" max="100000000" step="5000" value="250000" placeholder="e.g. 250000" inputmode="numeric" />
+                <span class="field-hint">Enter net pay after Japanese income tax, resident tax, health insurance &amp; pension.</span>
+              </label>
+
+              <details class="gross-helper">
+                <summary>Need a quick Gross → Net estimate?</summary>
+                <div class="gross-helper-body">
+                  <label class="field">
+                    <span class="field-label">Monthly gross salary (¥)</span>
+                    <input type="number" id="grossSalaryInput" class="field-control" min="0" max="100000000" step="10000" value="320000" inputmode="numeric" />
+                  </label>
+                  <button type="button" class="outline-btn" id="applyGrossBtn">Estimate Net Pay (~78%)</button>
+                  <p class="field-hint">Rough rule-of-thumb only (typically 74–82% net depending on bonuses, dependents, and Year 2 resident tax).</p>
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <!-- 2. Monthly Recurring Expenses -->
+          <div class="calc-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">02 · Monthly Recurring (¥ / month)</span>
+                <h2 class="card-title">Adjust Individual Categories</h2>
+              </div>
+              <button type="button" class="text-action-btn" id="useSuggestedBtn">Use suggested amounts</button>
+            </div>
+
+            <div class="expense-list" id="expenseList"></div>
+          </div>
+
+          <!-- 3. One-Time / Setup / Study Costs -->
+          <div class="calc-card">
+            <div class="card-head">
+              <div>
+                <span class="card-kicker">03 · One-Time Costs (¥, optional)</span>
+                <h2 class="card-title">Move-in, Setup &amp; Study Fees</h2>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <label class="field">
+                <span class="field-label">Deposit / key money / moving fees (¥)</span>
+                <input type="number" id="depositInput" class="field-control" min="0" max="100000000" step="5000" value="0" inputmode="numeric" />
+                <span class="field-hint">Covers <em>shikikin</em>, <em>reikin</em>, guarantor &amp; agency fees.</span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Furniture &amp; appliances (¥)</span>
+                <input type="number" id="furnitureInput" class="field-control" min="0" max="100000000" step="5000" value="0" inputmode="numeric" />
+                <span class="field-hint">Bedding, rice cooker, fridge, washing machine, desk.</span>
+              </label>
+
+              <label class="field">
+                <span class="field-label">Flights &amp; relocation travel (¥)</span>
+                <input type="number" id="flightsInput" class="field-control" min="0" max="100000000" step="5000" value="0" inputmode="numeric" />
+              </label>
+
+              <label class="field" id="tuitionField">
+                <span class="field-label">Tuition for selected period (¥)</span>
+                <input type="number" id="tuitionInput" class="field-control" min="0" max="100000000" step="10000" value="0" inputmode="numeric" />
+                <span class="field-hint">Total tuition across the chosen duration, not monthly.</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Panel: Sticky Live Results -->
+        <aside class="calc-results-col" aria-label="Calculated living cost summary">
+          <div class="results-sticky">
+            <!-- Hero Summary Card -->
+            <div class="summary-hero">
+              <span class="summary-kicker">Estimated Monthly Living Expenses</span>
+              <div class="summary-main-figure" id="monthlyPrimary">¥151,500</div>
+              <div class="summary-secondary" id="monthlySecondary">≈ ₹86,355 / month</div>
+              <div class="summary-pills" id="summaryPills"></div>
+            </div>
+
+            <!-- 2x2 Metrics Grid -->
+            <div class="metrics-grid">
+              <div class="metric-box">
+                <span class="metric-label" id="periodCostLabel">Cost over 6 months</span>
+                <strong class="metric-value" id="periodCostVal">¥909,000</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label" id="oneTimeLabel">One-time + tuition</span>
+                <strong class="metric-value" id="oneTimeVal">¥0</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label" id="incomeLabel">Part-time earnings</span>
+                <strong class="metric-value" id="incomeVal">¥0 / mo</strong>
+              </div>
+              <div class="metric-box">
+                <span class="metric-label" id="netOutcomeLabel">Budget needed after income</span>
+                <strong class="metric-value" id="netOutcomeVal">¥909,000</strong>
+              </div>
+            </div>
+
+            <!-- Income vs Expense Status Callout -->
+            <div class="status-callout" id="statusCallout" role="status" aria-live="polite"></div>
+
+            <!-- Breakdown Bars -->
+            <div class="calc-card results-subcard">
+              <div class="card-head tight">
+                <span class="card-kicker">Monthly Breakdown</span>
+                <span class="breakdown-count" id="overrideStatus">Preset defaults</span>
+              </div>
+              <div class="breakdown-bars" id="breakdownBars"></div>
+            </div>
+
+            <!-- Side-by-Side City Comparison -->
+            <div class="calc-card results-subcard">
+              <div class="card-head tight">
+                <span class="card-kicker">City Comparison</span>
+                <select id="compareCitySelect" class="mini-select" aria-label="Choose second city to compare"></select>
+              </div>
+              <div id="cityCompareBody" class="compare-body"></div>
+            </div>
+
+            <!-- Currency Switcher & Exchange Rate -->
+            <div class="calc-card results-subcard">
+              <div class="currency-top">
+                <span class="card-kicker">Display Currency</span>
+                <div class="currency-tabs" role="group" aria-label="Output display currency">
+                  <button type="button" class="curr-btn active" data-curr="JPY">JPY ¥</button>
+                  <button type="button" class="curr-btn" data-curr="INR">INR ₹</button>
+                  <button type="button" class="curr-btn" data-curr="USD">USD $</button>
+                  <button type="button" class="curr-btn" data-curr="EUR">EUR €</button>
+                </div>
+              </div>
+              <div class="rate-row" id="rateRow" hidden>
+                <label for="rateInput" id="rateLabel">Exchange rate (₹ per ¥1)</label>
+                <input type="number" id="rateInput" class="rate-input" min="0.0001" max="1000" step="0.0001" />
+              </div>
+              <p class="rate-note">Inputs stay in Japanese Yen (¥). Editable mid-market reference defaults—adjust anytime to match your bank or card rate.</p>
+            </div>
+
+            <!-- Export / Share Actions -->
+            <div class="action-bar">
+              <button type="button" class="solid-btn" id="exportCsvBtn">Export CSV</button>
+              <button type="button" class="outline-btn" id="copySummaryBtn">Copy Summary</button>
+              <button type="button" class="outline-btn" id="shareLinkBtn">Share Link</button>
+            </div>
+            <p class="action-feedback" id="actionFeedback" aria-live="polite"></p>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Average Everyday Price Guide -->
+      <section class="ref-section" aria-label="Average everyday prices in Japan">
+        <div class="ref-head">
+          <div>
+            <p class="calc-kicker">Reference Guide</p>
+            <h2 class="ref-title">Everyday Price Benchmarks</h2>
+            <p class="ref-sub" id="refSubtitle">Estimated typical prices adjusted for Tokyo (balanced city baseline).</p>
+          </div>
+          <div class="ref-filters" id="priceFilters" role="tablist" aria-label="Filter price categories"></div>
+        </div>
+
+        <div class="price-table-wrap">
+          <table class="price-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th class="num">Est. Price (¥)</th>
+                <th class="num" id="priceConvCol">Converted</th>
+              </tr>
+            </thead>
+            <tbody id="priceTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="ref-section faq-section" aria-label="Frequently asked questions">
+        <div class="ref-head">
+          <div>
+            <p class="calc-kicker">Planning Notes</p>
+            <h2 class="ref-title">Budgeting FAQ</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>Why are initial move-in costs in Japan often 3–5× monthly rent?</summary>
+            <p>Unfurnished private apartments commonly charge refundable deposit (<em>shikikin</em>), non-refundable key money (<em>reikin</em>), guarantor fees, fire insurance, lock change, and brokerage commission up front. Sharehouses and university dorms usually keep move-in fees much lower.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much can international students earn from part-time work?</summary>
+            <p>With permission to engage in activity outside visa status, students are generally limited to 28 hours per week during regular semesters (up to 40 hours during designated long breaks). Net pay depends on local minimum wage, hours, and commute.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do students qualify for lower National Health Insurance premiums?</summary>
+            <p>Yes. Most students with low or zero prior-year income in Japan receive substantial reductions on National Health Insurance (<em>Kokumin Kenko Hoken</em>), typically bringing monthly payments down to roughly ¥1,500–¥3,000 in many municipalities.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How much cheaper are Osaka, Fukuoka, or Sendai compared to Tokyo?</summary>
+            <p>Rent drives most of the gap. Everyday groceries and transit chains are fairly close nationwide, whereas a private 1K apartment in Fukuoka, Sapporo, or Sendai can run 25–35% less than central Tokyo. Use the <strong>City Comparison</strong> panel above to test exact numbers.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Do utility bills fluctuate sharply across seasons?</summary>
+            <p>Yes. Air conditioning in humid summer months (July–September) and heating in winter (December–February) frequently push combined electricity, gas, and water bills noticeably higher than spring or autumn averages—especially in older apartments or snowy regions like Sapporo.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Are these exchange rates live?</summary>
+            <p>No—default reference values (<code>1 JPY ≈ ₹0.57 / $0.0061 / €0.0058</code>) are static starting estimates so this page works instantaneously without tracking APIs. Update the rate field directly whenever you want exact bank or transfer conversion figures.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="section section-rule site-footer">
+    <div class="wrap footer-bottom" style="margin-top: 0; border-top: 0; padding-top: 0;">
+      <span>© 2026 Hrishita Paul · Japan Cost of Living Calculator</span>
+      <span class="legal-footer-links">
+        <a href="../index.html">Portfolio</a>
+        <span>·</span>
+        <a href="../privacy.html">Privacy Policy</a>
+        <span>·</span>
+        <a href="../terms.html">Terms of Use</a>
+      </span>
+    </div>
+    <div class="wrap footer-copyright-note">
+      <p>All estimates are indicative planning figures and vary by ward, lease terms, lifestyle, and exchange rate fluctuations.</p>
+    </div>
+  </footer>
+
+  <script src="calculator.js?v=20261229"></script>
+</body>
+</html>
