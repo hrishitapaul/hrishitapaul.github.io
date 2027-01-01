@@ -131,7 +131,7 @@ html[data-theme="nocturne"] .jcalc-header .site-nav a:hover {
   z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.75rem;
   margin-bottom: 1.25rem;
@@ -171,25 +171,6 @@ html[data-theme="nocturne"] .jcalc-header .site-nav a:hover {
   background: var(--jc-mint);
   color: #07120e;
   font-weight: 600;
-}
-
-.hero-back {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.36rem 0.82rem;
-  border-radius: 9999px;
-  border: 1px solid var(--jc-deck-line);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--jc-deck-muted);
-  text-decoration: none;
-  font-size: 0.74rem;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.hero-back:hover {
-  color: var(--jc-deck-text);
-  border-color: rgba(255, 255, 255, 0.28);
 }
 
 .hero-eyebrow {
@@ -1490,6 +1471,10 @@ html[data-theme="nocturne"] .faq-item[open] .faq-toggle {
   .calc-hero {
     border-radius: 20px;
     padding: 1.35rem 1.15rem;
+  }
+
+  .hero-top-row {
+    justify-content: flex-start;
   }
 
   .hero-eyebrow {
